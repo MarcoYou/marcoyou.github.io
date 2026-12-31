@@ -112,7 +112,7 @@ ${block(w.skills,site.skills)}
       mkdirSync(root+path.replace(/index\.html$/,''),{recursive:true});
       put(path,page(`/projects/${p.id}/`,'project',`${p.name} · ${lang==='ko'?'유건호 · ':''}Marco You`,g.about,cover(`/projects/${p.id}/`,g.h1,' '+g.word,say(p.line),g.text,`<div><b>${no(i)}</b> / ${all}</div><div>${w.kinds[p.kind]}<br><b>${p.since}</b></div><div class="nx">${step(a,w.before,-1)}${step(z,w.after,1)}</div>`),
 `${g.main}
-<nav class="pn" aria-label="${w.projects}">${end(a,w.before,-1)}${end(z,w.after,1)}</nav>`,'pj',g.share));
+<nav class="pn" aria-label="${w.projects}">${end(a,w.before,-1)}${end(z,w.after,1)}</nav>`,'pj',g.share||p.id));
       return;
     }
     const s=read(root+path,'utf8');

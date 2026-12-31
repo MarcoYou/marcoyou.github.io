@@ -13,7 +13,7 @@ export default ({L,tab,img,video})=>{
     [L('고려아연 이사 6명 안은 과반인데 왜 부결됐어?','Why did six directors lose at Korea Zinc with a majority?'),'20260325800010',L('고려아연','Korea Zinc'),L('주주총회 결과','AGM results'),L('보통결의요건 충족 의안이 복수일 경우 <mark>다득표 의안이 가결된 것으로 함</mark>','If more than one proposal meets the threshold, <mark>the one with more votes passes</mark>'),[L('5명 62.9%','Five 62.9%'),L('6명 52.2%','Six 52.2%')]]];
   const list=(name,from,rows)=>`<div><h3>${name}<span>${from}</span></h3><ul class="mp">${rows.map(([a,b])=>`<li><div><span>${a}</span><i aria-hidden="true"></i><b>${b}</b></div></li>`).join('')}</ul></div>`;
   return {
-  word:'t-op',h1:'Open<br>Proxy<br>MCP',share:'openproxy',
+  word:'t-op',h1:'Open<br>Proxy<br>MCP',
   text:L('맞는 공시를 찾아 건네고 어디를 읽을지 알려 줍니다. AI는 원문을 읽고 답하며, 답마다 공시 링크가 붙습니다.','It finds the right filing and shows AI where to read. AI answers from the original text, and each answer links to the filing.'),
   about:L('AI에게 한국과 미국의 모든 기업 공시를 건네고 읽을 곳을 알려 주는 도구입니다. 답마다 공시 원문 링크가 붙습니다.','A tool that hands AI every company filing in Korea and the US and shows where to read. Each answer links to the original filing.'),
   main:`<section id="analysis">

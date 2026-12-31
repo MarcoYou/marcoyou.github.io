@@ -20,7 +20,7 @@ export default ({L,tab,img,video})=>{
     L('반응 가스를 넣으면 막 한 층이 완성되고, 이 과정을 반복합니다.','The second gas turns that layer into film, and the cycle repeats.')];
   const quarter=(name,data,say)=>`<figure><figcaption><b>${name}</b><span>${L('억원','KRW bn')}</span></figcaption>${columns({data,marks:{2:L(data[2].toLocaleString('en'),(data[2]/10).toFixed(1)),6:L(data[6].toLocaleString('en'),(data[6]/10).toFixed(1))},ticks:{0:'25.1Q',2:'25.3Q',6:'26.3Q'},say})}</figure>`;
   return {
-  word:'t-im',share:'films',h1:'Industry<br>in a<br>Minute',
+  word:'t-im',h1:'Industry<br>in a<br>Minute',
   text:L('장비가 왜 필요하고 어떻게 작동하는지 한 문장에 한 장면씩 그립니다.','Why a tool is needed and how it works, one sentence to a scene.'),
   about:L('반도체 장비와 부품이 왜 필요하고 어떻게 작동하는지 한 문장에 한 장면씩 그린 1분 이내의 영상입니다. 한국어와 영어로 만듭니다.','Short films on why a chipmaking tool is needed and how it works, one sentence to a scene. Made in Korean and in English.'),
   main:`<section>
