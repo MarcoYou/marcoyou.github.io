@@ -39,6 +39,7 @@ for(const lang of ['ko','en']){
   const out=u=>/^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':'';
   const tab=u=>/^https?:/.test(u)?`<span class="sr"> ${w.tab}</span>`:'';
 
+  // 스타일을 글자와 스크립트보다 먼저 부른다. 늦으면 책장 넘김 효과가 빠진다
   const head=(title,text,path,view,share='gallery')=>`<!doctype html>
 <html lang="${lang}" data-theme="light" data-view="${view}"${view==='project'?` data-order="${site.projects.map(p=>p.id).join(' ')}"`:''}>
 <head>
@@ -48,9 +49,10 @@ for(const lang of ['ko','en']){
 <title>${esc(title)}</title><meta name="description" content="${esc(text)}">
 <link rel="canonical" href="${SITE}${base}${path}"><link rel="alternate" hreflang="ko" href="${SITE}${path}"><link rel="alternate" hreflang="en" href="${SITE}/en${path}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:site_name" content="Marco You"><meta property="og:type" content="website"><meta property="og:description" content="${esc(text)}"><meta property="og:locale" content="${lang==='ko'?'ko_KR':'en_US'}"><meta property="og:url" content="${SITE}${base}${path}"><meta property="og:image" content="${SITE}/assets/share-${share}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marco You"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="${v('gallery.css')}">
 <link rel="icon" href="/assets/my.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="/assets/instrument.woff2" type="font/woff2" crossorigin>${lang==='ko'?'<link rel="preload" as="font" href="/assets/gallery-ko.woff2" type="font/woff2" crossorigin>':''}
-<script src="${v('theme.js')}"></script>${view==='project'?`<script src="${v('turn.js')}"></script>`:''}<link rel="stylesheet" href="${v('gallery.css')}"><script defer src="${v('gallery.js')}"></script>
+<script src="${v('theme.js')}"></script>${view==='project'?`<script src="${v('turn.js')}"></script>`:''}<script defer src="${v('gallery.js')}"></script>
 </head>`;
 
   const cover=(path,h1,kind,role,text,foot)=>`<header class="cv">
@@ -102,7 +104,7 @@ ${block(w.skills,site.skills)}
   if(!many)site.projects.forEach((p,i)=>{
     const path=`${base.slice(1)}${base?'/':''}projects/${p.id}/index.html`,a=site.projects[i-1],z=site.projects[i+1],all=String(site.projects.length).padStart(2,'0');
     if(pages[p.id]){
-      const f=n=>`${p.id}/${lang}/${n}`,g=pages[p.id]({L:(ko,en)=>lang==='ko'?ko:en,lang,tab:w.tab,file:n=>v(f(n)),
+      const f=n=>existsSync(root+`assets/${p.id}/${n}`)?`${p.id}/${n}`:`${p.id}/${lang}/${n}`,g=pages[p.id]({L:(ko,en)=>lang==='ko'?ko:en,lang,tab:w.tab,file:n=>v(f(n)),
         img:(n,alt,cls)=>{const[x,y]=dim(f(n));return `<img${cls?` class="${cls}"`:''} src="${v(f(n))}" width="${x}" height="${y}" alt="${esc(alt)}" loading="lazy" decoding="async">`},
         video:(n,name)=>{const[x,y]=dim(f(n+'.webp'));return `<button type="button" class="mv" aria-label="${esc(name)}"><video muted loop playsinline preload="none" width="${x}" height="${y}" poster="${v(f(n+'.webp'))}"><source src="${v(f(n+'.mp4'))}" type="video/mp4"></video></button>`}});
       const step=(x,name,d)=>x?`<a href="${base}/projects/${x.id}/" title="${esc(x.name)}" aria-label="${name}, ${esc(x.name)}">${arrow(d)}</a>`:'';

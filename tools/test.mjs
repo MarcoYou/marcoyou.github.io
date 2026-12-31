@@ -15,7 +15,8 @@ await Promise.all(jobs.map(async([path,theme])=>{
   p.on('console',m=>['error','warning'].includes(m.type())&&fail(path,theme,m.text().slice(0,160)));p.on('pageerror',e=>fail(path,theme,e.message));p.on('response',r=>r.status()>399&&fail(path,r.status(),r.url()));
   await p.emulateMedia({reducedMotion:'reduce'});await p.goto(U+path,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>{for(const i of document.images)i.loading='eager'});await p.waitForLoadState('networkidle');
   for(const[w,h]of sizes){
-    await p.setViewportSize({width:w,height:h});await p.waitForTimeout(60);
+    await p.setViewportSize({width:w,height:h});await p.waitForTimeout(60);await p.waitForFunction(()=>[...document.images].every(i=>getComputedStyle(i).display==='none'||i.complete),null,{timeout:4000}).catch(()=>{}); // 이 너비에서만 쓰는 그림을 기다린다
+    
     const r=await p.evaluate(()=>{
       const out=[],W=innerWidth,vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&!e.closest('.sr,.skip')};
       if(document.documentElement.scrollWidth>W)out.push('가로 넘침 '+document.documentElement.scrollWidth);
@@ -74,6 +75,10 @@ for(const lang of ['','/en']){
   const col=await p.$$eval('.ch',a=>a.map(s=>{const r=[...s.querySelectorAll('rect')].map(e=>e.getBoundingClientRect().height),t=[...s.querySelectorAll('.vl')].map(e=>+e.textContent);return[r.at(-1)/r.at(-5),t[1]/t[0]]}));for(const[x,y]of col)ok(Math.abs(x/y-1)<.02,lang,'세로 막대 비율',x,y);
   ok(await p.$$eval('.wl',a=>a.filter(e=>getComputedStyle(e).display!=='none').length)===1,lang,'보고서 벽이 하나가 아님');await c.close();
 }
+// 책장 넘김: 새 양식의 이웃한 두 페이지 사이에서 앞뒤 방향이 맞고, 여러 번 눌러도 빠지지 않는다
+{const order=[...readFileSync(file('/'),'utf8').matchAll(/class="i" href="\/projects\/([^/]+)\//g)].map(m=>m[1]),i=order.findIndex((k,j)=>fresh.includes(k)&&fresh.includes(order[j+1]));
+if(i>=0){const c=await b.newContext({viewport:{width:1280,height:800}}),p=await c.newPage();p.on('pageerror',e=>fail('책장 넘김',e.message));await p.addInitScript(()=>addEventListener('pagereveal',e=>{const v=e.viewTransition;setTimeout(()=>window.turned=v?[...v.types].join():'없음')}));await p.goto(`${U}/projects/${order[i]}/`,{waitUntil:'networkidle'});
+for(let k=0;k<6;k++){await p.click(k%2?'.nx a:first-child':'.nx a:last-child');await p.waitForURL(`**/${order[k%2?i:i+1]}/`);await p.waitForTimeout(700);const t=await p.evaluate(()=>window.turned);ok(t===(k%2?'prev':'next'),'책장 넘김',k,t)}await c.close()}}
 // 번호와 앞뒤 이동이 첫 화면의 순서와 같다
 for(const l of ['','/en']){const home=readFileSync(file(l+'/'),'utf8'),ids=[...home.matchAll(/class="i" href="([^"]+)"[\s\S]*?<span>(\d\d)<\/span>/g)].map(m=>[m[1],m[2]]);ids.forEach(([h,k],i)=>{const s=readFileSync(file(h),'utf8'),v=/<nav class="index-nav"[\s\S]*?<\/nav>/.exec(s)?.[0].replace(/<[^a][^>]*>/g,'')||/<div><b>\d\d<\/b> \/ [\s\S]*?<\/footer>/.exec(s)[0].replace(/<\/?(b|div)[^>]*>/g,'');ok(v.replace(/\s+/g,' ').includes(`${k} / ${String(ids.length).padStart(2,'0')}`)&&(!ids[i-1]||v.includes(ids[i-1][0]))&&(!ids[i+1]||v.includes(ids[i+1][0])),h,'번호나 앞뒤 이동이 다름')})}
 await b.close();server.close();console.log(bad.length?bad.slice(0,60).join('\n')+'\n':'',`${n}개 가운데 문제 ${bad.length}개`);process.exit(bad.length?1:0);

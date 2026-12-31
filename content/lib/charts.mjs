@@ -1,9 +1,9 @@
 // 프로젝트 페이지의 차트. 숫자를 그림(SVG)으로 바꾼다. 좌표를 백분율로 두어 폭이 달라도 글자 크기가 그대로다. 색은 gallery.css가 정한다
 const n=v=>+v.toFixed(2),pc=v=>n(v)+'%';
-// 세로 막대: data 값, marks {순번: 글자}, ticks {순번: 글자}, hot 강조할 순번, say 그림을 못 보는 사람을 위한 설명
-export const columns=({data,marks={},ticks={},hot=data.length-1,say})=>{
+// 세로 막대: data 값, marks {순번: 글자}, ticks {순번: 글자}, hot 강조할 순번, miss 빠진 순번, none 비워 둘 순번, over 겹쳐 그릴 값과 inner 그 값의 글자, say 그림을 못 보는 사람을 위한 설명
+export const columns=({data,marks={},ticks={},hot=data.length-1,miss=[],none=[],over=[],inner={},say})=>{
   const last=data.length-1,max=Math.max(...data),gap=100/data.length*.26,step=(100+gap)/data.length,h=v=>v/max*100,mid=i=>i*step+(step-gap)/2;
-  return `<svg class="ch" role="img" aria-label="${say}">${data.map((v,i)=>`<rect${i===hot?' class="hot"':''} x="${pc(i*step)}" y="${pc(100-h(v))}" width="${pc(step-gap)}" height="${pc(h(v))}"/>`).join('')}<line x1="0" x2="100%" y1="100%" y2="100%"/>${Object.entries(marks).map(([i,t])=>`<text class="vl" x="${pc(+i===last?100:mid(+i))}" y="${pc(100-h(data[i]))}" dy="-7" text-anchor="${+i===last?'end':'middle'}">${t}</text>`).join('')}${Object.entries(ticks).map(([i,t])=>`<text x="${pc(+i===last?100:+i===0?0:mid(+i))}" y="100%" dy="18" text-anchor="${+i===last?'end':+i===0?'start':'middle'}">${t}</text>`).join('')}</svg>`;
+  return `<svg class="ch" role="img" aria-label="${say}">${data.map((v,i)=>none.includes(i)?'':`<rect${miss.includes(i)?' class="miss"':i===hot?' class="hot"':''} x="${pc(i*step)}" y="${pc(100-h(v))}" width="${pc(step-gap)}" height="${pc(h(v))}"/>`).join('')}${over.map((v,i)=>`<rect class="over" x="${pc(i*step)}" y="${pc(100-h(v))}" width="${pc(step-gap)}" height="${pc(h(v))}"/>`).join('')}<line x1="0" x2="100%" y1="100%" y2="100%"/>${Object.entries(inner).map(([i,t])=>`<text class="vi" x="${pc(mid(+i))}" y="${pc(100-h(over[i]))}" dy="16" text-anchor="middle">${t}</text>`).join('')}${Object.entries(marks).map(([i,t])=>`<text class="vl" x="${pc(+i===last?100:mid(+i))}" y="${pc(100-h(data[i]))}" dy="-7" text-anchor="${+i===last?'end':'middle'}">${t}</text>`).join('')}${Object.entries(ticks).map(([i,t])=>`<text x="${pc(+i===last?100:+i===0?0:mid(+i))}" y="100%" dy="18" text-anchor="${+i===last?'end':+i===0?'start':'middle'}">${t}</text>`).join('')}</svg>`;
 };
 // 가로 막대 한 줄: 이름, 막대, 값
 export const row=({name,value,max,text,hot,cls=''})=>`<div class="rw${hot?' h':''}"><span>${name}</span><svg class="hb${cls?' '+cls:''}" aria-hidden="true"><rect width="${pc(value/max*100)}" height="100%"/></svg><b>${text}</b></div>`;
