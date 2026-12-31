@@ -6,34 +6,46 @@
 
 ## 한국어
 
-기업지배구조와 수출 흐름이 한국 주식 수익률과 어떤 관계가 있는지 연구합니다. 분석가가 AI의 답변을 공시 원문과 대조할 수 있도록 Open Proxy MCP 개발을 이끌었고, 한국 수출 통계로 모멘텀과 퀄리티 팩터를 설계했습니다.
+AI로 공시와 무역 데이터를 읽어 기업 실적으로 연결하고, 그 결과를 펀더멘털 분석과 시스테마틱 전략에 씁니다. 공시를 AI에 잇는 Open Proxy MCP 개발을 이끌었고, 수출 모멘텀과 퀄리티 팩터를 설계했습니다.
 
 [포트폴리오](https://marcoyou.github.io/) · [About & CV](https://marcoyou.github.io/about/) · [국문 이력서 PDF](https://marcoyou.github.io/assets/marco-you-ko.pdf)
 
 | 프로젝트 | 주요 사례 |
 | --- | --- |
-| [Open Proxy MCP](https://marcoyou.github.io/projects/open-proxy/) | 재무제표 주석과 주총 표결 결과를 분석합니다. [고려아연 주총에서 52.2%의 찬성을 얻은 안건이 왜 부결됐을까요?](https://marcoyou.github.io/projects/open-proxy/?case=zinc#analysis) |
-| [World Export Data](https://marcoyou.github.io/projects/world-export/) | 수출 품목을 기업과 연결해 코스피 116종목으로 수출 모멘텀 전략을 검증했습니다. [보유 기간별 수익률과 최대 낙폭 비교](https://marcoyou.github.io/projects/world-export/#study) |
-| [Market Calendar Widgets](https://marcoyou.github.io/projects/market-calendar/) | 밤사이 나온 미국 경제지표와 오늘의 발표 일정을 휴대폰 홈 화면에 담았습니다. [자정이 지나도 발표 결과를 확인하는 방법](https://marcoyou.github.io/projects/market-calendar/#overnight) |
-| [Industry in a Minute](https://marcoyou.github.io/projects/industry-in-a-minute/) | 웨이퍼 가공부터 AI 가속기와 로봇 관절까지, 공정도에서 18초짜리 영상 다섯 편을 골라 볼 수 있습니다. [HBM 적층 영상 보기](https://marcoyou.github.io/projects/industry-in-a-minute/?clip=hbm) |
+| [Open Proxy MCP](https://marcoyou.github.io/projects/open-proxy/) | AI가 한국과 미국의 기업 공시를 원문에서 찾아 답하게 합니다. [삼성전자에서 매출이 큰 사업부가 이익도 더 많이 냈을까요?](https://marcoyou.github.io/projects/open-proxy/#analysis) |
+| [World Export Data](https://marcoyou.github.io/projects/world-export/) | AI로 무역 데이터를 기업 실적으로 바꾸고, 코스피 116종목으로 수출 모멘텀 전략을 검증했습니다. [보유 기간별 수익률과 최대 낙폭 비교](https://marcoyou.github.io/projects/world-export/#study) |
 | [Industry Dive](https://marcoyou.github.io/projects/industry-dive/) | 갤럭시 Z 폴드8의 배터리 두 개에 적힌 제조사 이름을 기업 공시와 대조했습니다. [둥관 NVT에서 모회사 TDK까지 추적한 과정](https://marcoyou.github.io/projects/industry-dive/#evidence) |
+| [Industry in a Minute](https://marcoyou.github.io/projects/industry-in-a-minute/) | 웨이퍼 가공부터 AI 가속기와 로봇 관절까지, 공정도에서 18초짜리 영상 다섯 편을 골라 볼 수 있습니다. [HBM 적층 영상 보기](https://marcoyou.github.io/projects/industry-in-a-minute/?clip=hbm) |
+| [Market Calendar Widgets](https://marcoyou.github.io/projects/market-calendar/) | 밤사이 나온 미국 경제지표와 오늘의 발표 일정을 휴대폰 홈 화면에 담았습니다. [자정이 지나도 발표 결과를 확인하는 방법](https://marcoyou.github.io/projects/market-calendar/#overnight) |
 
 ## English
 
-I study how corporate governance and export trends relate to Korean equity returns. I led the development of Open Proxy MCP so analysts can check AI answers against the original filings. I also built momentum and quality factors from Korean export data.
+I read filings and trade data with AI, link them to company earnings, and use the results in fundamental analysis and systematic strategies. I led the development of Open Proxy MCP, which connects company filings to AI, and designed export momentum and quality factors.
 
 [Portfolio](https://marcoyou.github.io/en/) · [About & CV](https://marcoyou.github.io/en/about/) · [English CV PDF](https://marcoyou.github.io/assets/marco-you-en.pdf)
 
 | Project | Selected work |
 | --- | --- |
-| [Open Proxy MCP](https://marcoyou.github.io/en/projects/open-proxy/) | Open Proxy links answers about financial statements and shareholder votes to the relevant filings. [Why did a Korea Zinc proposal fail with 52.2% support?](https://marcoyou.github.io/en/projects/open-proxy/?case=zinc#analysis) |
-| [World Export Data](https://marcoyou.github.io/en/projects/world-export/) | I matched export categories to companies and backtested export momentum across 116 KOSPI stocks. [Compare returns and maximum drawdowns by holding period.](https://marcoyou.github.io/en/projects/world-export/#study) |
-| [Market Calendar Widgets](https://marcoyou.github.io/en/projects/market-calendar/) | A phone widget pairs overnight US economic data with today’s release calendar. [See how a late release stays visible the next morning.](https://marcoyou.github.io/en/projects/market-calendar/#overnight) |
-| [Industry in a Minute](https://marcoyou.github.io/en/projects/industry-in-a-minute/) | Five 18-second films trace the path from wafer processing to AI accelerators and robotic joints. [Watch how HBM is stacked.](https://marcoyou.github.io/en/projects/industry-in-a-minute/?clip=hbm) |
+| [Open Proxy MCP](https://marcoyou.github.io/en/projects/open-proxy/) | Open Proxy lets AI find its answers in the original company filings of Korea and the US. [Did the division with the larger sales at Samsung also earn more?](https://marcoyou.github.io/en/projects/open-proxy/#analysis) |
+| [World Export Data](https://marcoyou.github.io/en/projects/world-export/) | I used AI to turn trade data into company earnings, then backtested export momentum across 116 KOSPI stocks. [Compare returns and maximum drawdowns by holding period.](https://marcoyou.github.io/en/projects/world-export/#study) |
 | [Industry Dive](https://marcoyou.github.io/en/projects/industry-dive/) | I checked the labels on both Galaxy Z Fold8 batteries against corporate filings. [Follow the trail from Dongguan NVT to its parent, TDK.](https://marcoyou.github.io/en/projects/industry-dive/#evidence) |
+| [Industry in a Minute](https://marcoyou.github.io/en/projects/industry-in-a-minute/) | Five 18-second films trace the path from wafer processing to AI accelerators and robotic joints. [Watch how HBM is stacked.](https://marcoyou.github.io/en/projects/industry-in-a-minute/?clip=hbm) |
+| [Market Calendar Widgets](https://marcoyou.github.io/en/projects/market-calendar/) | A phone widget pairs overnight US economic data with today’s release calendar. [See how a late release stays visible the next morning.](https://marcoyou.github.io/en/projects/market-calendar/#overnight) |
 
 ## 저장소 · Repository
 
-GitHub Pages는 `main` 브랜치에서 한국어 페이지(`/`), 영어 페이지(`/en/`), 공용 파일(`/assets/`)을 제공합니다. 이 저장소에는 공개 페이지와 이력서, 포트폴리오에 쓰인 이미지와 영상을 담았습니다. 원본 데이터와 연구 코드, 제작 도구는 별도로 관리합니다.
+GitHub Pages는 `main` 브랜치에서 한국어 페이지(`/`), 영어 페이지(`/en/`), 공용 파일(`/assets/`)을 제공합니다. 이 저장소에는 공개 페이지와 이력서, 포트폴리오에 쓰인 이미지와 영상을 담았습니다. 원본 데이터와 연구 코드, 영상 제작 도구는 별도로 관리합니다.
 
-GitHub Pages serves Korean pages at `/`, English pages at `/en/` and shared files at `/assets/` from the `main` branch. This repository contains the published pages, CVs and selected media. I keep the underlying datasets, research code and production tools separate.
+첫 화면과 About, 프로젝트 번호와 앞뒤 이동은 `content/site.json` 한 파일에서 나옵니다. 프로젝트를 더하거나 순서를 바꾸는 방법은 다음과 같습니다.
+
+1. `content/site.json`의 목록을 고치고, 그림을 `assets/gallery/`에 넣습니다.
+2. `node tools/build.mjs`로 한국어와 영어 페이지를 함께 씁니다. 글꼴에 없는 한글이 있다고 알리면 `python3 tools/font.py`에 SUIT 원본을 넣어 글꼴 조각을 다시 만듭니다.
+3. `node tools/test.mjs`로 화면 크기별 배치, 링크, 색 대비, 자판 이동을 확인합니다.
+
+GitHub Pages serves Korean pages at `/`, English pages at `/en/` and shared files at `/assets/` from the `main` branch. This repository contains the published pages, CVs and selected media. I keep the underlying datasets, research code and film tools separate.
+
+The first page, About, and the project numbers come from one file, `content/site.json`. To add or reorder projects:
+
+1. Edit the list in `content/site.json` and put the picture in `assets/gallery/`.
+2. Run `node tools/build.mjs` to write the Korean and English pages. If it reports missing Hangul letters, run `python3 tools/font.py` with the original SUIT file.
+3. Run `node tools/test.mjs` to check the layout at each window size, links, colour contrast and keyboard use.

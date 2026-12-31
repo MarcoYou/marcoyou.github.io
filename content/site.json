@@ -1,0 +1,116 @@
+{
+  "role": {"ko": "ESG·퀀트 애널리스트", "en": "ESG & Quant Analyst"},
+  "line": {
+    "ko": "AI로 공시와 무역 데이터를 읽어 주식을 연구하고, 필요한 분석 도구는 직접 만듭니다.",
+    "en": "I research equities by reading filings and trade data with AI, and build the tools that the analysis needs."
+  },
+  "intro": {
+    "ko": "AI로 공시와 무역 데이터를 읽어 기업 실적으로 연결하고, 그 결과를 펀더멘털 분석과 시스테마틱 전략에 씁니다. 공시를 AI에 잇는 Open Proxy MCP 개발을 이끌었고, 수출 모멘텀과 퀄리티 팩터를 설계했습니다.",
+    "en": "I read filings and trade data with AI, link them to company earnings, and use the results in fundamental analysis and systematic strategies. I led the development of Open Proxy MCP, which connects company filings to AI, and designed export momentum and quality factors."
+  },
+  "year": "2026",
+  "projects": [
+    {
+      "id": "open-proxy", "name": "Open Proxy MCP", "kind": "tool", "since": "2026", "tile": "op", "size": [841, 588],
+      "line": {"ko": "AI에게 건네는 한국과 미국의 모든 기업 공시", "en": "Korean and US company filings, handed to AI"}
+    },
+    {
+      "id": "world-export", "name": "World Export Data", "kind": "research", "since": "2026", "tile": "we", "size": [1100, 888],
+      "line": {"ko": "AI로 무역 데이터를 기업 실적으로 변환", "en": "Trade data turned into company earnings with AI"}
+    },
+    {
+      "id": "industry-dive", "name": "Industry Dive", "kind": "research", "since": "2026", "tile": "id", "size": [1272, 916],
+      "line": {"ko": "제품을 분해해 부품과 상장사를 잇는 공급망 지도", "en": "A supply chain map from product to part to maker"}
+    },
+    {
+      "id": "industry-in-a-minute", "name": "Industry in a Minute", "kind": "film", "since": "2026", "tile": "im", "size": [1000, 902],
+      "line": {"ko": "1분 안에 보는 반도체 공정 영상", "en": "Chipmaking steps, each explained within a minute"}
+    },
+    {
+      "id": "market-calendar", "name": "Market Calendar Widgets", "kind": "tool", "since": "2026", "tile": "mc", "size": [1308, 798],
+      "line": {"ko": "휴대폰 첫 화면에 뜨는 시장 일정", "en": "Market dates on your phone’s home screen"}
+    }
+  ],
+  "reports": [
+    {
+      "date": "2026.11", "home": true, "url": "https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156",
+      "title": {"ko": "Agentic Quant", "en": "Agentic Quant"},
+      "note": {"ko": "AI로 발굴하는 수출의 알파", "en": "Finding alpha in exports with AI"}
+    },
+    {
+      "date": "2026.09", "home": true, "url": "https://securities.miraeasset.com/bbs/board/message/view.do?categoryId=1539&messageId=2342419",
+      "title": {"ko": "기후변화발 전력시장 충격", "en": "Climate shocks in the power market"},
+      "note": {"ko": "드러나는 투자기회", "en": "Where the investment opportunities emerge"}
+    },
+    {
+      "date": "2026.06", "home": true, "url": {"ko": "/projects/open-proxy/#report", "en": "/en/projects/open-proxy/#report"},
+      "title": {"ko": "ESG × AI", "en": "ESG × AI"},
+      "note": {"ko": "기업분석, AI가 도와드릴게요", "en": "Using AI for company analysis"}
+    },
+    {
+      "date": "2026.05", "url": "https://securities.miraeasset.com/bbs/download/2144873.pdf?attachmentId=2144873",
+      "title": {"ko": "멀티플 탈출", "en": "Escape from low multiples"},
+      "note": {"ko": "코스피 적정 PBR과 PER 시나리오", "en": "Fair PBR and PER scenarios for the KOSPI"}
+    },
+    {
+      "date": "2026.03", "url": "https://securities.miraeasset.com/bbs/board/message/view.do?categoryId=1535&messageId=2338650",
+      "title": {"ko": "2026 상장사 주총 방어 전략 시나리오", "en": "How Korean companies could respond at the 2026 AGM"},
+      "note": {"ko": "상법 개정에 따른 정관과 이사 선임", "en": "Charters and director elections under the revised law"}
+    },
+    {
+      "date": "2025.11", "url": "https://securities.miraeasset.com/bbs/download/2139829.pdf?attachmentId=2139829",
+      "title": {"ko": "거버넌스 퀀트투자 방법론", "en": "Quantitative investing with governance data"},
+      "note": {"ko": "비재무정보 시대의 도래", "en": "Governance risk and the cost of equity"}
+    }
+  ],
+  "papers": [
+    {
+      "date": "2026.11", "home": true, "url": "https://doi.org/10.17256/jer.2026.31.3.002",
+      "title": {"ko": "Valuation of ESG risk", "en": "Valuation of ESG risk"},
+      "short": {"ko": "학술지 논문, 공저", "en": "Joint paper in an academic journal"},
+      "note": {"ko": "한국 시장 애널리스트 전망의 실증, 공저. Journal of Economic Research 31(3)", "en": "Joint paper on analysts’ forecasts in Korea. Journal of Economic Research 31(3)"}
+    },
+    {
+      "date": "2025.03", "url": "https://shop.elsevier.com/books/the-role-of-green-and-transition-finance-in-achieving-carbon-neutrality-and-sustainable-energy/hyun/978-0-443-24736-1",
+      "title": {"ko": "Green and Transition Finance", "en": "Green and Transition Finance"},
+      "note": {"ko": "4장 전환금융의 민간자본 확대, 공저. Elsevier", "en": "Joint chapter on private capital in transition finance. Elsevier"}
+    }
+  ],
+  "talks": [
+    {
+      "date": "2026.10", "url": "https://core.asiae.co.kr/article/2026102216365124285",
+      "title": {"ko": "제1회 서울 기후금융 컨퍼런스", "en": "1st Seoul Climate Finance Conference"},
+      "note": {"ko": "발표, 기후재해 손실을 반영한 기업가치 평가", "en": "Talk on pricing climate losses into company value"}
+    },
+    {
+      "date": "2026.09", "url": "https://www.pwc.com/kr/ko/press-room/2026/20260918.html",
+      "title": {"ko": "서울대·삼일PwC 기후 리스크 포럼", "en": "SNU and Samil PwC forum on climate risk"},
+      "note": {"ko": "패널 토론, 2026 기후산업국제박람회", "en": "Panel at the 2026 World Climate Industry Expo"}
+    },
+    {
+      "date": "2026.08", "url": "https://newstomato.com/ReadNews.aspx?no=1311960",
+      "title": {"ko": "한국기업거버넌스포럼 55차 세미나", "en": "Korea Corporate Governance Forum"},
+      "note": {"ko": "패널 토론, 우선주 디스카운트의 원인", "en": "Panel on the discount of preferred shares"}
+    },
+    {
+      "date": "2026.06", "url": "https://www.hankyung.com/article/202605208429G",
+      "title": {"ko": "한경ESG 기고", "en": "Hankyung ESG magazine"},
+      "note": {"ko": "기관투자자의 ESG 공시 활용", "en": "Column on how institutions use ESG disclosure"}
+    }
+  ],
+  "work": [
+    {"date": {"ko": "2024.10 – 현재", "en": "2024.10 – now"}, "title": {"ko": "미래에셋증권", "en": "Mirae Asset Securities"}, "note": {"ko": "ESG·퀀트 애널리스트, 투자전략팀", "en": "ESG & Quant Analyst, Investment Strategy"}},
+    {"date": "2024.02 – 2024.09", "title": {"ko": "파라마크벤처스", "en": "Paramark Ventures"}, "note": {"ko": "투자심사역", "en": "Investment Analyst"}},
+    {"date": "2021.05 – 2021.10", "title": "Scala Patrimoine", "note": {"ko": "ESG 분석 인턴, 자산운용팀", "en": "ESG Analyst Intern, Asset Management"}},
+    {"date": "2019.10 – 2020.09", "title": "AXA France", "note": {"ko": "데이터 분석가, 생명보험 계리팀", "en": "Data Analyst, Life Insurance"}}
+  ],
+  "study": [
+    {"date": "2020 – 2022", "title": "Paris School of Economics & École des Ponts ParisTech", "note": {"ko": "지속가능영향분석 석사", "en": "MSc in Sustainable Impact Analysis"}},
+    {"date": "2016 – 2020", "title": "Université Paris-Panthéon-Assas", "note": {"ko": "경제경영학 학사, 금융 전공", "en": "BSc in Economics and Business Administration, Finance"}}
+  ],
+  "skills": [
+    {"date": "2025.10", "title": {"ko": "금융투자분석사", "en": "Certified Research Analyst"}, "note": {"ko": "금융투자협회", "en": "Korea Financial Investment Association"}},
+    {"date": "2022.05", "title": "SCR", "note": {"ko": "GARP 지속가능·기후 리스크", "en": "GARP Sustainability and Climate Risk"}},
+    {"title": {"ko": "언어", "en": "Languages"}, "note": {"ko": "한국어, 영어, 프랑스어", "en": "Korean, English, French"}}
+  ]
+}
