@@ -7,7 +7,7 @@ const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/jav
 const file=u=>{let f=join(root,decodeURIComponent(new URL(u,'http://x').pathname));if(existsSync(f)&&statSync(f).isDirectory())f=join(f,'index.html');return existsSync(f)?f:null};
 const many=execFileSync(process.execPath,[join(root,'tools/build.mjs'),'--many','9'],{encoding:'utf8'}); // 프로젝트가 아홉 개일 때의 첫 화면
 const server=createServer((q,r)=>{if(q.url==='/many'){r.writeHead(200,{'content-type':type['.html']});return r.end(many)}const f=file(q.url);if(!f){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':type[extname(f)]||'application/octet-stream'});r.end(readFileSync(f))}).listen(0);
-const U=`http://127.0.0.1:${server.address().port}`,fresh=readdirSync(join(root,'content/pages')).map(f=>f.replace('.mjs','')),pages=['/','/about/','/en/','/en/about/',...fresh.flatMap(k=>[`/projects/${k}/`,`/en/projects/${k}/`])].filter(x=>!process.argv[2]||x.includes(process.argv[2])),sizes=[[320,640],[360,740],[390,844],[430,932],[600,900],[768,1024],[820,1180],[1024,768],[1180,820],[1280,620],[1280,800],[1440,900],[1920,1080]];
+const U=`http://127.0.0.1:${server.address().port}`,fresh=readdirSync(join(root,'content/pages')).map(f=>f.replace('.mjs','')),pages=['/','/about/','/en/','/en/about/',...fresh.flatMap(k=>[`/projects/${k}/`,`/en/projects/${k}/`])].filter(x=>!process.argv[2]||x.includes(process.argv[2])),sizes=[[320,640],[360,740],[390,844],[430,932],[600,900],[768,1024],[820,1180],[1024,768],[1180,820],[1280,620],[1366,650],[1536,730],[1280,800],[1440,900],[1920,1080]];
 const bad=[];let n=0;const fail=(...a)=>bad.push(a.join(' ')),ok=(c,...a)=>{n++;if(!c)fail(...a)};
 const b=await chromium.launch();
 const jobs=[];for(const path of pages)for(const theme of ['light','dark'])jobs.push([path,theme]);
@@ -30,6 +30,8 @@ await Promise.all(jobs.map(async([path,theme])=>{
       for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const[a,b,c,d,s,e]=boxes[i],[A,B,C,D,S,E]=boxes[j];if(e.contains(E)||E.contains(e)||e===E)continue;const x=Math.min(c,C)-Math.max(a,A),y=Math.min(d,D)-Math.max(b,B);if(x>2&&y>4)out.push('겹침 '+s+' / '+S)}
       // 제목 상자 안의 글이 칸을 벗어나지 않고, 상자의 윗선이 제목 글자에 닿지 않는다
       {const n=document.querySelector('.nm'),h=n.querySelector('h1'),g=document.createRange();g.selectNodeContents(h);const q=[...g.getClientRects()].filter(x=>x.width>1).at(-1),line=n.getBoundingClientRect().left+parseFloat(getComputedStyle(n,'::after').left),d=line-q.right,size=parseFloat(getComputedStyle(h).fontSize);if(d<size*.03||d>size*.6)out.push('윗선 자리 '+Math.round(d)+'px');if(line>n.getBoundingClientRect().right-12)out.push('윗선이 보이지 않음')}
+      // 컴퓨터에서는 표지가 한 화면이다: 소개 상자가 아래 줄에 붙지 않는다
+      if(W>=900){const d=document.querySelector('.cv footer').getBoundingClientRect().top-document.querySelector('.nm').getBoundingClientRect().bottom;if(d<14)out.push('소개 상자와 아래 줄 사이 '+Math.round(d)+'px')}
       for(const k of document.querySelectorAll('.nm')){const r=k.getBoundingClientRect();for(const x of k.querySelectorAll('p,b,h3')){const q=x.getBoundingClientRect();if(q.bottom>r.bottom+1||q.right>r.right+1)out.push('칸 밖 '+x.textContent.slice(0,20))}}
       for(const i of document.images)if(getComputedStyle(i).display!=='none'&&(!i.complete||!i.naturalWidth))out.push('그림 없음 '+i.src);
       // 휴대폰에서 누르는 자리는 24픽셀 이상
