@@ -48,7 +48,7 @@ ${[['far',L('3일 전','3 days before'),L('열차가 떨어져 있습니다','Th
 <p class="ld">${L('2027년 일정을 발표 기관과 보도에서 모았습니다. 위젯이 한 시간마다 새 목록을 받으므로 바뀐 날짜가 저절로 반영됩니다.','The dates for 2027 come from the issuing bodies and the press. The widget fetches a new list every hour, so changed dates update by themselves.')}</p>
 <table class="big ev"><caption class="sr">${L('일정과 출처','Events and sources')}</caption><thead><tr><th scope="col">${L('지역','Region')}</th><th scope="col">${L('일정','Events')}</th><th scope="col">${L('출처','Sources')}</th></tr></thead><tbody>
 ${[[L('미국','US'),L('금리 결정, 고용, 물가, GDP','Rates, jobs, prices, GDP'),L('연방준비제도, 노동통계국, 예산관리국','Fed, BLS, OMB')],
-[L('한국','Korea'),L('금리 결정, 수출입, 산업활동, 만기일','Rates, trade, industry, expiries'),L('산업통상부, 국가데이터처, 거래소','Trade ministry, statistics office, KRX')],
+[L('한국','Korea'),L('금리 결정, 수출입, 산업활동, 만기일','Rates, trade, industry, expiries'),L('산업통상부, 국가데이터처, 거래소, 언론 보도','Trade ministry, statistics office, KRX, press')],
 [L('유럽, 일본, 영국','Europe, Japan, UK'),L('금리 결정','Rates'),L('유럽중앙은행, 일본은행, 영란은행','ECB, BoJ, BoE')],
 [L('중국','China'),L('양회, 중앙경제공작회의','Two Sessions, economic conference'),L('정부망, 신화통신','Government site, Xinhua')],
 [L('지수와 행사','Indices, events'),L('지수 변경, G20, OPEC+, CES','Index changes, G20, OPEC+, CES'),L('MSCI, 나스닥, 주최 기관','MSCI, Nasdaq, organisers')]].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('\n')}

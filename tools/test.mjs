@@ -61,11 +61,11 @@ for(const[w,h]of[[390,844],[820,1180],[1024,768],[1440,900]]){
   await p.evaluate(()=>document.querySelector('.gs .i').focus());await p.waitForTimeout(250);same(await at(),one,'자판으로 앞쪽 프로젝트에 가기');
   if(w>=1180)ok(await p.evaluate(()=>document.documentElement.scrollHeight<=innerHeight+1),'넘기기',w,'한 화면에 들어오지 않음');const tall=await p.$$eval('.gs .s',a=>[...new Set(a.map(e=>Math.round(e.getBoundingClientRect().height)))]);ok(tall.at(-1)-tall[0]<3,'넘기기',w,'면마다 그림 높이가 다름',tall.join());await c.close();
 }
-// 견본의 밝기, 화면 고르기, 영상
+// 견본의 테마, 화면 고르기, 영상
 for(const lang of ['','/en'])for(const w of [390,1440]){
   const c=await b.newContext({viewport:{width:w,height:900}}),p=await c.newPage();p.on('pageerror',e=>fail('디자인 시스템',e.message));await p.goto(U+lang+'/projects/design-systems/',{waitUntil:'networkidle'});
   const dark=()=>p.$$eval('.p .dark',a=>a.map(e=>getComputedStyle(e).visibility==='visible'&&getComputedStyle(e).clipPath==='inset(0px)').map(Number).join('')),pick=async id=>{await p.evaluate(i=>document.getElementById(i).click(),id);await p.waitForTimeout(900)};
-  ok(await dark()==='000110',lang,w,'섞어 보기',await dark());await pick('sheet-night');ok(await dark()==='111111',lang,w,'어둡게',await dark());await pick('sheet-day');ok(await dark()==='000000',lang,w,'밝게',await dark());
+  ok(await dark()==='000110',lang,w,'혼합',await dark());await pick('sheet-night');ok(await dark()==='111111',lang,w,'다크',await dark());await pick('sheet-day');ok(await dark()==='000000',lang,w,'라이트',await dark());
   const top=()=>p.$$eval('.v',a=>a.filter(e=>getComputedStyle(e).visibility==='visible').map(e=>e.classList[1]).join());
   if(w>900){ok(await top()==='v-sage',lang,'첫 화면',await top());await pick('screen-onyx');ok(await top()==='v-onyx',lang,'고른 화면',await top())}else ok((await top()).split(',').length===6,lang,'휴대폰에서 여섯 화면',await top());
   await p.locator('.mv').first().scrollIntoViewIfNeeded();await p.waitForTimeout(900);const plays=()=>p.$eval('.mv video',v=>!v.paused);ok(await plays(),lang,w,'영상이 돌지 않음');await p.locator('.mv').first().click();ok(!await plays(),lang,w,'눌러도 멈추지 않음');await c.close();

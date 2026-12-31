@@ -9,7 +9,7 @@ export default ({L,img,file,video,tab})=>({
   text:L('화면을 말로 요청하면 AI가 같은 부품과 규칙으로 그립니다. 부드러운 Soft UI 셋, 단정한 Quant UI 셋입니다.','Ask for a screen in plain words, and AI draws it with the same parts and rules. Three in Soft UI, three in Quant UI.'),
   about:L('AI가 같은 부품과 규칙으로 금융 화면을 그리게 하는 디자인 시스템 여섯입니다. 시스템마다 밝은 화면과 어두운 화면이 한 쌍입니다.','Six design systems that let AI draw finance screens with the same parts and rules. Each has a light and a dark theme.'),
   main:`<section>
-<div class="hd"><h2>${L('견본','Specimens')}</h2><fieldset class="sw"><legend class="sr">${L('견본의 밝기','Theme of the specimens')}</legend>${[['mix',L('섞어서','Mixed')],['day',L('밝게','Light')],['night',L('어둡게','Dark')]].map(([k,t],i)=>`<label><input type="radio" name="sheet" id="sheet-${k}"${i?'':' checked'}><span>${t}</span></label>`).join('')}</fieldset></div>
+<div class="hd"><h2>${L('견본','Specimens')}</h2><fieldset class="sw"><legend class="sr">${L('견본의 테마','Theme of the specimens')}</legend>${[['mix',L('혼합','Mixed')],['day',L('라이트','Light')],['night',L('다크','Dark')]].map(([k,t],i)=>`<label><input type="radio" name="sheet" id="sheet-${k}"${i?'':' checked'}><span>${t}</span></label>`).join('')}</fieldset></div>
 <div class="sh">
 ${six.map(([id,name,night])=>`<div class="p${night?' n':''}">${[['light',L('밝은 화면','light theme')],['dark',L('어두운 화면','dark theme')]].map(([t,say])=>`<a class="${t}" href="${file(`${id}-${t}.webp`)}" target="_blank" rel="noopener">${img(`${id}-${t}-s.webp`,`${name}, ${say}`)}<span class="sr"> ${tab}</span></a>`).join('')}</div>`).join('\n')}
 </div>

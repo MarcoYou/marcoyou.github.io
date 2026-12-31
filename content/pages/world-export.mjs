@@ -52,7 +52,7 @@ ${src(page(8),page(11,12))}
 ${count({all:33,on:28,cols:11,say:L('33개사 가운데 28곳 일치','28 of 33 companies')})}
 <p class="cap">${L('2026년 3분기 실적을 먼저 낸 33개사 가운데 <b>28곳</b>에서 수출과 매출이 같은 방향으로 움직였습니다.','Exports and revenue moved the same way at <b>28</b> of the first 33 companies to report 3Q26.')}</p>
 <table><caption class="sr">${L('전년 대비 증감률','Change on the year')}</caption><thead><tr><th scope="col">${L('전년 대비','On the year')}</th><th scope="col">${L('품목 수출','Exports')}</th><th scope="col">${L('실제 매출','Revenue')}</th></tr></thead><tbody>${[[L('SK하이닉스','SK hynix'),'311.7','327.9'],[L('고려아연','Korea Zinc'),'43.1','46.3'],[L('세아제강','SeAH Steel'),'43.1','43.8']].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>+${b}%</td><td>+${c}%</td></tr>`).join('')}</tbody></table>
-<p class="cap">${L('증가율의 오차는 중앙값 13%p입니다.','The growth rates miss by 13 points at the median.')}</p>
+<p class="cap">${L('품목 수출은 제품별 매출 비중으로 가중 평균한 증가율입니다. 매출 증가율과의 오차는 중앙값 13%p입니다.','Export growth is weighted by each company’s product mix. It misses revenue growth by 13 points at the median.')}</p>
 ${src(page(40))}</div>
 <div class="pn2 k" id="study"><h3>${L('시스테마틱','Systematic')}</h3><p>${L('수출 증가율이 높은 품목의 기업을 매달 담습니다.','Each month, hold the companies whose exports grow fastest.')}</p>
 <fieldset class="sw"><legend class="sr">${L('보유 기간','Holding period')}</legend>${held.map(([m],i)=>`<label><input type="radio" name="hold" id="hold-${m}"${i?'':' checked'}><span>${L(`${m}개월`,`${m} months`)}</span></label>`).join('')}</fieldset>
