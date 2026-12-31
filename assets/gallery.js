@@ -11,3 +11,17 @@
     document.startViewTransition(()=>set(dark)).finished.finally(()=>h.classList.remove("flip"));
   });
 })();
+// 일곱 번째 프로젝트부터: 여섯 칸씩 좌우로 넘긴다. 손으로 밀어도 번호가 따라온다
+(()=>{
+  const box=document.querySelector(".gs"),bar=document.querySelector(".pg");if(!box||!bar)return;
+  const [back,on]=bar.querySelectorAll("button"),n=box.children.length,at=()=>Math.round(box.scrollLeft/(box.scrollWidth-box.clientWidth||1)*(n-1));
+  const show=()=>{const i=at();bar.querySelector("span").textContent=`${i+1} / ${n}`;back.setAttribute("aria-disabled",i===0);on.setAttribute("aria-disabled",i===n-1)};
+  bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.getAttribute("aria-disabled")==="true")return;const i=Math.max(0,Math.min(n-1,at()+ +b.dataset.go));box.scrollTo({left:(box.scrollWidth-box.clientWidth)*i/(n-1),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+  box.addEventListener("scroll",()=>requestAnimationFrame(show),{passive:true});addEventListener("resize",show);show();
+})();
+// 영상은 화면에 들어오면 돌고 나가면 멈춘다. 누르면 멈추거나 다시 돈다
+(()=>{
+  const all=[...document.querySelectorAll(".mv")];if(!all.length)return;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const see=new IntersectionObserver(list=>{for(const x of list){const v=x.target.firstElementChild;if(x.isIntersecting&&!still&&!v.dataset.held)v.play().catch(()=>{});else if(!x.isIntersecting)v.pause()}},{threshold:.35});
+  for(const b of all){see.observe(b);b.addEventListener("click",()=>{const v=b.firstElementChild;if(v.paused){delete v.dataset.held;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}})}
+})();

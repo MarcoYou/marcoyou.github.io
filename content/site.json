@@ -27,23 +27,27 @@
       "line": {"ko": "1분 안에 보는 반도체 공정 영상", "en": "Chipmaking steps, each explained within a minute"}
     },
     {
-      "id": "market-calendar", "name": "Market Calendar Widgets", "kind": "tool", "since": "2026", "tile": "mc", "size": [1308, 798],
+      "id": "market-calendar", "name": "Market Calendar Widgets", "short": "Market Calendar", "kind": "tool", "since": "2026", "tile": "mc", "size": [1308, 798],
       "line": {"ko": "휴대폰 첫 화면에 뜨는 시장 일정", "en": "Market dates on your phone’s home screen"}
+    },
+    {
+      "id": "design-systems", "name": "Design Systems", "kind": "design", "since": "2026", "tile": "ds", "size": [1100, 685],
+      "line": {"ko": "AI가 바로 쓰는 금융 화면 디자인 시스템 여섯", "en": "Six design systems for finance, ready for AI to use"}
     }
   ],
   "reports": [
     {
-      "date": "2026.11", "home": true, "url": "https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156",
+      "date": "2026.11", "url": "https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156",
       "title": {"ko": "Agentic Quant", "en": "Agentic Quant"},
       "note": {"ko": "AI로 발굴하는 수출의 알파", "en": "Finding alpha in exports with AI"}
     },
     {
-      "date": "2026.09", "home": true, "url": "https://securities.miraeasset.com/bbs/board/message/view.do?categoryId=1539&messageId=2342419",
+      "date": "2026.09", "url": "https://securities.miraeasset.com/bbs/board/message/view.do?categoryId=1539&messageId=2342419",
       "title": {"ko": "기후변화발 전력시장 충격", "en": "Climate shocks in the power market"},
       "note": {"ko": "드러나는 투자기회", "en": "Where the investment opportunities emerge"}
     },
     {
-      "date": "2026.06", "home": true, "url": {"ko": "/projects/open-proxy/#report", "en": "/en/projects/open-proxy/#report"},
+      "date": "2026.06", "url": {"ko": "/projects/open-proxy/#report", "en": "/en/projects/open-proxy/#report"},
       "title": {"ko": "ESG × AI", "en": "ESG × AI"},
       "note": {"ko": "기업분석, AI가 도와드릴게요", "en": "Using AI for company analysis"}
     },
@@ -65,9 +69,8 @@
   ],
   "papers": [
     {
-      "date": "2026.11", "home": true, "url": "https://doi.org/10.17256/jer.2026.31.3.002",
+      "date": "2026.11", "url": "https://doi.org/10.17256/jer.2026.31.3.002",
       "title": {"ko": "Valuation of ESG risk", "en": "Valuation of ESG risk"},
-      "short": {"ko": "학술지 논문, 공저", "en": "Joint paper in an academic journal"},
       "note": {"ko": "한국 시장 애널리스트 전망의 실증, 공저. Journal of Economic Research 31(3)", "en": "Joint paper on analysts’ forecasts in Korea. Journal of Economic Research 31(3)"}
     },
     {

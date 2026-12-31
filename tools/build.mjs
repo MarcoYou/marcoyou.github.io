@@ -1,27 +1,33 @@
 // content/site.json 하나로 첫 화면, About, 프로젝트 번호와 앞뒤 이동을 한국어와 영어로 함께 쓴다.
+// content/pages/이름.mjs 가 있는 프로젝트는 그 페이지도 쓴다.
 //   node tools/build.mjs          페이지를 쓴다
 //   node tools/build.mjs --check  목록과 페이지가 어긋나면 알려 준다
-import {readFileSync as read,writeFileSync,existsSync} from 'node:fs';
+//   node tools/build.mjs --many 9 프로젝트가 아홉 개일 때의 첫 화면을 쓰지 않고 보여 준다 (시험용)
+import {readFileSync as read,writeFileSync,existsSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const site=JSON.parse(read(root+'content/site.json','utf8'));
-const check=process.argv.includes('--check');
+const check=process.argv.includes('--check'),many=+process.argv[process.argv.indexOf('--many')+1]*process.argv.includes('--many');
 const SITE='https://marcoyou.github.io';
-const MAX=6; // 첫 화면은 늘 여섯 칸까지. 일곱 번째부터는 전체 목록이 따로 생긴다
+const MAX=6; // 첫 화면은 여섯 칸씩. 일곱 번째부터는 좌우로 넘긴다
+if(many)site.projects=Array.from({length:many},(_,i)=>site.projects[i%site.projects.length]);
 const stale=[];
-const put=(path,text)=>{const now=existsSync(root+path)?read(root+path,'utf8'):'';if(now===text)return;if(check)stale.push(path);else{writeFileSync(root+path,text);console.log('썼음',path)}};
+const put=(path,text)=>{if(many)return;const now=existsSync(root+path)?read(root+path,'utf8'):'';if(now===text)return;if(check)stale.push(path);else{writeFileSync(root+path,text);console.log('썼음',path)}};
 const v=f=>`/assets/${f}?v=${createHash('sha1').update(read(root+'assets/'+f)).digest('hex').slice(0,10)}`;
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const no=i=>String(i+1).padStart(2,'0');
+// WebP 그림의 가로와 세로
+const dim=f=>{const b=read(root+'assets/'+f),k=b.toString('latin1',12,16);return k==='VP8X'?[1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)]:k==='VP8L'?[1+(b.readUInt32LE(21)&0x3fff),1+(b.readUInt32LE(21)>>>14&0x3fff)]:[b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff]};
+const pages={};for(const p of site.projects)if(existsSync(root+`content/pages/${p.id}.mjs`))pages[p.id]=(await import(new URL(`../content/pages/${p.id}.mjs`,import.meta.url))).default;
 
 const W={
-  ko:{home:'/',about:'/about/',projects:'프로젝트',all:'전체 프로젝트',research:'발간 연구',cv:'이력서',pdf:['국문 이력서','ko'],pdf2:['English CV','en'],work:'경력',study:'학력',papers:'논문과 저서',talks:'발표와 기고',skills:'자격과 언어',
-    who:'유건호',firm:['미래에셋증권','투자전략팀'],sel:'선정 작업',skip:'본문으로 이동',nav:'메뉴',tab:'새 탭에서 열기',dark:'어두운 화면으로 전환',light:'밝은 화면으로 전환',other:['EN','English'],
+  ko:{home:'/',about:'/about/',projects:'프로젝트',before:'이전 프로젝트',after:'다음 프로젝트',research:'발간 연구',cv:'이력서',pdf:['국문 이력서','ko'],pdf2:['English CV','en'],work:'경력',study:'학력',papers:'논문과 저서',talks:'발표와 기고',skills:'자격과 언어',
+    who:'유건호',firm:['미래에셋증권','투자전략팀'],sel:'선정 작업',back:'이전 여섯 개',on:'다음 여섯 개',skip:'본문으로 이동',nav:'메뉴',tab:'새 탭에서 열기',dark:'어두운 화면으로 전환',light:'밝은 화면으로 전환',other:['EN','English'],
     title:'유건호 · Marco You · ESG·퀀트 리서치',atitle:'About · 유건호 · Marco You',kinds:{tool:'도구',research:'리서치',film:'영상',design:'디자인'}},
-  en:{home:'/en/',about:'/en/about/',projects:'Projects',all:'All projects',research:'Publications',cv:'Résumé',pdf:['English CV','en'],pdf2:['국문 이력서','ko'],work:'Experience',study:'Education',papers:'Papers and books',talks:'Talks and columns',skills:'Credentials',
-    who:'Geonho You',firm:['Mirae Asset Securities','Investment Strategy'],sel:'Selected work',skip:'Skip to content',nav:'Menu',tab:'opens in a new tab',dark:'Switch to dark mode',light:'Switch to light mode',other:['KO','한국어'],
+  en:{home:'/en/',about:'/en/about/',projects:'Projects',before:'Previous project',after:'Next project',research:'Publications',cv:'Résumé',pdf:['English CV','en'],pdf2:['국문 이력서','ko'],work:'Experience',study:'Education',papers:'Papers and books',talks:'Talks and columns',skills:'Credentials',
+    who:'Geonho You',firm:['Mirae Asset Securities','Investment Strategy'],sel:'Selected work',back:'Previous six',on:'Next six',skip:'Skip to content',nav:'Menu',tab:'opens in a new tab',dark:'Switch to dark mode',light:'Switch to light mode',other:['KO','한국어'],
     title:'Marco You · ESG & Quant Research',atitle:'About · Geonho You · Marco You',kinds:{tool:'Tool',research:'Research',film:'Film',design:'Design'}},
 };
 
@@ -33,27 +39,27 @@ for(const lang of ['ko','en']){
   const out=u=>/^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':'';
   const tab=u=>/^https?:/.test(u)?`<span class="sr"> ${w.tab}</span>`:'';
 
-  const head=(title,text,path,view)=>`<!doctype html>
-<html lang="${lang}" data-theme="light" data-view="${view}">
+  const head=(title,text,path,view,share='gallery')=>`<!doctype html>
+<html lang="${lang}" data-theme="light" data-view="${view}"${view==='project'?` data-order="${site.projects.map(p=>p.id).join(' ')}"`:''}>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; script-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#dbd5ca">
 <title>${esc(title)}</title><meta name="description" content="${esc(text)}">
 <link rel="canonical" href="${SITE}${base}${path}"><link rel="alternate" hreflang="ko" href="${SITE}${path}"><link rel="alternate" hreflang="en" href="${SITE}/en${path}">
-<meta property="og:title" content="${esc(title)}"><meta property="og:site_name" content="Marco You"><meta property="og:type" content="website"><meta property="og:description" content="${esc(text)}"><meta property="og:locale" content="${lang==='ko'?'ko_KR':'en_US'}"><meta property="og:url" content="${SITE}${base}${path}"><meta property="og:image" content="${SITE}/assets/share-gallery.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marco You"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${esc(title)}"><meta property="og:site_name" content="Marco You"><meta property="og:type" content="website"><meta property="og:description" content="${esc(text)}"><meta property="og:locale" content="${lang==='ko'?'ko_KR':'en_US'}"><meta property="og:url" content="${SITE}${base}${path}"><meta property="og:image" content="${SITE}/assets/share-${share}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Marco You"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/my.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="/assets/instrument.woff2" type="font/woff2" crossorigin>${lang==='ko'?'<link rel="preload" as="font" href="/assets/gallery-ko.woff2" type="font/woff2" crossorigin>':''}
-<script src="${v('theme.js')}"></script><link rel="stylesheet" href="${v('gallery.css')}"><script defer src="${v('gallery.js')}"></script>
+<script src="${v('theme.js')}"></script>${view==='project'?`<script src="${v('turn.js')}"></script>`:''}<link rel="stylesheet" href="${v('gallery.css')}"><script defer src="${v('gallery.js')}"></script>
 </head>`;
 
-  const cover=(path,h1,kind,role,text)=>`<header class="cv">
+  const cover=(path,h1,kind,role,text,foot)=>`<header class="cv">
 <nav aria-label="${w.nav}">${path==='/'?'':`<a class="home" href="${w.home}">Marco You</a>`}<a href="${w.about}"${path==='/about/'?' aria-current="page"':''}>About</a><a href="https://www.linkedin.com/in/gyou" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr"> ${w.tab}</span></a><a href="https://github.com/MarcoYou" target="_blank" rel="noopener noreferrer">GitHub<span class="sr"> ${w.tab}</span></a>
 <span class="end"><button type="button" data-theme-button data-light="${w.dark}" data-dark="${w.light}" aria-label="${w.dark}"><svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></svg></button><a href="${o==='ko'?'':'/en'}${path}" lang="${o}" hreflang="${o}" aria-label="${w.other[1]}">${w.other[0]}</a></span></nav>
 <div class="nm${kind}"><h1>${h1}</h1><div class="tx"><b>${role}</b><p>${text}</p></div></div>
-<footer><div><b>${w.who}</b></div><div>${w.firm[0]}<br><b>${w.firm[1]}</b></div><div>${w.sel}<br><b>${site.year}</b></div></footer>
+<footer>${foot||`<div><b>${w.who}</b></div><div>${w.firm[0]}<br><b>${w.firm[1]}</b></div><div>${w.sel}<br><b>${site.year}</b></div>`}</footer>
 </header>`;
-  const page=(path,view,title,text,cv,main,cls)=>`${head(title,text,path,view)}
+  const page=(path,view,title,text,cv,main,cls,share)=>`${head(title,text,path,view,share)}
 <body><a class="skip" href="#main">${w.skip}</a>
 <div class="bk">
 ${cv}
@@ -63,17 +69,18 @@ ${main}
 </div></body></html>
 `;
 
-  // 첫 화면
-  const first=site.projects.slice(0,MAX);
-  const card=(p,i)=>`<a class="i" href="${base}/projects/${p.id}/"><div class="s ${p.tile}"><img src="${v(`gallery/${p.id}.webp`)}" width="${p.size[0]}" height="${p.size[1]}" alt=""></div><h3 class="tg"><span>${no(i)}</span><span>${esc(p.name)}</span></h3><p>${say(p.line)}</p></a>`;
-  const news=[...site.reports,...site.papers].filter(x=>x.home).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4);
-  const research=first.length<MAX?`\n<section class="pb"><h3>${w.research}</h3><ul>${news.map(r=>`<li><a href="${esc(t(r.url))}"${out(t(r.url))}><b>${say(r.title)}<span>${r.date}</span></b><p>${say(r.short||r.note)}${tab(t(r.url))}</p></a></li>`).join('')}</ul></section>`:'';
-  const more=site.projects.length>MAX?`<a class="tg" href="${base}/projects/"><span>${w.all}</span><span>${site.projects.length}</span></a>`:'';
-  put(`${base.slice(1)}${base?'/':''}index.html`,page('/','home',w.title,t(site.line),cover('/','Marco<br>You','',say(site.role),say(site.line)),
-`<h2>${w.projects}</h2>${more}
-<div class="g">
-${first.map(card).join('\n')}${research}
-</div>`,'fit'));
+  // 첫 화면: 여섯 칸씩, 일곱 번째 프로젝트부터는 좌우로 넘긴다
+  const arrow=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d<0?'M19 12H5m5.5-5.5L5 12l5.5 5.5':'M5 12h14m-5.5-5.5L19 12l-5.5 5.5'}"/></svg>`;
+  const card=(p,i)=>`<a class="i" href="${base}/projects/${p.id}/"><div class="s ${p.tile}"><img src="${v(`gallery/${p.id}.webp`)}" width="${p.size[0]}" height="${p.size[1]}" alt=""${i<MAX?'':' loading="lazy"'}></div><h3 class="tg"><span>${no(i)}</span><span>${p.short?`${esc(p.short)}<i>${esc(p.name.slice(p.short.length))}</i>`:esc(p.name)}</span></h3><p>${say(p.line)}</p></a>`; // short: 좁은 휴대폰에서 줄이 바뀌지 않게 뒷말을 접는다
+  const cards=site.projects.map(card),grids=[];if(cards.length>MAX)while(cards.length%MAX)cards.push('<div class="i no" aria-hidden="true"><div class="s"></div><h3 class="tg"><span>&nbsp;</span></h3><p>&nbsp;<br>&nbsp;</p></div>'); // 빈 칸도 자리를 차지해야 면마다 그림 크기가 같다
+  while(cards.length)grids.push(`<div class="g">\n${cards.splice(0,MAX).join('\n')}\n</div>`);
+  const home=page('/','home',w.title,t(site.line),cover('/','Marco<br>You','',say(site.role),say(site.line)),grids.length<2?`<h2>${w.projects}</h2>\n${grids[0]}`:
+`<div class="hd"><h2>${w.projects}</h2><div class="pg"><button type="button" data-go="-1" aria-label="${w.back}">${arrow(-1)}</button><span role="status">1 / ${grids.length}</span><button type="button" data-go="1" aria-label="${w.on}">${arrow(1)}</button></div></div>
+<div class="gs">
+${grids.join('\n')}
+</div>`,'fit');
+  if(many&&lang==='ko')console.log(home);
+  put(`${base.slice(1)}${base?'/':''}index.html`,home);
 
   // About
   const row=r=>{const u=t(r.url),b=`<b><em>${say(r.title)}</em>${r.date?`<span>${t(r.date)}</span>`:''}</b><p>${say(r.note)}${u?tab(u):''}</p>`;return `<li>${u?`<a href="${esc(u)}"${out(u)}>${b}</a>`:`<div>${b}</div>`}</li>`};
@@ -91,11 +98,24 @@ ${block(w.talks,site.talks)}
 ${block(w.skills,site.skills)}
 </div>`,'plain'));
 
-  // 프로젝트 페이지의 번호와 앞뒤 이동
-  site.projects.forEach((p,i)=>{
-    const path=`${base.slice(1)}${base?'/':''}projects/${p.id}/index.html`,s=read(root+path,'utf8'),a=site.projects[i-1],z=site.projects[i+1];
+  // 프로젝트 페이지: 새 양식은 통째로 쓰고, 예전 양식은 번호와 앞뒤 이동만 맞춘다
+  if(!many)site.projects.forEach((p,i)=>{
+    const path=`${base.slice(1)}${base?'/':''}projects/${p.id}/index.html`,a=site.projects[i-1],z=site.projects[i+1],all=String(site.projects.length).padStart(2,'0');
+    if(pages[p.id]){
+      const f=n=>`${p.id}/${lang}/${n}`,g=pages[p.id]({L:(ko,en)=>lang==='ko'?ko:en,lang,tab:w.tab,file:n=>v(f(n)),
+        img:(n,alt,cls)=>{const[x,y]=dim(f(n));return `<img${cls?` class="${cls}"`:''} src="${v(f(n))}" width="${x}" height="${y}" alt="${esc(alt)}" loading="lazy" decoding="async">`},
+        video:(n,name)=>{const[x,y]=dim(f(n+'.webp'));return `<button type="button" class="mv" aria-label="${esc(name)}"><video muted loop playsinline preload="none" width="${x}" height="${y}" poster="${v(f(n+'.webp'))}"><source src="${v(f(n+'.mp4'))}" type="video/mp4"></video></button>`}});
+      const step=(x,name,d)=>x?`<a href="${base}/projects/${x.id}/" title="${esc(x.name)}" aria-label="${name}, ${esc(x.name)}">${arrow(d)}</a>`:'';
+      const end=(x,name,d)=>x?`<a class="${d<0?'l':'r'}" href="${base}/projects/${x.id}/">${d<0?arrow(d):''}<span><small>${name}</small>${esc(x.name)}</span>${d>0?arrow(d):''}</a>`:'';
+      mkdirSync(root+path.replace(/index\.html$/,''),{recursive:true});
+      put(path,page(`/projects/${p.id}/`,'project',`${p.name} · ${lang==='ko'?'유건호 · ':''}Marco You`,g.about,cover(`/projects/${p.id}/`,g.h1,' '+g.word,say(p.line),g.text,`<div><b>${no(i)}</b> / ${all}</div><div>${w.kinds[p.kind]}<br><b>${p.since}</b></div><div class="nx">${step(a,w.before,-1)}${step(z,w.after,1)}</div>`),
+`${g.main}
+<nav class="pn" aria-label="${w.projects}">${end(a,w.before,-1)}${end(z,w.after,1)}</nav>`,'pj',g.share));
+      return;
+    }
+    const s=read(root+path,'utf8');
     const link=(x,name,arrow)=>x?`<a href="${base}/projects/${x.id}/" title="${esc(x.name)}" aria-label="${name} · ${esc(x.name)}"><i class="icon arrow-${arrow}" aria-hidden="true"></i></a>`:'';
-    const nav=`${link(a,lang==='ko'?'이전 프로젝트':'Previous project','left')}<span>${no(i)} <span class="bar">/</span> ${String(site.projects.length).padStart(2,'0')}</span>${link(z,lang==='ko'?'다음 프로젝트':'Next project','right')}`;
+    const nav=`${link(a,w.before,'left')}<span>${no(i)} <span class="bar">/</span> ${all}</span>${link(z,w.after,'right')}`;
     const re=/(<nav class="index-nav"[^>]*>)[\s\S]*?(<\/nav>)/;
     if(!re.test(s)){console.log('번호 자리를 찾지 못함',path);process.exitCode=1;return}
     put(path,s.replace(re,(_,x,y)=>x+nav+y));
@@ -103,7 +123,7 @@ ${block(w.skills,site.skills)}
 }
 
 // 한글 글꼴 조각에 없는 글자가 있으면 알린다
-const have=new Set(read(root+'content/glyphs.txt','utf8')),need=new Set([...read(root+'content/site.json','utf8'),...JSON.stringify(W)].filter(c=>/[\u3000-\u303f\u3130-\u318f\uac00-\ud7a3]/.test(c)));
-const lack=[...need].filter(c=>!have.has(c));
+const have=new Set(read(root+'content/glyphs.txt','utf8')),need=new Set([...read(root+'content/site.json','utf8'),...Object.keys(pages).map(k=>read(root+`content/pages/${k}.mjs`,'utf8')).join(''),...JSON.stringify(W)].filter(c=>/[\u3000-\u303f\u3130-\u318f\uac00-\ud7a3]/.test(c)));
+const lack=many?[]:[...need].filter(c=>!have.has(c));
 if(lack.length){console.log('글꼴 조각에 없는 글자:',lack.join(''),'→ python3 tools/font.py <SUIT 원본>');process.exitCode=1}
 if(check){console.log(stale.length?'목록과 어긋난 페이지: '+stale.join(', '):'목록과 페이지가 같음');if(stale.length)process.exitCode=1}
