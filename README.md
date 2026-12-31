@@ -41,7 +41,7 @@ GitHub Pages는 `main` 브랜치에서 한국어 페이지(`/`), 영어 페이�
 첫 화면과 About, 프로젝트 번호와 앞뒤 이동은 `content/site.json` 한 파일에서 나옵니다. 프로젝트를 더하거나 순서를 바꾸는 방법은 다음과 같습니다.
 
 1. `content/site.json`의 목록을 고치고, 그림을 `assets/gallery/`에 넣습니다. 첫 화면은 여섯 칸이고, 일곱 번째 프로젝트부터는 좌우로 넘기는 화살표가 생깁니다.
-2. 프로젝트 페이지의 글과 그림은 `content/pages/`에 한국어와 영어를 나란히 적습니다.
+2. 프로젝트 페이지의 글과 그림은 `content/pages/`에 한국어와 영어를 나란히 적습니다. 숫자는 `content/lib/charts.mjs`가 차트로 바꿉니다.
 3. `node tools/build.mjs`로 한국어와 영어 페이지를 함께 씁니다. 글꼴에 없는 한글이 있다고 알리면 `python3 tools/font.py`에 SUIT 원본을 넣어 글꼴 조각을 다시 만듭니다.
 4. `node tools/test.mjs`로 화면 크기별 배치, 링크, 색 대비, 자판 이동을 확인합니다.
 
@@ -50,6 +50,6 @@ GitHub Pages serves Korean pages at `/`, English pages at `/en/` and shared file
 The first page, About, and the project numbers come from one file, `content/site.json`. To add or reorder projects:
 
 1. Edit the list in `content/site.json` and put the picture in `assets/gallery/`. The first page holds six projects; from the seventh on, arrows lead to the next six.
-2. Write the text and pictures of the project page in `content/pages/`, Korean and English side by side.
+2. Write the text and pictures of the project page in `content/pages/`, Korean and English side by side. `content/lib/charts.mjs` turns numbers into charts.
 3. Run `node tools/build.mjs` to write the Korean and English pages. If it reports missing Hangul letters, run `python3 tools/font.py` with the original SUIT file.
 4. Run `node tools/test.mjs` to check the layout at each window size, links, colour contrast and keyboard use.

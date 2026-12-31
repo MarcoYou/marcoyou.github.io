@@ -23,7 +23,8 @@ await Promise.all(jobs.map(async([path,theme])=>{
       while(tw.nextNode()){const t=tw.currentNode,e=t.parentElement;if(!t.data.trim()||!vis(e))continue;
         for(const m of t.data.matchAll(/\S+/g)){const g=document.createRange();g.setStart(t,m.index);g.setEnd(t,m.index+m[0].length);const q=[...g.getClientRects()].filter(x=>x.width>.5);if(!q.length)continue;
           if(new Set(q.map(x=>Math.round(x.top))).size>1&&!/[-–/]/.test(m[0]))out.push('낱말 끊김 '+m[0]);
-          const x=q[0];if(x.left<-1||q.at(-1).right>W+1)out.push('화면 밖 '+m[0]);boxes.push([x.left,x.top,x.right,x.bottom,m[0],e])}}
+          const x=q[0];let k=e;while(k&&!/auto|scroll/.test(getComputedStyle(k).overflowX))k=k.parentElement; // 옆으로 미는 줄 안의 글은 창 밖에 있어도 된다
+          if(!k&&(x.left<-1||q.at(-1).right>W+1))out.push('화면 밖 '+m[0]);boxes.push([x.left,x.top,x.right,x.bottom,m[0],e])}}
       for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const[a,b,c,d,s,e]=boxes[i],[A,B,C,D,S,E]=boxes[j];if(e.contains(E)||E.contains(e)||e===E)continue;const x=Math.min(c,C)-Math.max(a,A),y=Math.min(d,D)-Math.max(b,B);if(x>2&&y>4)out.push('겹침 '+s+' / '+S)}
       // 제목 상자 안의 글이 칸을 벗어나지 않고, 상자의 윗선이 제목 글자에 닿지 않는다
       {const n=document.querySelector('.nm'),h=n.querySelector('h1'),g=document.createRange();g.selectNodeContents(h);const q=[...g.getClientRects()].filter(x=>x.width>1).at(-1),line=n.getBoundingClientRect().left+parseFloat(getComputedStyle(n,'::after').left),d=line-q.right,size=parseFloat(getComputedStyle(h).fontSize);if(d<size*.03||d>size*.6)out.push('윗선 자리 '+Math.round(d)+'px');if(line>n.getBoundingClientRect().right-12)out.push('윗선이 보이지 않음')}
@@ -63,6 +64,15 @@ for(const lang of ['','/en'])for(const w of [390,1440]){
   const top=()=>p.$$eval('.v',a=>a.filter(e=>getComputedStyle(e).visibility==='visible').map(e=>e.classList[1]).join());
   if(w>900){ok(await top()==='v-sage',lang,'첫 화면',await top());await pick('screen-onyx');ok(await top()==='v-onyx',lang,'고른 화면',await top())}else ok((await top()).split(',').length===6,lang,'휴대폰에서 여섯 화면',await top());
   await p.locator('.mv').first().scrollIntoViewIfNeeded();await p.waitForTimeout(900);const plays=()=>p.$eval('.mv video',v=>!v.paused);ok(await plays(),lang,w,'영상이 돌지 않음');await p.locator('.mv').first().click();ok(!await plays(),lang,w,'눌러도 멈추지 않음');await c.close();
+}
+// 차트: 막대의 길이가 적힌 값과 같은 비율이고, 보유 기간을 바꾸면 값과 막대가 함께 바뀐다
+for(const lang of ['','/en']){
+  const c=await b.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'}),p=await c.newPage();p.on('pageerror',e=>fail('차트',e.message));await p.goto(U+lang+'/projects/world-export/',{waitUntil:'networkidle'});
+  const bars=()=>p.$$eval('section',a=>a.map(s=>{const by=new Map;for(const r of s.querySelectorAll('.rw')){const v=[...r.querySelectorAll('b,b i')].filter(e=>getComputedStyle(e).display!=='none').at(-1).textContent.match(/[\d.]+/)[0],k=r.parentElement;by.set(k,[...(by.get(k)||[]),[+v,r.querySelector('rect').getBoundingClientRect().width]])}return[...by.values()]}).flat());
+  const right=async what=>{for(const g of await bars()){const k=g.map(([v,w])=>w/v),m=Math.max(...k);ok(k.every(x=>Math.abs(x/m-1)<.02),lang,'막대 비율',what,JSON.stringify(g))}};
+  for(const[m,v]of[[3,'19.9%'],[6,'18.9%'],[12,'17.2%']]){await p.evaluate(i=>document.getElementById(i).click(),'hold-'+m);await p.waitForTimeout(60);const now=await p.$eval('.grow+b',e=>[...e.children].filter(x=>getComputedStyle(x).display!=='none').map(x=>x.textContent).join());ok(now===v,lang,'보유 기간',m,now);await right(m)}
+  const col=await p.$$eval('.ch',a=>a.map(s=>{const r=[...s.querySelectorAll('rect')].map(e=>e.getBoundingClientRect().height),t=[...s.querySelectorAll('.vl')].map(e=>+e.textContent);return[r.at(-1)/r.at(-5),t[1]/t[0]]}));for(const[x,y]of col)ok(Math.abs(x/y-1)<.02,lang,'세로 막대 비율',x,y);
+  ok(await p.$$eval('.wl',a=>a.filter(e=>getComputedStyle(e).display!=='none').length)===1,lang,'보고서 벽이 하나가 아님');await c.close();
 }
 // 번호와 앞뒤 이동이 첫 화면의 순서와 같다
 for(const l of ['','/en']){const home=readFileSync(file(l+'/'),'utf8'),ids=[...home.matchAll(/class="i" href="([^"]+)"[\s\S]*?<span>(\d\d)<\/span>/g)].map(m=>[m[1],m[2]]);ids.forEach(([h,k],i)=>{const s=readFileSync(file(h),'utf8'),v=/<nav class="index-nav"[\s\S]*?<\/nav>/.exec(s)?.[0].replace(/<[^a][^>]*>/g,'')||/<div><b>\d\d<\/b> \/ [\s\S]*?<\/footer>/.exec(s)[0].replace(/<\/?(b|div)[^>]*>/g,'');ok(v.replace(/\s+/g,' ').includes(`${k} / ${String(ids.length).padStart(2,'0')}`)&&(!ids[i-1]||v.includes(ids[i-1][0]))&&(!ids[i+1]||v.includes(ids[i+1][0])),h,'번호나 앞뒤 이동이 다름')})}
