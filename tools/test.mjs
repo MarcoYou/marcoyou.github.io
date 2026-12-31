@@ -1,4 +1,5 @@
 // 첫 화면, About, 새 양식의 프로젝트 페이지를 실제 브라우저로 열어 확인한다: node tools/test.mjs
+// 고치는 동안에는 그 페이지만 본다: node tools/test.mjs market-calendar
 // 가로 넘침, 낱말 끊김, 글자 겹침과 잘림, 없는 링크, 보안 규칙 오류, 색 대비, 자판 이동, 어두운 화면 저장
 import {createServer} from 'node:http';import {readFileSync,existsSync,statSync,readdirSync} from 'node:fs';import {join,extname} from 'node:path';import {createRequire} from 'node:module';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));let chromium;try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{({chromium}=createRequire('/')('playwright'))}
@@ -6,7 +7,7 @@ const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/jav
 const file=u=>{let f=join(root,decodeURIComponent(new URL(u,'http://x').pathname));if(existsSync(f)&&statSync(f).isDirectory())f=join(f,'index.html');return existsSync(f)?f:null};
 const many=execFileSync(process.execPath,[join(root,'tools/build.mjs'),'--many','9'],{encoding:'utf8'}); // 프로젝트가 아홉 개일 때의 첫 화면
 const server=createServer((q,r)=>{if(q.url==='/many'){r.writeHead(200,{'content-type':type['.html']});return r.end(many)}const f=file(q.url);if(!f){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':type[extname(f)]||'application/octet-stream'});r.end(readFileSync(f))}).listen(0);
-const U=`http://127.0.0.1:${server.address().port}`,fresh=readdirSync(join(root,'content/pages')).map(f=>f.replace('.mjs','')),pages=['/','/about/','/en/','/en/about/',...fresh.flatMap(k=>[`/projects/${k}/`,`/en/projects/${k}/`])],sizes=[[320,640],[360,740],[390,844],[430,932],[600,900],[768,1024],[820,1180],[1024,768],[1180,820],[1280,620],[1280,800],[1440,900],[1920,1080]];
+const U=`http://127.0.0.1:${server.address().port}`,fresh=readdirSync(join(root,'content/pages')).map(f=>f.replace('.mjs','')),pages=['/','/about/','/en/','/en/about/',...fresh.flatMap(k=>[`/projects/${k}/`,`/en/projects/${k}/`])].filter(x=>!process.argv[2]||x.includes(process.argv[2])),sizes=[[320,640],[360,740],[390,844],[430,932],[600,900],[768,1024],[820,1180],[1024,768],[1180,820],[1280,620],[1280,800],[1440,900],[1920,1080]];
 const bad=[];let n=0;const fail=(...a)=>bad.push(a.join(' ')),ok=(c,...a)=>{n++;if(!c)fail(...a)};
 const b=await chromium.launch();
 const jobs=[];for(const path of pages)for(const theme of ['light','dark'])jobs.push([path,theme]);
@@ -74,6 +75,20 @@ for(const lang of ['','/en']){
   for(const[m,v]of[[3,'19.9%'],[6,'18.9%'],[12,'17.2%']]){await p.evaluate(i=>document.getElementById(i).click(),'hold-'+m);await p.waitForTimeout(60);const now=await p.$eval('.grow+b',e=>[...e.children].filter(x=>getComputedStyle(x).display!=='none').map(x=>x.textContent).join());ok(now===v,lang,'보유 기간',m,now);await right(m)}
   const col=await p.$$eval('.ch',a=>a.map(s=>{const r=[...s.querySelectorAll('rect')].map(e=>e.getBoundingClientRect().height),t=[...s.querySelectorAll('.vl')].map(e=>+e.textContent);return[r.at(-1)/r.at(-5),t[1]/t[0]]}));for(const[x,y]of col)ok(Math.abs(x/y-1)<.02,lang,'세로 막대 비율',x,y);
   ok(await p.$$eval('.wl',a=>a.filter(e=>getComputedStyle(e).display!=='none').length)===1,lang,'보고서 벽이 하나가 아님');await c.close();
+}
+// 영상 고르기: 고른 편만 보이고 돌아간다. 주소 끝의 ?clip= 도 그 편을 연다. 분기 매출 막대는 적힌 값과 같은 비율이다
+for(const lang of ['','/en'])for(const w of [390,1280]){
+  const c=await b.newContext({viewport:{width:w,height:900}}),p=await c.newPage();p.on('pageerror',e=>fail('영상',e.message));await p.goto(U+lang+'/projects/industry-in-a-minute/?clip=hbm',{waitUntil:'networkidle'});await p.waitForTimeout(700);
+  const seen=()=>p.$$eval('.f',a=>a.filter(e=>{const r=e.getBoundingClientRect();return r.width>1&&r.left>=0&&r.right<=innerWidth}).map(e=>e.classList[1]).join()),plays=()=>p.$$eval('.f video',a=>a.filter(v=>!v.paused).map(v=>v.closest('.f').classList[1]).join());
+  ok(await seen()==='f-hbm',lang,w,'주소로 연 영상',await seen());
+  if(w>900)for(const id of ['etch','robot']){await p.evaluate(i=>document.getElementById('film-'+i).click(),id);await p.locator('.fm').scrollIntoViewIfNeeded();await p.waitForTimeout(900);ok(await seen()==='f-'+id&&await plays()==='f-'+id,lang,'고른 영상',id,await seen(),await plays())}
+  for(const[x,y]of await p.$$eval('.ch',a=>a.map(s=>{const h=i=>s.querySelectorAll('rect')[i].getBoundingClientRect().height,t=[...s.querySelectorAll('.vl')].map(e=>+e.textContent.replace(/,/g,''));return[h(6)/h(2),t[1]/t[0]]})))ok(Math.abs(x/y-1)<.02,lang,'분기 매출 막대',x,y);await c.close();
+}
+// 제품 고르기와 겉과 속
+for(const lang of ['','/en']){
+  const c=await b.newContext({viewport:{width:1280,height:900}}),p=await c.newPage();p.on('pageerror',e=>fail('제품',e.message));await p.goto(U+lang+'/projects/industry-dive/',{waitUntil:'networkidle'});const top=()=>p.$$eval('.v',a=>a.filter(e=>getComputedStyle(e).visibility==='visible').map(e=>e.classList[1]).join());
+  for(const id of ['car','starship','spark','mac','lng','phone']){await p.evaluate(i=>document.getElementById('screen-'+i).click(),id);await p.waitForTimeout(720);ok(await top()==='v-'+id,lang,'고른 제품',id,await top())}
+  const clip=()=>p.$$eval('.ox img',a=>a.map(e=>getComputedStyle(e).clipPath).map(x=>x==='inset(-20%)').join());ok(await clip()==='false,true',lang,'속이 먼저',await clip());await p.evaluate(()=>document.getElementById('fold-out').click());await p.waitForTimeout(900);ok(await clip()==='true,false',lang,'겉으로 바꿈',await clip());await c.close();
 }
 // 책장 넘김: 새 양식의 이웃한 두 페이지 사이에서 앞뒤 방향이 맞고, 여러 번 눌러도 빠지지 않는다
 {const order=[...readFileSync(file('/'),'utf8').matchAll(/class="i" href="\/projects\/([^/]+)\//g)].map(m=>m[1]),i=order.findIndex((k,j)=>fresh.includes(k)&&fresh.includes(order[j+1]));

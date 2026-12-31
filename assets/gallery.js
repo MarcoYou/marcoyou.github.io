@@ -25,3 +25,8 @@
   const see=new IntersectionObserver(list=>{for(const x of list){const v=x.target.firstElementChild;if(x.isIntersecting&&!still&&!v.dataset.held)v.play().catch(()=>{});else if(!x.isIntersecting)v.pause()}},{threshold:.35});
   for(const b of all){see.observe(b);b.addEventListener("click",()=>{const v=b.firstElementChild;if(v.paused){delete v.dataset.held;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}})}
 })();
+// 주소 끝에 ?clip=hbm 처럼 적으면 그 영상을 고른 채로 연다
+(()=>{
+  const id=new URLSearchParams(location.search).get("clip"),pick=/^[a-z]+$/.test(id||"")&&document.getElementById("film-"+id);if(!pick)return;
+  pick.checked=true;const f=document.querySelector(".f-"+id),box=f.parentElement;box.scrollLeft=f.offsetLeft-box.offsetLeft-20;
+})();

@@ -104,9 +104,9 @@ ${block(w.skills,site.skills)}
   if(!many)site.projects.forEach((p,i)=>{
     const path=`${base.slice(1)}${base?'/':''}projects/${p.id}/index.html`,a=site.projects[i-1],z=site.projects[i+1],all=String(site.projects.length).padStart(2,'0');
     if(pages[p.id]){
-      const f=n=>existsSync(root+`assets/${p.id}/${n}`)?`${p.id}/${n}`:`${p.id}/${lang}/${n}`,g=pages[p.id]({L:(ko,en)=>lang==='ko'?ko:en,lang,tab:w.tab,file:n=>v(f(n)),
+      const f=n=>[`${p.id}/${n}`,`${p.id}/${lang}/${n}`,n.replace(/\.(\w+)$/,`-${lang}.$1`)].find(x=>existsSync(root+'assets/'+x))||n,g=pages[p.id]({L:(ko,en)=>lang==='ko'?ko:en,lang,tab:w.tab,file:n=>v(f(n)),
         img:(n,alt,cls)=>{const[x,y]=dim(f(n));return `<img${cls?` class="${cls}"`:''} src="${v(f(n))}" width="${x}" height="${y}" alt="${esc(alt)}" loading="lazy" decoding="async">`},
-        video:(n,name)=>{const[x,y]=dim(f(n+'.webp'));return `<button type="button" class="mv" aria-label="${esc(name)}"><video muted loop playsinline preload="none" width="${x}" height="${y}" poster="${v(f(n+'.webp'))}"><source src="${v(f(n+'.mp4'))}" type="video/mp4"></video></button>`}});
+        video:(n,name,still=n)=>{const[x,y]=dim(f(still+'.webp'));return `<button type="button" class="mv" aria-label="${esc(name)}"><video muted loop playsinline preload="none" width="${x}" height="${y}" poster="${v(f(still+'.webp'))}"><source src="${v(f(n+'.mp4'))}" type="video/mp4"></video></button>`}});
       const step=(x,name,d)=>x?`<a href="${base}/projects/${x.id}/" title="${esc(x.name)}" aria-label="${name}, ${esc(x.name)}">${arrow(d)}</a>`:'';
       const end=(x,name,d)=>x?`<a class="${d<0?'l':'r'}" href="${base}/projects/${x.id}/">${d<0?arrow(d):''}<span><small>${name}</small>${esc(x.name)}</span>${d>0?arrow(d):''}</a>`:'';
       mkdirSync(root+path.replace(/index\.html$/,''),{recursive:true});

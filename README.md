@@ -12,11 +12,11 @@ AI로 공시와 무역 데이터를 읽어 기업 실적으로 연결하고, 그
 
 | 프로젝트 | 주요 사례 |
 | --- | --- |
-| [Open Proxy MCP](https://marcoyou.github.io/projects/open-proxy/) | AI가 한국과 미국의 기업 공시를 원문에서 찾아 답하게 합니다. [삼성전자에서 매출이 큰 사업부가 이익도 더 많이 냈을까요?](https://marcoyou.github.io/projects/open-proxy/#analysis) |
+| [Open Proxy MCP](https://marcoyou.github.io/projects/open-proxy/) | AI가 한국과 미국의 기업 공시를 원문에서 찾아 답하게 합니다. [엔비디아 분기 실적을 물었을 때 열리는 답](https://marcoyou.github.io/projects/open-proxy/#analysis) |
 | [World Export Data](https://marcoyou.github.io/projects/world-export/) | AI로 무역 데이터를 기업 실적으로 바꾸고, 코스피 116종목으로 수출 모멘텀 전략을 검증했습니다. [보유 기간별 수익률과 최대 낙폭 비교](https://marcoyou.github.io/projects/world-export/#study) |
-| [Industry Dive](https://marcoyou.github.io/projects/industry-dive/) | 갤럭시 Z 폴드8의 배터리 두 개에 적힌 제조사 이름을 기업 공시와 대조했습니다. [둥관 NVT에서 모회사 TDK까지 추적한 과정](https://marcoyou.github.io/projects/industry-dive/#evidence) |
-| [Industry in a Minute](https://marcoyou.github.io/projects/industry-in-a-minute/) | 웨이퍼 가공부터 AI 가속기와 로봇 관절까지, 공정도에서 18초짜리 영상 다섯 편을 골라 볼 수 있습니다. [HBM 적층 영상 보기](https://marcoyou.github.io/projects/industry-in-a-minute/?clip=hbm) |
-| [Market Calendar Widgets](https://marcoyou.github.io/projects/market-calendar/) | 밤사이 나온 미국 경제지표와 오늘의 발표 일정을 휴대폰 홈 화면에 담았습니다. [자정이 지나도 발표 결과를 확인하는 방법](https://marcoyou.github.io/projects/market-calendar/#overnight) |
+| [Industry Dive](https://marcoyou.github.io/projects/industry-dive/) | 전기차부터 스마트폰까지 여섯 제품을 부품 단위로 분해하고, 부품에 적힌 이름을 기업 공시와 대조했습니다. [둥관 NVT에서 모회사 TDK까지 추적한 과정](https://marcoyou.github.io/projects/industry-dive/#evidence) |
+| [Industry in a Minute](https://marcoyou.github.io/projects/industry-in-a-minute/) | 반도체가 만들어지는 순서로 18초짜리 영상 다섯 편을 골라 볼 수 있습니다. [HBM 적층 영상 보기](https://marcoyou.github.io/projects/industry-in-a-minute/?clip=hbm) |
+| [Market Calendar Widgets](https://marcoyou.github.io/projects/market-calendar/) | 시장 일정을 지하철 노선도로 그려 휴대폰 홈 화면에 담았습니다. [자정이 지나도 발표 결과를 확인하는 방법](https://marcoyou.github.io/projects/market-calendar/#overnight) |
 | [Design Systems](https://marcoyou.github.io/projects/design-systems/) | 화면을 말로 요청하면 AI가 같은 부품과 규칙으로 그리는 금융 화면 디자인 시스템 여섯입니다. [부품을 직접 눌러 보는 모음집](https://claude.ai/artifact/WGgF59i5WZ2tnuqsTUYsYt) |
 
 ## English
@@ -27,11 +27,11 @@ I read filings and trade data with AI, link them to company earnings, and use th
 
 | Project | Selected work |
 | --- | --- |
-| [Open Proxy MCP](https://marcoyou.github.io/en/projects/open-proxy/) | Open Proxy lets AI find its answers in the original company filings of Korea and the US. [Did the division with the larger sales at Samsung also earn more?](https://marcoyou.github.io/en/projects/open-proxy/#analysis) |
+| [Open Proxy MCP](https://marcoyou.github.io/en/projects/open-proxy/) | Open Proxy lets AI find its answers in the original company filings of Korea and the US. [See the answer to a question about NVIDIA’s quarters.](https://marcoyou.github.io/en/projects/open-proxy/#analysis) |
 | [World Export Data](https://marcoyou.github.io/en/projects/world-export/) | I used AI to turn trade data into company earnings, then backtested export momentum across 116 KOSPI stocks. [Compare returns and maximum drawdowns by holding period.](https://marcoyou.github.io/en/projects/world-export/#study) |
-| [Industry Dive](https://marcoyou.github.io/en/projects/industry-dive/) | I checked the labels on both Galaxy Z Fold8 batteries against corporate filings. [Follow the trail from Dongguan NVT to its parent, TDK.](https://marcoyou.github.io/en/projects/industry-dive/#evidence) |
-| [Industry in a Minute](https://marcoyou.github.io/en/projects/industry-in-a-minute/) | Five 18-second films trace the path from wafer processing to AI accelerators and robotic joints. [Watch how HBM is stacked.](https://marcoyou.github.io/en/projects/industry-in-a-minute/?clip=hbm) |
-| [Market Calendar Widgets](https://marcoyou.github.io/en/projects/market-calendar/) | A phone widget pairs overnight US economic data with today’s release calendar. [See how a late release stays visible the next morning.](https://marcoyou.github.io/en/projects/market-calendar/#overnight) |
+| [Industry Dive](https://marcoyou.github.io/en/projects/industry-dive/) | Six products, from an electric car to a phone, taken apart into their parts, with the names on the parts checked against company filings. [Follow the trail from Dongguan NVT to its parent, TDK.](https://marcoyou.github.io/en/projects/industry-dive/#evidence) |
+| [Industry in a Minute](https://marcoyou.github.io/en/projects/industry-in-a-minute/) | Five 18-second films follow the order in which a chip is made, up to the robot that it drives. [Watch how HBM is stacked.](https://marcoyou.github.io/en/projects/industry-in-a-minute/?clip=hbm) |
+| [Market Calendar Widgets](https://marcoyou.github.io/en/projects/market-calendar/) | A phone widget that draws the market calendar as a subway map. [See how a late release stays visible the next morning.](https://marcoyou.github.io/en/projects/market-calendar/#overnight) |
 | [Design Systems](https://marcoyou.github.io/en/projects/design-systems/) | Six design systems for finance: ask for a screen in plain words, and AI draws it with the same parts and rules. [Try the parts in the collection.](https://claude.ai/artifact/WGgF59i5WZ2tnuqsTUYsYt) |
 
 ## 저장소 · Repository
