@@ -1,0 +1,17 @@
+/* 가운데 장면으로 들어갈 때: 머리와 꼬리를 떼고, 검은 칸이면 어둡게 뒤집는다 */
+.em header.top,.em footer,.em .who,.em .five,.em .next,.em main>.mend,.em main>.rest,.em main>.films,.em .town~*:not(.card){display:none!important}
+.em:not(.life-only) .year,.em:not(.life-only) .life,.life-only .ques,.life-only .stage,.life-only .talk{display:none!important}.life-only .year{border-top:0!important;padding-top:14px!important}
+.em .ques{padding-top:12px!important}.em .talk{padding-bottom:26px!important}
+.em.back{--ink:#f2f5f4;--sub:#9fabad;--line:#2c3638;--raw:#20272a;--rawink:#a9b4b6}.em.back body{background:#14181a!important;color:#f2f5f4!important}
+.em.back .talk dd,.em.back .raw .cap,.em.back .why{color:#c6cfd1!important}.em.back .town{background:#14181a!important}
+.em .ask{padding-top:14px!important}
+.one header,.one .me,.one #map{display:none!important}.one .page{display:block!important}.one .road{margin:0!important}.one body{background:#ececea}
+.one .src{position:absolute;left:18px;bottom:6px;width:48%;font-size:12.5px;line-height:1.5;color:#4c585b}.one .src a,.one .src b{font-weight:600;color:#15191a;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.one .src b{text-decoration:none}
+.em .talk .name{display:none}
+.em .town~section,.em main>section:not(.town):not(.ask):not(.stage):not(.talk):not(.year):not(.life):not(.who){display:none!important}
+.one .bay.right{left:46%!important}.one .bay i{display:block!important}.one .bay small{display:none}.one .bay b{font-size:19px}.one .bay i{font-size:13.5px}.one .src{bottom:20px;width:56%;font-size:13px}
+.em.back .grip{color:#16191a}.em.back .res{--ink:#16191a;color:#16191a}.em.back .sort button{color:#c6cfd1}.em.back .sort button[aria-pressed=true]{background:#f2f5f4!important;color:#14181a!important}
+.one .side{display:none!important}.one.big body{overflow:hidden}.one.big .bay.right{left:58%!important}.one.big .bay b{font-size:26px}.one.big .bay i{font-size:15px}.one.big .src{left:58%;top:210px;bottom:auto;width:36%;font-size:13.5px}
+
+.one.big .bay.right,.one.big .src{left:60%!important}.one.big .bay b{font-size:22px}.one.big .bay i{font-size:14px}.one.big .bay{top:52px!important}.one.big .src{top:176px;font-size:12.5px}
+.one:not(.big) .src{width:88%;bottom:12px}

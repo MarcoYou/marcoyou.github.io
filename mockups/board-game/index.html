@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>보드게임 시안 · 유건호</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="deep-sea/deep-sea.css"><link rel="stylesheet" href="board.css">
+</head>
+<body>
+<header id="say"><h1>유건호</h1><p>미래에셋증권 투자전략팀<br>ESG·퀀트 애널리스트</p><p class="more">기업 공시와 무역 통계로 주식시장을 연구하고,<br>분석에 직접 쓸 도구를 만듭니다.</p></header>
+<main id="board" aria-label="작업물 판">
+<img id="base" src="img/base.webp" alt="" draggable="false">
+<svg id="press" aria-hidden="true"></svg>
+<svg id="names" aria-hidden="true"></svg>
+<div id="lake"></div>
+<img id="models" src="img/models.webp" alt="" draggable="false">
+<div id="shade"></div><div id="ball"></div>
+<svg id="hit"></svg>
+</main>
+<p id="hint">칸을 누르거나<br>주사위를 굴려 보세요</p>
+<button id="die" type="button" aria-label="주사위 굴리기"><svg viewBox="-23 -24 46 50" aria-hidden="true"></svg></button>
+<section id="panel" tabindex="-1" role="dialog" aria-labelledby="what"><header><p><small id="who"></small><b id="what"></b></p><button id="shut" type="button" aria-label="닫기"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></header><div id="scene"></div></section>
+<script type="module" src="board.js"></script>
+</body>
+</html>

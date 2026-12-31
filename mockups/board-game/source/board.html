@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="../deep-sea/deep-sea.css"><style>
+@font-face{font-family:SUIT;src:url(../f/suit.woff2);font-weight:100 900}
+*{box-sizing:border-box;margin:0}body{background:#dfdfdc;overflow:hidden;font-family:SUIT;color:#2b2c2c;word-break:keep-all}
+#w{position:absolute;inset:0}#w>*{position:absolute}.i{background-repeat:no-repeat}.m{filter:grayscale(1) contrast(.72) brightness(1.24)}
+#say h1{font-size:17px;line-height:1.4;font-weight:650}#say p{font-size:13px;line-height:1.55;color:#777875}#say p+p{margin-top:12px;color:#2b2c2c}
+#die{display:flex;align-items:center;gap:14px;font-size:12px;line-height:1.5;color:#777875;text-align:right}
+#lake{z-index:2;overflow:hidden}.marco-deep-pool{position:absolute!important;inset:0 auto auto -78%!important;width:179%!important;height:100%!important;opacity:.82}.marco-deep-code{mask-image:none!important;-webkit-mask-image:none!important;inset:0!important}
+.marco-deep-art{--deep-sea-z:21}
+#page{z-index:9;background:#f3f3f1;border-radius:7px;overflow:hidden;box-shadow:0 26px 50px rgba(40,42,42,.26),0 3px 8px rgba(40,42,42,.14)}#page header{height:46px;display:flex;align-items:center;justify-content:space-between;padding:0 18px 0 22px;font-size:13px}#page header small{font-size:12px;color:#777875;margin-right:8px}#page iframe{background:#ececea;border:0;width:100%;height:calc(100% - 46px);display:block}
+</style></head><body><div id="w"></div><script type="module">
+import {mountDeepSea} from '../deep-sea/deep-sea.mjs';
+const Q=new URLSearchParams(location.search),W=innerWidth,H=innerHeight,tall=Q.has('tall'),C=.8660254,at=Q.has('at')?+Q.get('at'):-1;
+const D=await(await fetch('items.json')).json(),IT=Object.fromEntries(D.items.map(t=>[t.k,t]));for(const x of [500,600,700])await document.fonts.load(x+' 20px SUIT');
+const U=+Q.get('u')||(tall?56:66),K=1.6,N=6,T=N+2*K,In=K,Out=T-K,ox=W/2+(+Q.get('dx')||0),oy=+Q.get('oy')||(tall?208:100);
+const P=(x,y,z=0)=>[ox+(x-y)*U*C,oy+(x+y)*U*.5-z*U],f=n=>(+n).toFixed(2);
+let defs='',gid=0;const G={};const grad=(w,d,r,a,b)=>{const k=[w,d,r,a,b].join();if(!G[k]){G[k]='g'+gid++;const W=w*U,D=d*U,R=Math.max(r*U*.75,.6);defs+=`<linearGradient id="${G[k]}" gradientUnits="userSpaceOnUse" x1="${f(W-R)}" y1="${f(D+R)}" x2="${f(W+R)}" y2="${f(D-R)}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`}return`url(#${G[k]})`};
+const face=(x,y,z,w,d,r,c,e='')=>{const [a,b]=P(x,y,z);return`<rect transform="matrix(${C},.5,${-C},.5,${f(a)},${f(b)})" width="${f(w*U)}" height="${f(d*U)}" rx="${f(r*U)}" fill="${c}" ${e}/>`};
+const slab=(x,y,z,w,d,h,r,top,l,rr)=>{let s='';const n=Math.max(1,Math.round(h*U*2)),g=grad(w,d,r,l,rr);for(let i=0;i<n;i++)s+=face(x,y,z+h*i/n,w,d,r,g);return s+face(x,y,z+h,w,d,r,top)};
+const LT=['#f8f8f6','#dcdcd8','#cacac5'],GR=['#d5d5d1','#bdbdb8','#adada8'],DK=['#4b4c4c','#3a3b3b','#2f3030'],OR=['#e8703a','#cf5a28','#b84c20'];
+const A=[['w','메모리|수출','bars'],['w','수출|모멘텀','two'],['w','가설|검증','check'],['g','시장|일정','phone'],['w','주총|표결','vote'],['w','분기|실적','op'],
+ ['g','01|HBM','semiconductor-hbm4'],['g','02 원자층|증착','ai-ald'],['g','03 건식|식각','ai-etch'],['g','04 테스트|소켓','ai-socket'],['g','04-1 러버|소켓','rubber'],['g','05 TC|본더','ai-bonder'],
+ ['g','06|액추에이터','act'],['g','07 슈퍼|커패시터','cap'],['g','08|CoWoS','semiconductor-cowos'],['g','09 EUV|노광','ai-euv'],['g','10|GPU','ai-gpu'],['g','11 프로브|카드','ai-probe'],
+ ['w','HBM|구조','hbmopen'],['w','폴드8|분해','fold'],['w','부품|168종','parts'],['g','Agentic|Quant','book'],['g','ESG|× AI','book'],['g','주총 방어|전략','book']];
+const place=i=>{const s=Math.floor(i/N),k=i%N;
+ if(s==0)return{x:T-K-1-k,y:T-K,w:1,d:K,ax:'u',lx:T-K-1-k+.14,ly:T-.44,nx:0,ny:.225,ix:T-K-1-k+.5,iy:T-K+.54};
+ if(s==1)return{x:0,y:T-K-1-k,w:K,d:1,ax:'v',lx:K-.44,ly:T-K-1-k+.86,nx:.225,ny:0,ix:.54,iy:T-K-1-k+.5};
+ if(s==2)return{x:K+k,y:0,w:1,d:K,ax:'u',lx:K+k+.14,ly:K-.44,nx:0,ny:.225,ix:K+k+.5,iy:.54};
+ return{x:T-K,y:K+k,w:K,d:1,ax:'v',lx:T-.44,ly:K+k+.86,nx:.225,ny:0,ix:T-K+.54,iy:K+k+.5}};
+const flat=(x,y,ax,t,s,c,w=600,an='start')=>{const [a,b]=P(x,y,.085),m=ax=='u'?`${C},.5,${-C},.5`:`${C},-.5,${C},.5`;return`<text transform="matrix(${m},${f(a)},${f(b)})" font-size="${f(s)}" font-weight="${w}" fill="${c}" text-anchor="${an}" dominant-baseline="middle" letter-spacing="-.01em">${t}</text>`};
+let g='',lab='',up=[];const g0=.045,H0=.085;
+g+=`<g filter="url(#sh)">${face(-.25,.15,-1.0,T+.4,T+.3,.7,'rgba(40,42,42,.30)')}</g>`+slab(-.22,-.22,-.62,T+.44,T+.44,.60,.42,'#ebebe8','#d3d3cf','#bebeb9');
+const order=A.map((a,i)=>({a,i,...place(i)})),cor=[{x:T-K,y:T-K,n:'start'},{x:0,y:T-K,n:'이력서'},{x:0,y:0,n:'GitHub'},{x:T-K,y:0,n:'LinkedIn'}];
+[...order.map(o=>({...o,z:o.x+o.y})),...cor.map(c=>({...c,w:K,d:K,z:c.x+c.y,c:1}))].sort((a,b)=>a.z-b.z).forEach(o=>{const on=o.i===at,m=on?OR:o.c||o.a[0]=='w'?LT:GR;g+=slab(o.x+g0,o.y+g0,-.02,o.w-2*g0,o.d-2*g0,H0+(on?-.03:0),.11,...m);
+ if(o.c){if(o.n=='start'){const [a,b]=P(o.x+K/2,o.y+K/2,.085);g+=`<circle transform="matrix(${C},.5,${-C},.5,${f(a)},${f(b)})" r="${f(U*.40)}" fill="none" stroke="#e8703a" stroke-width="${f(U*.045)}"/>`}else g+=flat(o.x+K/2,o.y+K/2,o.n=='이력서'?'v':'u',o.n,U*.2,'#2b2c2c',600,'middle');return}
+ o.a[1].split('|').forEach((t,n)=>lab+=flat(o.lx+o.nx*n,o.ly+o.ny*n,o.ax,t,U*.178,on?'#fff':'#2b2c2c',600))});
+// 물: 만드신 모듈이 그대로 들어간다
+const dep=.34,r=.22;g+=face(In,In,0,N,N,r,'url(#wall)')+`<clipPath id="hc">${face(In,In,0,N,N,r,'#000')}</clipPath><g clip-path="url(#hc)">${face(In,In,-dep,N,N,r,'#e6e6e3')}<g filter="url(#soft)" opacity=".5">${face(In-.35,In-.35,-dep,N+.35,.62,.1,'#8d8e8b')}${face(In-.35,In-.35,-dep,.62,N+.35,.1,'#8d8e8b')}</g></g>`;
+defs+=`<linearGradient id="wall" gradientUnits="userSpaceOnUse" x1="0" y1="${f(N*U)}" x2="${f(N*U)}" y2="0"><stop offset="0" stop-color="#b4b4af"/><stop offset=".5" stop-color="#a5a5a0"/><stop offset=".5" stop-color="#bfbfba"/><stop offset="1" stop-color="#c8c8c3"/></linearGradient><filter id="sh" x="-20%" y="-20%" width="140%" height="150%"><feGaussianBlur stdDeviation="${f(U*.30)}"/></filter><filter id="soft"><feGaussianBlur stdDeviation="${f(U*.13)}"/></filter>`;
+// 칸 위의 모형: 흰 모형 하나의 재질
+const img=(k,x,y,w,src)=>{const t=IT[k],[a,b]=P(x,y,.08);if(t){const [s,bx,by,bw,bh]=t.b,z=D.big[s],m=w/bw;return{z:x+y,h:`<div class="i m" style="left:${f(a-w/2)}px;top:${f(b-bh*m*.70)}px;width:${f(w)}px;height:${f(bh*m)}px;background-image:url(../s/c/big${s}.webp);background-size:${f(z[0]*m)}px ${f(z[1]*m)}px;background-position:${f(-bx*m)}px ${f(-by*m)}px"></div>`}}return{z:x+y,h:`<img class="m" src="${src}" style="left:${f(a-w/2)}px;top:${f(b)}px;width:${f(w)}px;transform:translateY(-65%)">`}};
+const svgAt=(z,s)=>({z,h:`<svg width="${W}" height="${H}" style="left:0;top:0;overflow:visible">${s}</svg>`}),pg=(p,c)=>`<polygon points="${p.map(([a,b])=>f(a)+','+f(b)).join(' ')}" fill="${c}" stroke="${c}" stroke-width=".5" stroke-linejoin="round"/>`,bx=(x,y,z,w,d,h,m)=>{z+=.085;return pg([P(x,y+d,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x,y+d,z)],m[1])+pg([P(x+w,y,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x+w,y,z)],m[2])+pg([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)],m[0])};
+const EXP=[7444169908,8504645011,9345974750,10163661372,12636909750,15810749933,20829752343,24952044634,29039860581,33107974864,37589895050,40307322034],OP=[7.4,9.2,11.4,19.2,37.6,60.5,83.3];
+const cyl=(x,y,z,r,h,m)=>{z+=.085;const [a,b]=P(x,y,z),[,t]=P(x,y,z+h),R=r*U*1.2247,Rr=R*.577,id='c'+gid++;defs+=`<linearGradient id="${id}"><stop offset="0" stop-color="${m[1]}"/><stop offset=".45" stop-color="${m[0]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>`;return`<path d="M${f(a-R)} ${f(t)}V${f(b)}A${f(R)} ${f(Rr)} 0 0 0 ${f(a+R)} ${f(b)}V${f(t)}Z" fill="url(#${id})"/><ellipse cx="${f(a)}" cy="${f(t)}" rx="${f(R)}" ry="${f(Rr)}" fill="${m[0]}"/>`};
+order.forEach(o=>{const {ix:x,iy:y,a}=o,k=a[2],w=U*1.02;let s='';
+ if(IT[k])return up.push(img(k,x,y,w*(k=='ai-euv'?1.2:1)));if(k=='hbmopen')return up.push(img(0,x,y,w*.98,'../img/hbm-open.webp'));if(k=='fold')return up.push(img(0,x,y,w*1.12,'../s/a/interior.webp'));
+ if(k=='parts')return up.push(img('ai-rack',x-.22,y-.14,w*.46),img('automotive-hyundai-ioniq5',x+.14,y+.14,w*.78));
+ if(k=='bars')EXP.forEach((v,i)=>s+=bx(x-.30,y-.44+i*.074,0,.60,.054,v/4.05e10*.86,i==11?DK:LT));
+ if(k=='two')s+=bx(x-.27,y-.26,0,.24,.24,.92,DK)+bx(x+.05,y-.02,0,.24,.24,.50,LT);
+ if(k=='check')[[-.30,-.34,19.9,DK],[.02,-.34,10.7,LT],[-.30,.06,10.7,DK],[.02,.06,2.7,LT]].forEach(([a,b,v,m])=>s+=bx(x+a,y+b,0,.22,.22,v/19.9*.80,m));
+ if(k=='vote')s+=bx(x-.27,y-.28,0,.24,.24,.74,DK)+bx(x+.05,y-.02,0,.24,.24,.62,LT);
+ if(k=='op')OP.forEach((v,i)=>s+=bx(x-.24,y-.42+i*.122,0,.48,.09,v/83.3*.60,i==6?DK:LT));
+ if(k=='book')s+=bx(x-.38,y-.32,0,.76,.62,.11,LT)+[0,1,2].map(j=>face(x-.28,y-.20+j*.13,.185,j==2?.3:.52,.035,.01,'#8f908d')).join('');
+ if(k=='rubber'){s+=bx(x-.36,y-.36,0,.72,.72,.08,LT);for(let i=0;i<5;i++)for(let j=0;j<5;j++)s+=face(x-.25+i*.11,y-.25+j*.11,.155,.06,.06,.03,'#6b6c6a')}
+ if(k=='cap')s+=[[-.18,-.18],[.18,-.10],[-.04,.20]].map(([a,b],i)=>cyl(x+a,y+b,0,.14,[.66,.66,.46][i],i==0?DK:LT)).join('');
+ if(k=='act')s+=bx(x-.28,y-.22,0,.56,.44,.40,LT)+cyl(x,y,.40,.16,.09,DK);
+ if(k=='phone'){s+=bx(x-.03,y-.26,0,.065,.52,.92,DK);const [a,b]=P(x+.036,y+.225,.945);s+=`<image class="m" href="../s/c/widget.webp" width="${f(.45*U)}" height="${f(.83*U)}" preserveAspectRatio="xMidYMid slice" transform="matrix(${C},-.5,0,1,${f(a)},${f(b)})"/>`}
+ up.push(svgAt(x+y,s))});
+const spot=at<0?[T-K/2,T-K/2]:[order[at].x+.74,T-.34],pr=U*(at<0?.215:.165),[px,py]=P(...spot,.085),hops=at<0?'':order.slice(0,at).map((o,i)=>face(o.x+.70,T-.27,.088,.10,.10,.05,'#e8703a',`opacity="${f(.30+.6*(i+1)/at)}"`)).join(''),ball=1?`<svg width="${W}" height="${H}" style="left:0;top:0;z-index:6"><defs><radialGradient id="bl" cx=".36" cy=".28" r=".82"><stop offset="0" stop-color="#ffb48a"/><stop offset=".42" stop-color="#e8703a"/><stop offset="1" stop-color="#a8431a"/></radialGradient></defs><ellipse cx="${px+pr*.55}" cy="${py+pr*.12}" rx="${pr*1.25}" ry="${pr*.6}" fill="rgba(40,42,42,.34)" filter="url(#bb)"/><filter id="bb"><feGaussianBlur stdDeviation="${pr*.16}"/></filter>${hops}<circle cx="${px}" cy="${py-pr*.82}" r="${pr}" fill="url(#bl)"/></svg>`:'';
+if(Q.has('layer')){document.body.style.background='none';const L=Q.get('layer');document.getElementById('w').innerHTML=L=='base'?`<svg width="${W}" height="${H}" style="left:0;top:0"><defs>${defs}</defs>${g}</svg>`:`<svg width="0" height="0"><defs>${defs}</defs></svg><div style="inset:0">${up.sort((a,b)=>a.z-b.z).map(u=>u.h.replace('style="','style="position:absolute;')).join('')}</div>`;document.body.dataset.ok=1;await new Promise(()=>{})}
+const w=document.getElementById('w'),lk=[P(In,In,-dep),P(Out,In,-dep),P(Out,Out,-dep),P(In,Out,-dep)],lx=lk[3][0],ly=lk[0][1],lw=lk[1][0]-lx,lh=lk[2][1]-ly;
+const DIE=await(await fetch('die.txt')).text();
+w.innerHTML=`<svg width="${W}" height="${H}" style="left:0;top:0"><defs>${defs}</defs>${g}${lab}</svg><div id="lake" style="left:${lx}px;top:${ly}px;width:${lw}px;height:${lh}px"></div><div style="inset:0;z-index:4">${up.sort((a,b)=>a.z-b.z).map(u=>u.h.replace('style="','style="position:absolute;')).join('')}</div>${ball}<div id="say" style="z-index:7;${tall?'left:28px;top:34px':'left:44px;top:36px'};width:320px"><h1>유건호</h1><p>미래에셋증권 투자전략팀<br>ESG·퀀트 애널리스트</p><p>기업 공시와 무역 통계로 주식시장을 연구하고,<br>분석에 직접 쓸 도구를 만듭니다.</p></div><div id="die" style="z-index:7;right:${tall?28:44}px;bottom:${tall?34:36}px"><span>칸을 누르거나<br>주사위를 굴려 보세요</span><svg viewBox="-23 -24 46 50" width="44" height="48" style="filter:drop-shadow(0 5px 5px rgba(40,42,42,.24))">${DIE}</svg></div>`;
+const cl=face(In,In,0,N,N,r,'#000');const lake=document.getElementById('lake');lake.style.clipPath='url(#lc)';w.insertAdjacentHTML('beforeend',`<svg width="0" height="0"><clipPath id="lc" clipPathUnits="userSpaceOnUse"><g>${''}</g></clipPath></svg>`);
+{const e=.05,q=p=>`${f(p[0]-lx)}px ${f(p[1]-ly)}px`;lake.style.clipPath=`polygon(${[P(In+e,In+e,-dep),P(Out-e,In+dep+e,0),P(Out-e,Out-e,0),P(In+dep+e,Out-e,0)].map(q).join(',')})`}
+const sea=mountDeepSea({targetSelector:''}),pool=document.querySelector('.marco-deep-pool'),code=pool.querySelector('.marco-deep-code');lake.append(pool);const rows=[...code.children],fs=U*.137;code.style.font=`600 ${f(fs)}px/${f(fs*1.2)}px ui-monospace,Menlo,Consolas,monospace`;
+for(let i=0;i<lh/(fs*1.2)-6;i++){const c=rows[i%7].cloneNode(true);c.innerHTML+=c.innerHTML;code.append(c)}rows.forEach(r=>r.innerHTML+=r.innerHTML);[...code.children].forEach(c=>c.innerHTML+=c.innerHTML);[...code.children].forEach((c,i)=>{c.style.animationDuration=(26+i%5*4)+'s';c.style.color=getComputedStyle(rows[i%7]).color});
+if(Q.has('open')){const pw=tall?W-40:720,ph=tall?470:440,cx=W/2,cy=(lk[0][1]+lk[2][1])/2-8;w.insertAdjacentHTML('beforeend',`<section id="page" style="left:${cx-pw/2}px;top:${cy-ph/2}px;width:${pw}px;height:${ph}px"><header><span><small>Open Proxy MCP</small><b>분기 실적</b></span><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#2b2c2c" stroke-width="1.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></header><iframe src="../s/d/index.html?only=proxy"></iframe></section>`)}
+window.go=()=>{const o=order[at],[x,y]=P(o.x+o.w/2,o.y+o.d/2,.45);return sea.reach(x,y)};document.body.dataset.ok=1;
+</script></body></html>

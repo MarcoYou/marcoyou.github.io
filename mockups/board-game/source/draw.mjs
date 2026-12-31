@@ -1,0 +1,7 @@
+// 판과 칸 위의 모형을 다시 그려 ../img 에 넣는다.  node mockups/board-game/source/draw.mjs  (playwright 와 ImageMagick 이 있어야 한다)
+import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';import {extname,join,normalize} from 'node:path';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';import {chromium} from 'playwright';
+const here=fileURLToPath(new URL('..',import.meta.url)),kind={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.css':'text/css','.json':'application/json','.webp':'image/webp','.woff2':'font/woff2','.svg':'image/svg+xml','.txt':'text/plain'};
+const s=createServer(async(q,r)=>{const p=normalize(decodeURIComponent(new URL(q.url,'http://x').pathname));try{const b=await readFile(join(here,p));r.writeHead(200,{'content-type':kind[extname(p)]||'application/octet-stream'}).end(b)}catch{r.writeHead(404).end()}}).listen(0,'127.0.0.1');
+await new Promise(r=>s.once('listening',r));const b=await chromium.launch();
+for(const k of ['base','models']){const p=await(await b.newContext({viewport:{width:1288,height:861},deviceScaleFactor:2})).newPage();p.on('pageerror',e=>console.log(k,e.message));await p.goto(`http://127.0.0.1:${s.address().port}/source/board.html?u=70&oy=91&layer=${k}`);await p.waitForFunction(()=>document.body.dataset.ok);await p.waitForTimeout(900);const f=join(here,'img',k);await p.screenshot({path:f+'.png',omitBackground:true});execFileSync('convert',[f+'.png','-quality','88',f+'.webp']);execFileSync('rm',[f+'.png'])}
+await b.close();s.close();
