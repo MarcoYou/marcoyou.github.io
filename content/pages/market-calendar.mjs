@@ -17,7 +17,7 @@ export default ({L,tab,img})=>({
 <h2>${L('도착','Arrival')}</h2>
 <p class="ld">${L('날이 가까워지면 열차가 역으로 다가갑니다. 숫자를 읽지 않아도 얼마나 남았는지 보입니다.','The train moves closer day by day, so you see how much time is left without reading a number.')}</p>
 <ol class="tri">
-${[['far',L('3일 전','3 days before'),L('열차가 떨어져 있습니다','The train is still apart')],['near',L('하루 전','1 day before'),L('역 바로 앞까지 옵니다','It is right outside')],['day',L('당일','On the day'),L('열차가 역에 들어옵니다','It pulls into the station')]].map(([n,a,b])=>`<li>${img(n+'.webp','')}<b>${a}</b><span>${b}</span></li>`).join('\n')}
+${[['far',L('3일 전','3 days before'),L('열차가 떨어져 있습니다','The train is some way off')],['near',L('하루 전','1 day before'),L('역 바로 앞까지 옵니다','It is right outside the station')],['day',L('당일','On the day'),L('열차가 역에 들어옵니다','It pulls in')]].map(([n,a,b])=>`<li>${img(n+'.webp','')}<b>${a}</b><span>${b}</span></li>`).join('\n')}
 </ol>
 <figure class="wv">${img('wave-light.webp',L('여섯 달 동안 금리 회의가 몰린 정도를 그린 물결','A wave that shows how many rate meetings fall in each of six months'),'day')}${img('wave-dark.webp','','eve')}<figcaption>${L('<b>물결은 여섯 달의 금리 회의입니다.</b> 한국은행, 미국 연준, 유럽중앙은행, 일본은행, 영란은행의 회의가 몰린 달일수록 높습니다. 서퍼가 오늘입니다.','<b>The wave is six months of rate meetings.</b> It is highest where the Bank of Korea, the Fed, the ECB, the Bank of Japan and the Bank of England meet most. The surfer is today.')}</figcaption></figure>
 </section>
@@ -26,14 +26,14 @@ ${[['far',L('3일 전','3 days before'),L('열차가 떨어져 있습니다','Th
 <p class="ld">${L('미국 지표는 한국의 밤에 나옵니다. 그래서 새 결과는 날짜가 바뀌어도 12시간 동안 맨 위에 남습니다.','US figures come out at night in Korea. So a new result stays on top for 12 hours, even past midnight.')}</p>
 <div class="nt" role="img" aria-label="${L('밤 10시 30분에 나온 결과가 다음 날 아침 10시 30분까지 맨 위에 남는다','A result from 10:30 pm stays on top until 10:30 the next morning')}"><div class="ni k"><span>${L('발표 결과 유지','The result stays on top')}</span><b><i>22:30</i></b></div><div class="da"><b><i>07:00</i></b><b class="z"><i>10:30</i></b></div></div>
 <ol class="st hr">
-<li><b>${L('발표','Release')}</b><p>${L('발표 전에는 예상치, 나온 뒤에는 실제 값이 맨 위에 옵니다.','The forecast stands on top before the release, the actual figure after it.')}</p></li>
+<li><b>${L('발표','Release')}</b><p>${L('발표 전에는 예상치가, 발표 뒤에는 실제 값이 맨 위에 옵니다.','The forecast stands on top before the release, the actual figure after it.')}</p></li>
 <li><b>${L('출근길','Commute')}</b><p>${L('더 새로운 발표가 없으면 간밤의 결과가 그대로 보입니다.','Unless something newer came out, last night’s result is still there.')}</p></li>
 <li><b>${L('12시간 후','12 hours later')}</b><p>${L('맨 위 자리를 다음 일정에 넘기고 최근 결과로 내려갑니다.','The next event takes the top, and the result moves to the recent ones.')}</p></li>
 </ol>
 </section>
 <section>
 <h2>${L('설치','Install')}</h2>
-<p class="ld">${L('설치도 AI에게 말로 맡깁니다. 저장소 주소와 한 문장이면 Claude가 위젯을 만들어 줍니다. 아이폰과 안드로이드에서 됩니다.','Installing is a sentence to AI. Give Claude the address of the repository, and it makes the widget for you, on iPhone or Android.')}</p>
+<p class="ld">${L('설치도 AI에게 말로 맡깁니다. 저장소 주소와 한 문장이면 Claude가 위젯을 만들어 줍니다. 아이폰과 안드로이드에서 됩니다.','You install it in one sentence. Give Claude the address of the repository, and it builds the widget for you, on iPhone or Android.')}</p>
 <div class="two ins">
 <ol class="cha">
 <li><p class="q">${L('github.com/MarcoYou/market-calendar-widget<br>이 저장소를 받아서 내 아이폰 위젯으로 만들고, 홈 화면에 놓는 순서도 사진으로 보여줘','github.com/MarcoYou/market-calendar-widget<br>Make this a widget on my iPhone, and show me in pictures how to put it on my home screen')}</p></li>

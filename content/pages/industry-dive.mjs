@@ -31,7 +31,7 @@ ${src(out('https://www.ifixit.com/News/118647/galaxy-z-fold8-teardown-samsungs-b
 </section>
 <section>
 <h2>${L('대조','Cross-check')}</h2>
-<p class="ld">${L('수리용 배터리에는 다른 회사가 적혀 있었습니다. 그래서 출고 부품과 교체용 부품을 나눠 기록합니다.','The service packs name other companies. So I keep factory parts and replacement parts apart.')}</p>
+<p class="ld">${L('수리용 배터리에는 다른 회사가 적혀 있었습니다. 그래서 출고 부품과 교체용 부품을 나눠 기록합니다.','Packs sold for repairs name other companies. So I record factory parts and replacement parts separately.')}</p>
 <table class="big"><caption class="sr">${L('폴드8 배터리의 제조사 표시','Makers named on the Fold8 batteries')}</caption><thead><tr><th scope="col"><span class="sr">${L('표본','Sample')}</span></th><th scope="col">${L('주 배터리','Main pack')}</th><th scope="col">${L('보조 배터리','Second pack')}</th></tr></thead><tbody>
 <tr><th scope="row">${L('분해한 기기','Teardown')}</th><td>Dongguan NVT</td><td>Dongguan NVT</td></tr>
 <tr><th scope="row">${L('유럽 수리용','EU service')}</th><td>${L('삼성SDI 베트남','Samsung SDI Vietnam')}</td><td>${L('주하이 코스엠엑스 진완','Zhuhai CosMX Jinwan')}</td></tr></tbody></table>

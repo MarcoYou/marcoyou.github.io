@@ -47,7 +47,7 @@ ${scenes.map((t,i)=>`<li>${img(`ald-${i+1}.webp`,'')}<p>${t}</p></li>`).join('\n
 </section>
 <section>
 <h2>${L('실적','Results')}</h2>
-<p class="ld">${L('원리를 알면 매출이 언제 움직일지 물을 수 있습니다. 같은 반도체 기업이라도 고객이 물건을 사는 때가 다릅니다.','Once you know how a part works, you can ask when its sales will move. Chip suppliers sell at different moments.')}</p>
+<p class="ld">${L('원리를 알면 매출이 언제 움직일지 물을 수 있습니다. 같은 반도체 기업이라도 고객이 사는 시점이 다릅니다.','Once you know how a part works, you can ask when its sales will move. Two chip suppliers can sell at quite different times.')}</p>
 <div class="two">
 <div class="pn2"><h3>${L('공장을 늘릴 때','When a fab expands')}</h3><p>${L('증착 장비는 새 생산 라인에 들어갑니다. 고객사가 장비를 들이는 시점을 봅니다.','Deposition tools go into new lines. I look at when customers move them in.')}</p>
 ${quarter(L('원익IPS 분기 매출','Wonik IPS, quarterly sales'),wonik,L('원익IPS 분기 매출. 2025년 3분기 2,684억원, 2026년 3분기 3,378억원','Quarterly sales of Wonik IPS. KRW 268.4 billion in 3Q25, 337.8 billion in 3Q26'))}
