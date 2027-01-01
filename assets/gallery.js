@@ -48,13 +48,11 @@
   if(!pick)return;pick.checked=true;const f=document.querySelector(".f-"+id),box=f.parentElement;box.scrollLeft=f.offsetLeft-box.offsetLeft-20;
   if(matchMedia("(max-width:899px)").matches)box.scrollIntoView({block:"start"});
 })();
-// 수출과 매출 차트: 처음 눈앞에 들어오면 한 번 접었다 펴서, 위아래가 같은 모양임을 보여 준다. 무엇이든 고르면 그만둔다
-(()=>{
-  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  for(const c of document.querySelectorAll(".cs")){const box=c.closest("section");let t;
-    const see=new IntersectionObserver(l=>{if(!l.some(x=>x.isIntersecting))return;see.disconnect();if(box.querySelector("#fold-shut").checked)return;t=setTimeout(()=>{c.classList.add("peek");t=setTimeout(()=>c.classList.remove("peek"),1700)},600)},{threshold:.8});
-    see.observe(c.querySelector(".pl"));box.addEventListener("change",()=>{see.disconnect();clearTimeout(t);c.classList.remove("peek")})}
-})();
+// 수출과 매출 차트: 펼쳐진 채로 나타나 접혀 합쳐지는 움직임은 gallery.css 에 있다. 아직 눈앞에 없으면 처음 자리에서 기다렸다가, 들어올 때 움직인다
+for(const c of document.querySelectorAll(".cs")){
+  let seen=false;const all=()=>c.getAnimations({subtree:true}),hold=()=>{if(!seen)for(const a of all()){a.pause();a.currentTime=0}};
+  hold();c.addEventListener("animationstart",hold);
+  new IntersectionObserver((l,o)=>{if(!l.some(x=>x.isIntersecting))return;seen=true;o.disconnect();for(const a of all())a.play()},{threshold:.6}).observe(c.querySelector(".pl"))}
 // 언어를 바꿔도 고른 것과 보던 자리를 지킨다. 이 탭 안에만 잠시 적어 둔다
 (()=>{
   const key="marco-portfolio-keep",here=location.pathname.replace(/^\/en(?=\/)/,""),link=document.querySelector(".end a[hreflang]"),max=()=>document.documentElement.scrollHeight-innerHeight;

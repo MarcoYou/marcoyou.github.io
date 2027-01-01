@@ -1,4 +1,5 @@
 // 첫 화면의 그림을 여러 겹으로 쌓는다. 겹의 자리와 움직임은 assets/gallery.css 의 「그림마다 다른 움직임」, 언제 움직일지는 assets/gallery.js 가 정한다.
+import {orb} from './orb.mjs';
 // pic(파일, 너비, 높이): 언어와 판 번호까지 붙인 그림 태그. 여기에 없는 프로젝트는 그림 한 장을 그대로 쓴다
 // 배의 물결. 배 그림의 자(너비 1000)로 그린다: a 는 뱃머리 쪽, b 는 보는 사람 쪽, 원점은 배 뒤 오른쪽 모서리
 const sp=(a,b)=>`${Math.round(190+.866*(a+b))} ${Math.round(672+.5*(b-a))}`;
@@ -9,8 +10,8 @@ const WAKE=`<svg class="wake" viewBox="-900 -50 2000 1250" fill="none" stroke="c
 // 바탕의 잔물결: 자리에 머물며 조금씩 밀린다
 const SEA=`<svg class="sea" viewBox="0 0 1100 1100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" aria-hidden="true"><path d="${[[40,200,3],[330,96,3],[90,430,2],[700,92,3],[1000,330,2],[640,960,3],[900,820,3],[300,1050,3],[60,980,2],[1010,600,2],[560,760,2]].map(([x,y,n])=>`M${x} ${y}`+Array.from({length:n},(_,i)=>(i?'t':'q24 -24 ')+'48 -27.7').join('')).join('')}"/></svg>`;
 export const STAGE={
-  // 공시 더미에서 한 장이 빠져나와 주황 줄이 그어진다
-  'open-proxy':pic=>`<div class="pack">${pic('files-low',850,588)}<div class="slip">${pic('files-page',850,588)}${pic('files-mark',850,588)}</div>${pic('files-top',850,588)}</div>`,
+  // 떠 있는 AI가 공시 더미에서 한 장을 꺼내, 빛으로 한 줄을 읽으며 칠한다
+  'open-proxy':pic=>`<div class="pack">${pic('files-low',850,588)}<div class="slip">${pic('files-page',850,588)}${pic('files-mark',850,588)}</div>${pic('files-top',850,588)}${orb(pic)}</div>`,
   // 배가 떠났다가 돌아온다. 물결은 배 아래에 깔고, 바탕이 뒤집힐 때만 보인다
   'world-export':(pic,p)=>`${SEA}<div class="sail">${WAKE}${pic('world-export',...p.size)}</div>`,
   // 차체가 들리고 배터리와 바퀴가 내려온다

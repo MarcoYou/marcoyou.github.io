@@ -1,5 +1,5 @@
 // World Export 페이지. 글은 L('한국어','English')로 나란히 적는다
-import {facing,row,count,wall,change} from '../lib/charts.mjs';
+import {facing,moved,row,count,wall,change} from '../lib/charts.mjs';
 const REPORT='https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156',DART='https://dart.fss.or.kr/dsaf001/main.do?rcpNo=';
 // 2022년 1분기부터 2026년 3분기까지 분기별. 수출은 백만 달러(무역협회 공개 통계, 2026년 12월 조회), 매출은 공시(고려아연과 SK하이닉스는 조 원, 나머지는 억 원)
 const chips=[17631,17770,15575,10801,8844,9679,11045,13326,15479,17666,18766,20108,16186,21329,25411,31687,48682,74822,98705],hynix=[12.2,13.8,11,7.7,5.1,7.3,9.1,11.3,12.4,16.4,17.6,19.8,17.6,22.2,24.4,32.8,52.6,79.3,104.6];
@@ -16,13 +16,13 @@ export default ({L,tab})=>{
   const cases=[
     {id:'hynix',tab:L('SK하이닉스','SK hynix'),a:L('메모리 반도체 수출','Memory chip exports'),au:L('억 달러','USD bn'),b:L('SK하이닉스 매출','SK hynix sales'),bu:L('조 원','KRW tn'),up:[chips],down:hynix,marks:{14:[L('254','25.4'),'24.4'],18:[L('987','98.7'),'104.6']},
       say:L('1년 사이 수출 3.9배, 매출 4.3배','Exports\u00a0×3.9, sales\u00a0×4.3 in\u00a0a\u00a0year'),
-      cap:L('<b>품목 하나.</b> 매출 전부가 메모리 한 품목에 이어집니다. 2023년의 불황도 지금의 호황도 위아래가 같은 모양입니다.','<b>One item.</b> All of its sales link to one item, memory. The slump of 2023 and the boom of today have the same shape above and below.'),
+      cap:L('<b>품목 하나.</b> 매출 전부가 메모리 한 품목에 이어집니다. 2023년의 불황도 지금의 호황도 수출과 매출의 모양이 같습니다.','<b>One item.</b> All of its sales link to one item, memory. The slump of 2023 and the boom of today look the same in both.'),
       src:[item('8542.32'),filed('20261116001715','SK하이닉스','SK hynix'),page(32,33)]},
     {id:'zinc',tab:L('고려아연','Korea Zinc'),a:L('은, 아연, 연 수출','Silver, zinc and lead exports'),au:L('억 달러','USD bn'),b:L('고려아연 매출','Korea Zinc sales'),bu:L('조 원','KRW tn'),up:[lead,zinc,silver],parts:[L('은','Silver'),L('아연','Zinc'),L('연','Lead')],down:koreazinc,marks:{14:[L('10.5','1.05'),'4.2'],18:[L('15.9','1.59'),'6.1']},
       say:L('1년 사이 수출 51.0%, 매출 46.3% 증가','Exports\u00a0+51.0%, sales\u00a0+46.3% in\u00a0a\u00a0year'),
       cap:L('<b>품목 셋.</b> 제련해서 파는 은, 아연, 연의 수출을 더합니다. 1년 사이 늘어난 몫은 모두 은입니다.','<b>Three items.</b> Exports of the silver, zinc and lead that it smelts are added up. All of the growth in the past year is silver.'),
       src:[item('7106.91','7901.11','7901.12','7801.10'),filed('20261116000994','고려아연','Korea Zinc'),page(34)]},
-    {id:'ramen',tab:L('삼양식품','Samyang'),a:L('공장이 있는 세 도시의 라면 수출','Ramen exports from three cities'),au:L('백만 달러','USD mn'),b:L('삼양식품 매출','Samyang Foods sales'),bu:L('억 원','KRW bn'),up:[iksan,wonju,miryang],parts:[L('밀양','Miryang'),L('원주','Wonju'),L('익산','Iksan')],down:samyang,marks:{14:['247',L('6,320','632')],18:['312',L('7,918','792')]},
+    {id:'ramen',tab:L('삼양식품','Samyang'),a:L('공장이 있는 세 도시의 라면 수출','Ramen exports, three cities'),au:L('백만 달러','USD mn'),b:L('삼양식품 매출','Samyang Foods sales'),bu:L('억 원','KRW bn'),up:[iksan,wonju,miryang],parts:[L('밀양','Miryang'),L('원주','Wonju'),L('익산','Iksan')],down:samyang,marks:{14:['247',L('6,320','632')],18:['312',L('7,918','792')]},
       say:L('1년 사이 수출 26.1%, 매출 25.3% 증가','Exports\u00a0+26.1%, sales\u00a0+25.3% in\u00a0a\u00a0year'),
       cap:L('<b>공장 세 곳.</b> 전국의 라면 수출에서 삼양식품 공장이 있는 밀양, 원주, 익산의 몫만 골라 더합니다. 밀양은 2022년 5월부터 수출이 잡혔고, 지금은 셋 가운데 가장 큽니다.','<b>Three plants.</b> Of Korea’s ramen exports, this adds up only what left Miryang, Wonju and Iksan, where Samyang has its plants. Miryang first appears in May 2022 and is now the largest of the three.'),
       src:[out(KITA+'prod/ProdWholeList.screen',L('무역협회 지자체 수출 HS 1902.30','KITA exports by city, HS 1902.30')),filed('20261116001082','삼양식품','Samyang Foods'),page(33)]},
@@ -30,8 +30,8 @@ export default ({L,tab})=>{
       say:L('1년 사이 수출 44.5%, 매출 45.5% 감소','Exports\u00a0−44.5%, sales\u00a0−45.5% in\u00a0a\u00a0year'),
       cap:L('<b>덜 알려진 기업.</b> 대전 공장 한 곳에서 변압기를 만들고, 2026년 3분기까지 매출의 83.6%가 수출입니다. 늘 때뿐 아니라 줄 때도 수출과 함께 움직입니다.','<b>A lesser-known company.</b> It makes transformers at one plant in Daejeon, and exports were 83.6% of its sales in the first nine months of 2026. The two move together on the way down as well as up.'),
       src:[item('8504.21'),filed('20261112000148','제룡전기','Cheryong Electric'),page(36)]}];
-  const face=c=>`<figure class="fc c-${c.id}"><p class="ft"><b>${c.parts?'':'<i></i>'}${c.a}</b>${c.parts?`<span class="lg">${c.parts.map((t,i)=>`<i class="p${i+1}"></i>${t}`).join('')}</span>`:''}<span>${c.au}</span></p>
-${facing({up:c.up,down:c.down,ticks,marks:c.marks,say:`${c.a} ${c.marks[14][0]}, ${c.marks[18][0]} ${c.au}. ${c.b} ${c.marks[14][1]}, ${c.marks[18][1]} ${c.bu}. ${L('2025년 3분기와 2026년 3분기','3Q25 and 3Q26')}`,under:`<b><i class="on"></i>${c.b}</b><span>${c.bu}</span>`,peak:L('고점 = 100','Peak = 100')})}
+  const face=c=>`<figure class="fc c-${c.id}"><p class="ft"><b>${c.parts?'':'<i></i>'}${c.a}</b>${c.parts?`<span class="lg">${c.parts.map((t,i)=>`<i class="p${i+1}"></i>${t}`).join('')}</span>`:''}${moved(c.marks[14][0],c.marks[18][0],c.au)}</p>
+${facing({up:c.up,down:c.down,ticks,marks:c.marks,say:`${c.a} ${c.marks[14][0]}, ${c.marks[18][0]} ${c.au}. ${c.b} ${c.marks[14][1]}, ${c.marks[18][1]} ${c.bu}. ${L('2025년 3분기와 2026년 3분기','3Q25 and 3Q26')}`,under:`<b><i class="on"></i>${c.b}</b><span class="un">${c.bu}</span>`,value:`<b><i class="on"></i>${c.b}</b>${moved(c.marks[14][1],c.marks[18][1],c.bu)}`,peak:L('고점 = 100','Peak = 100')})}
 <figcaption><p class="say">${c.say}</p><p class="cap">${c.cap}</p>${src(...c.src)}</figcaption></figure>`;
   const held=[[3,'19.9%','32.8%','−38.5%','0.65'],[6,'18.9%','33.1%','−38.1%','0.62'],[12,'17.2%','32.6%','−37.4%','0.58']],swap=i=>held.map(x=>`<i class="h${x[0]}">${x[i]}</i>`).join('');
   // 사업보고서 원문에서 찾은 제품과 이어진 수출 품목
@@ -45,8 +45,7 @@ ${facing({up:c.up,down:c.down,ticks,marks:c.marks,say:`${c.a} ${c.marks[14][0]},
   about:L('AI로 무역 데이터를 기업 실적 데이터로 바꾸고, 그 결과를 펀더멘털 분석과 시스테마틱 전략에 씁니다.','AI turns trade data into company results, which I use in fundamental analysis and systematic strategies.'),
   main:`<section id="convert">
 <div class="hd"><h2>${L('변환','Convert')}</h2><fieldset class="sw four"><legend class="sr">${L('기업 고르기','Choose a company')}</legend>${cases.map((c,i)=>`<label><input type="radio" name="case" id="case-${c.id}"${i?'':' checked'}><span>${c.tab}</span></label>`).join('')}</fieldset></div>
-<div class="fh"><p class="ld">${L('수출통계는 한 달에 세 번, 기업 실적은 분기가 끝나고 한 달쯤 뒤에 나옵니다. 그래서 제품을 수출 품목에 이어 두면 매출의 방향을 먼저 봅니다. 품목 하나로 맞는 기업도 있고, 품목을 더하거나 공장이 있는 도시로 좁혀야 맞는 기업도 있습니다.','Export data comes out three times a month, company results about a month after the quarter ends. So once products are linked to export items, you see first where sales are heading. For some companies one item is enough. Others need several items added up, or only the cities where they have plants.')}</p>
-<fieldset class="sw"><legend class="sr">${L('차트 보기','Chart view')}</legend>${[['open',L('펼쳐 보기','Mirrored')],['shut',L('합쳐 보기','Overlaid')]].map(([k,t],i)=>`<label><input type="radio" name="fold" id="fold-${k}"${i?'':' checked'}><span>${t}</span></label>`).join('')}</fieldset></div>
+<p class="ld">${L('수출통계는 한 달에 세 번, 기업 실적은 분기가 끝나고 한 달쯤 뒤에 나옵니다. 그래서 제품을 수출 품목에 이어 두면 매출의 방향을 먼저 봅니다. 품목 하나로 맞는 기업도 있고, 품목을 더하거나 공장이 있는 도시로 좁혀야 맞는 기업도 있습니다.','Export data comes out three times a month, company results about a month after the quarter ends. So once products are linked to export items, you see first where sales are heading. For some companies one item is enough. Others need several items added up, or only the cities where they have plants.')}</p>
 <div class="cs">
 ${cases.map(face).join('\n')}
 </div>
