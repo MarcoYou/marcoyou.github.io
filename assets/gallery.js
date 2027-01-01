@@ -64,7 +64,13 @@ for(const img of document.querySelectorAll(".v img")){
       a.classList.remove("on");
       art?.classList.remove("plays");
     };
-    a.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){serial++;a.classList.add("on");play()}});
+    // 캐시에서 돌아오면 예전 좌표로 pointerenter가 다시 온다. 움직인 뒤 한 번만 재생한다.
+    a.addEventListener("pointermove",e=>{
+      if(e.pointerType!=="mouse"||a.classList.contains("on"))return;
+      serial++;
+      a.classList.add("on");
+      play();
+    });
     a.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")a.classList.remove("on")});
     a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))play()});
     a.addEventListener("pointerdown",async e=>{
