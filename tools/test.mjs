@@ -1,35 +1,39 @@
 // 첫 화면, About, 새 양식의 프로젝트 페이지를 실제 브라우저로 열어 확인한다: node tools/test.mjs
 // 고치는 동안에는 그 페이지만 본다: node tools/test.mjs market-calendar
-// 가로 넘침, 낱말 끊김, 글자 겹침과 잘림, 없는 링크, 보안 규칙 오류, 색 대비, 자판 이동, 어두운 화면 저장
+// 가로 넘침, 낱말 끊김, 글자 겹침과 잘림, 없는 링크, 보안 규칙 오류, 색 대비, 자판 이동, 어두운 화면 저장, 영어 페이지에 남은 한글
 import {createServer} from 'node:http';import {readFileSync,existsSync,statSync,readdirSync} from 'node:fs';import {join,extname} from 'node:path';import {createRequire} from 'node:module';import {execFileSync} from 'node:child_process';import {fileURLToPath} from 'node:url';
 const root=fileURLToPath(new URL('../',import.meta.url));let chromium;try{({chromium}=createRequire(import.meta.url)('playwright'))}catch{({chromium}=createRequire('/')('playwright'))}
 const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2','.pdf':'application/pdf','.mp4':'video/mp4'};
 const file=u=>{let f=join(root,decodeURIComponent(new URL(u,'http://x').pathname));if(existsSync(f)&&statSync(f).isDirectory())f=join(f,'index.html');return existsSync(f)?f:null};
 const many=execFileSync(process.execPath,[join(root,'tools/build.mjs'),'--many','9'],{encoding:'utf8'}); // 프로젝트가 아홉 개일 때의 첫 화면
 const server=createServer((q,r)=>{if(q.url==='/many'){r.writeHead(200,{'content-type':type['.html']});return r.end(many)}const f=file(q.url);if(!f){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':type[extname(f)]||'application/octet-stream'});r.end(readFileSync(f))}).listen(0);
-const U=`http://127.0.0.1:${server.address().port}`,fresh=readdirSync(join(root,'content/pages')).map(f=>f.replace('.mjs','')),pages=['/','/about/','/en/','/en/about/',...fresh.flatMap(k=>[`/projects/${k}/`,`/en/projects/${k}/`])].filter(x=>!process.argv[2]||x.includes(process.argv[2])),sizes=[[320,640],[360,740],[390,844],[430,932],[600,900],[768,1024],[820,1180],[1024,768],[1180,820],[1280,620],[1366,650],[1536,730],[1280,800],[1440,900],[1920,1080]];
+const U=`http://127.0.0.1:${server.address().port}`,fresh=readdirSync(join(root,'content/pages')).map(f=>f.replace('.mjs','')),pages=['/','/about/','/404.html','/en/','/en/about/',...fresh.flatMap(k=>[`/projects/${k}/`,`/en/projects/${k}/`])].filter(x=>!process.argv[2]||x.includes(process.argv[2])),sizes=[[320,640],[360,740],[390,844],[430,932],[600,900],[768,1024],[820,1180],[1024,768],[1180,820],[1280,620],[1366,650],[1536,730],[1280,800],[1440,900],[1920,1080]];
 const bad=[];let n=0;const fail=(...a)=>bad.push(a.join(' ')),ok=(c,...a)=>{n++;if(!c)fail(...a)};
 const b=await chromium.launch();
 const jobs=[];for(const path of pages)for(const theme of ['light','dark'])jobs.push([path,theme]);
 await Promise.all(jobs.map(async([path,theme])=>{
   const c=await b.newContext();const p=await c.newPage();if(theme==='dark')await p.addInitScript(()=>localStorage.setItem('marco-portfolio-theme','dark'));
   p.on('console',m=>['error','warning'].includes(m.type())&&fail(path,theme,m.text().slice(0,160)));p.on('pageerror',e=>fail(path,theme,e.message));p.on('response',r=>r.status()>399&&fail(path,r.status(),r.url()));
-  await p.emulateMedia({reducedMotion:'reduce'});await p.goto(U+path,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>{for(const i of document.images)i.loading='eager'});await p.waitForLoadState('networkidle');
+  await p.emulateMedia({reducedMotion:'reduce'});await p.goto(U+path,{waitUntil:'networkidle'});await p.evaluate(()=>document.fonts.ready);await p.evaluate(open=>{for(const i of document.images)i.loading='eager';if(open)for(const d of document.querySelectorAll('details'))d.open=true},theme==='dark');await p.waitForLoadState('networkidle'); // 접어 둔 칸은 밝은 화면에서 닫힌 채로, 어두운 화면에서 편 채로 본다
   for(const[w,h]of sizes){
     await p.setViewportSize({width:w,height:h});await p.waitForTimeout(60);await p.waitForFunction(()=>[...document.images].every(i=>getComputedStyle(i).display==='none'||i.complete),null,{timeout:4000}).catch(()=>{}); // 이 너비에서만 쓰는 그림을 기다린다
     
     const r=await p.evaluate(()=>{
-      const out=[],W=innerWidth,vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&!e.closest('.sr,.skip')};
+      const out=[],W=innerWidth,vis=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>1&&r.height>1&&s.visibility!=='hidden'&&e.checkVisibility()&&!e.closest('.sr,.skip')};
       if(document.documentElement.scrollWidth>W)out.push('가로 넘침 '+document.documentElement.scrollWidth);
       const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),boxes=[];
       while(tw.nextNode()){const t=tw.currentNode,e=t.parentElement;if(!t.data.trim()||!vis(e))continue;
         for(const m of t.data.matchAll(/\S+/g)){const g=document.createRange();g.setStart(t,m.index);g.setEnd(t,m.index+m[0].length);const q=[...g.getClientRects()].filter(x=>x.width>.5);if(!q.length)continue;
-          if(new Set(q.map(x=>Math.round(x.top))).size>1&&!/[-–/]/.test(m[0]))out.push('낱말 끊김 '+m[0]);
+          if(new Set(q.map(x=>Math.round(x.top))).size>1&&(!/[-–/]/.test(m[0])||/^[(“]?([\d.,]+|\p{L})[-–]/u.test(m[0])))out.push('낱말 끊김 '+m[0]); // 붙임표 뒤에서는 끊어도 되지만 3.9-fold, t-statistic 은 안 된다
           const x=q[0];let k=e;while(k&&!/auto|scroll/.test(getComputedStyle(k).overflowX))k=k.parentElement; // 옆으로 미는 줄 안의 글은 창 밖에 있어도 된다
           if(!k&&(x.left<-1||q.at(-1).right>W+1))out.push('화면 밖 '+m[0]);boxes.push([x.left,x.top,x.right,x.bottom,m[0],e])}}
       for(let i=0;i<boxes.length;i++)for(let j=i+1;j<boxes.length;j++){const[a,b,c,d,s,e]=boxes[i],[A,B,C,D,S,E]=boxes[j];if(e.contains(E)||E.contains(e)||e===E)continue;const x=Math.min(c,C)-Math.max(a,A),y=Math.min(d,D)-Math.max(b,B);if(x>2&&y>4)out.push('겹침 '+s+' / '+S)}
       // 제목 상자 안의 글이 칸을 벗어나지 않고, 상자의 윗선이 제목 글자에 닿지 않는다
-      {const n=document.querySelector('.nm'),h=n.querySelector('h1'),g=document.createRange();g.selectNodeContents(h);const q=[...g.getClientRects()].filter(x=>x.width>1).at(-1),line=n.getBoundingClientRect().left+parseFloat(getComputedStyle(n,'::after').left),d=line-q.right,size=parseFloat(getComputedStyle(h).fontSize);if(d<size*.03||d>size*.6)out.push('윗선 자리 '+Math.round(d)+'px');if(line>n.getBoundingClientRect().right-12)out.push('윗선이 보이지 않음')}
+      if(!document.querySelector('.nm.face')){const n=document.querySelector('.nm'),h=n.querySelector('h1'),g=document.createRange();g.selectNodeContents(h);const q=[...g.getClientRects()].filter(x=>x.width>1).at(-1),line=n.getBoundingClientRect().left+parseFloat(getComputedStyle(n,'::after').left),d=line-q.right,size=parseFloat(getComputedStyle(h).fontSize);if(d<size*.03||d>size*.6)out.push('윗선 자리 '+Math.round(d)+'px');if(line>n.getBoundingClientRect().right-12)out.push('윗선이 보이지 않음')}
+      // About: 제목이 사진에 걸치고, 사진 위의 밝은 글자가 읽히게 그 자리의 사진이 어둡다
+      else{const n=document.querySelector('.nm.face'),i=n.querySelector('.me'),h=n.querySelector('h1'),a=i.getBoundingClientRect(),g=document.createRange();g.selectNodeContents(h);const q=g.getBoundingClientRect(),size=parseFloat(getComputedStyle(h).fontSize),l=Math.max(q.left,a.left),base=q.top+q.height/2+size*.36,top=base-size*.72;
+        if(q.left>a.left-size*.8||q.right<a.left+size*.45)out.push('제목이 사진에 걸치지 않음');if(a.right>n.getBoundingClientRect().right+1||a.left<0)out.push('사진이 칸 밖에 있음');if(base>a.bottom+1||top<a.top)out.push('제목이 사진의 위나 아래로 벗어남');
+        const c=document.createElement('canvas'),k=i.naturalWidth/a.width;c.width=Math.round((q.right-l)*k);c.height=Math.round((base-top)*k);const x=c.getContext('2d');x.drawImage(i,(l-a.left)*k,(top-a.top)*k,c.width,c.height,0,0,c.width,c.height);const d=x.getImageData(0,0,c.width,c.height).data,f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4};let low=0,all=0;for(let j=0;j<d.length;j+=16){const y=.2126*f(d[j])+.7152*f(d[j+1])+.0722*f(d[j+2]);all++;if(.94/(y+.05)<3)low++}if(low/all>.06)out.push('제목 밑의 사진이 밝음 '+Math.round(low/all*100)+'%')}
       // 컴퓨터에서는 표지가 한 화면이다: 소개 상자가 아래 줄에 붙지 않는다
       if(W>=900){const d=document.querySelector('.cv footer').getBoundingClientRect().top-document.querySelector('.nm').getBoundingClientRect().bottom;if(d<14)out.push('소개 상자와 아래 줄 사이 '+Math.round(d)+'px')}
       for(const k of document.querySelectorAll('.nm')){const r=k.getBoundingClientRect();for(const x of k.querySelectorAll('p,b,h3')){const q=x.getBoundingClientRect();if(q.bottom>r.bottom+1||q.right>r.right+1)out.push('칸 밖 '+x.textContent.slice(0,20))}}
@@ -38,13 +42,15 @@ await Promise.all(jobs.map(async([path,theme])=>{
       if(W<640)for(const a of document.querySelectorAll('a,button')){if(!vis(a))continue;const q=a.getBoundingClientRect();if(q.height<24||q.width<17)out.push('누르는 자리 작음 '+a.textContent.trim().slice(0,20)+' '+Math.round(q.width)+'x'+Math.round(q.height))}
       return [...new Set(out)];
     });n+=6;r.forEach(x=>fail(path,theme,w+'x'+h,x));
-    const fit=await p.evaluate(()=>[scrollY,document.documentElement.scrollHeight,innerHeight]);if(path.length<5&&w>=1180&&h>=700)ok(fit[1]<=fit[2]+1,path,w+'x'+h,'한 화면에 들어오지 않음',fit[1]);
+    const fit=await p.evaluate(()=>[scrollY,document.documentElement.scrollHeight,innerHeight]);if((path.length<5||path==='/404.html')&&w>=1180&&h>=700)ok(fit[1]<=fit[2]+1,path,w+'x'+h,'한 화면에 들어오지 않음',fit[1]);
   }
   // 색 대비: 글자와 바로 뒤 바탕
   const low=await p.evaluate(()=>{const L=c=>{const f=c.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*f[0]+.7152*f[1]+.0722*f[2]},rgb=s=>s.match(/[\d.]+/g).map(Number);const out=[];for(const e of document.querySelectorAll('p,b,h1,h2,h3,span,a,div,em')){if(![...e.childNodes].some(x=>x.nodeType===3&&x.data.trim())||e.closest('.sr,.skip'))continue;let f=rgb(getComputedStyle(e).color),o=1,x=e,bg;while(x){const s=getComputedStyle(x);o*=+s.opacity;const c=rgb(s.backgroundColor);if((c[3]??1)>0){bg=c;break}x=x.parentElement}f=f.slice(0,3).map((v,i)=>v*o+bg[i]*(1-o));const a=L(f),b=L(bg),k=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);if(k<4.5)out.push(e.textContent.trim().slice(0,18)+' '+k.toFixed(2))}return[...new Set(out)]});n++;low.forEach(x=>fail(path,theme,'대비 낮음',x));
+  // 영어 페이지에는 한글이 남지 않는다: 글, 그림 설명, 이름표, 링크를 보낼 때 뜨는 글
+  if(path.startsWith('/en/')&&theme==='light'){const ko=await p.evaluate(()=>{const has=x=>/[\u3130-\u318f\uac00-\ud7a3]/.test(x||''),out=[];for(const e of document.querySelectorAll('*')){if(e.closest('[lang=ko]'))continue;for(const t of e.childNodes)if(t.nodeType===3&&has(t.data))out.push(t.data.trim());for(const a of e.attributes)if(has(a.value))out.push(a.name+'='+a.value)}return out});n++;ko.forEach(x=>fail(path,'남은 한글',x.slice(0,60)))}
   // 링크
   if(theme==='light')for(const h of await p.$$eval('a[href^="/"]',a=>a.map(x=>x.getAttribute('href'))))ok(file(h),path,'없는 링크',h);
-  if(theme==='light'){const u=await p.$eval('meta[property="og:image"]',e=>e.content);ok(file(new URL(u).pathname),path,'링크를 보낼 때 뜨는 그림이 없음',u)}
+  if(theme==='light'){const u=await p.$eval('meta[property="og:image"]',e=>e.content);ok(file(new URL(u).pathname),path,'링크를 보낼 때 뜨는 그림이 없음',u);const en=new URL(u).pathname.replace(/(-en)?\.jpg$/,'-en.jpg');ok((path.startsWith('/en/')&&!!file(en))===/-en\.jpg$/.test(u),path,'링크를 보낼 때 뜨는 그림의 언어가 다름',u)}
   // 자판 이동과 화면 전환
   await p.setViewportSize({width:1280,height:800});await p.evaluate(()=>{scrollTo(0,0);document.activeElement?.blur()});const seen=[];for(let i=0;i<14;i++){await p.keyboard.press('Tab');if(await p.evaluate(()=>document.activeElement===document.body))break;seen.push(await p.evaluate(()=>{const e=document.activeElement,s=getComputedStyle(e.type==='radio'?e.nextElementSibling:e);return e.className==='skip'?'건너뛰기':(e.getAttribute('aria-label')||e.textContent).trim().slice(0,12)+(s.outlineStyle==='none'?' 테두리없음':'')}))}ok(seen[0]==='건너뛰기'&&!seen.some(x=>x.includes('테두리없음')),path,'자판 이동',seen.join(' > '));
   const was=await p.evaluate(()=>document.documentElement.dataset.theme);ok(was===theme,path,'저장한 화면이 아님',was);await p.click('[data-theme-button]');await p.waitForTimeout(60);const now=await p.evaluate(()=>[document.documentElement.dataset.theme,localStorage.getItem('marco-portfolio-theme'),document.querySelector('[data-theme-button]').title]);ok(now[0]!==was&&now[1]===now[0]&&now[2],path,'전환 안 됨',now.join());
@@ -73,7 +79,7 @@ for(const lang of ['','/en'])for(const w of [390,1440]){
 // 차트: 막대의 길이가 적힌 값과 같은 비율이고, 보유 기간을 바꾸면 값과 막대가 함께 바뀐다
 for(const lang of ['','/en']){
   const c=await b.newContext({viewport:{width:1280,height:900},reducedMotion:'reduce'}),p=await c.newPage();p.on('pageerror',e=>fail('차트',e.message));await p.goto(U+lang+'/projects/world-export/',{waitUntil:'networkidle'});
-  const bars=()=>p.$$eval('section',a=>a.map(s=>{const by=new Map;for(const r of s.querySelectorAll('.rw')){const v=[...r.querySelectorAll('b,b i')].filter(e=>getComputedStyle(e).display!=='none').at(-1).textContent.match(/[\d.]+/)[0],k=r.parentElement;by.set(k,[...(by.get(k)||[]),[+v,r.querySelector('rect').getBoundingClientRect().width]])}return[...by.values()]}).flat());
+  const bars=()=>p.$$eval('section',a=>a.map(s=>{const by=new Map;for(const r of s.querySelectorAll('.rw')){const v=[...r.querySelectorAll('b,b i')].filter(e=>getComputedStyle(e).display!=='none').at(-1).textContent.match(/\d[\d.]*/)[0],k=r.parentElement;by.set(k,[...(by.get(k)||[]),[+v,r.querySelector('rect').getBoundingClientRect().width]])}return[...by.values()]}).flat());
   const right=async what=>{for(const g of await bars()){const k=g.map(([v,w])=>w/v),m=Math.max(...k);ok(k.every(x=>Math.abs(x/m-1)<.02),lang,'막대 비율',what,JSON.stringify(g))}};
   for(const[m,v]of[[3,'19.9%'],[6,'18.9%'],[12,'17.2%']]){await p.evaluate(i=>document.getElementById(i).click(),'hold-'+m);await p.waitForTimeout(60);const now=await p.$eval('.grow+b',e=>[...e.children].filter(x=>getComputedStyle(x).display!=='none').map(x=>x.textContent).join());ok(now===v,lang,'보유 기간',m,now);await right(m)}
   const col=await p.$$eval('.ch',a=>a.map(s=>{const r=[...s.querySelectorAll('rect')].map(e=>e.getBoundingClientRect().height),t=[...s.querySelectorAll('.vl')].map(e=>+e.textContent);return[r.at(-1)/r.at(-5),t[1]/t[0]]}));for(const[x,y]of col)ok(Math.abs(x/y-1)<.02,lang,'세로 막대 비율',x,y);

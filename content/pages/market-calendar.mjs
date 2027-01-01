@@ -19,7 +19,7 @@ export default ({L,tab,img})=>({
 <ol class="tri">
 ${[['far',L('3일 전','3 days before'),L('열차가 떨어져 있습니다','The train is some way off')],['near',L('하루 전','1 day before'),L('역 바로 앞까지 옵니다','It is right outside the station')],['day',L('당일','On the day'),L('열차가 역에 들어옵니다','It pulls in')]].map(([n,a,b])=>`<li>${img(n+'.webp','')}<b>${a}</b><span>${b}</span></li>`).join('\n')}
 </ol>
-<figure class="wv">${img('wave-light.webp',L('여섯 달 동안 금리 회의가 몰린 정도를 그린 물결','A wave that shows how many rate meetings fall in each of six months'),'day')}${img('wave-dark.webp','','eve')}<figcaption>${L('<b>물결은 여섯 달의 금리 회의입니다.</b> 한국은행, 미국 연준, 유럽중앙은행, 일본은행, 영란은행의 회의가 몰린 달일수록 높습니다. 서퍼가 오늘입니다.','<b>The wave is six months of rate meetings.</b> It is highest where the Bank of Korea, the Fed, the ECB, the Bank of Japan and the Bank of England meet most. The surfer is today.')}</figcaption></figure>
+<figure class="wv">${img('wave-light.webp',L('여섯 달 동안 금리 회의가 몰린 정도를 그린 물결','A wave that shows how many rate meetings fall in each of six months'),'day')}${img('wave-dark.webp','','eve')}<figcaption>${L('<b>물결은 여섯 달의 금리 회의입니다.</b> 한국은행, 미국 연준, 유럽중앙은행, 일본은행, 영란은행의 회의가 몰린 달일수록 높습니다. 서퍼가 오늘입니다.','<b>The wave shows six months of rate meetings.</b> It peaks in the months when the Bank of Korea, the Fed, the ECB, the Bank of Japan and the Bank of England meet most often. The surfer marks today.')}</figcaption></figure>
 </section>
 <section id="overnight">
 <h2>${L('밤사이','Overnight')}</h2>
@@ -28,7 +28,7 @@ ${[['far',L('3일 전','3 days before'),L('열차가 떨어져 있습니다','Th
 <ol class="st hr">
 <li><b>${L('발표','Release')}</b><p>${L('발표 전에는 예상치가, 발표 뒤에는 실제 값이 맨 위에 옵니다.','The forecast stands on top before the release, the actual figure after it.')}</p></li>
 <li><b>${L('출근길','Commute')}</b><p>${L('더 새로운 발표가 없으면 간밤의 결과가 그대로 보입니다.','Unless something newer came out, last night’s result is still there.')}</p></li>
-<li><b>${L('12시간 후','12 hours later')}</b><p>${L('맨 위 자리를 다음 일정에 넘기고 최근 결과로 내려갑니다.','The next event takes the top, and the result moves to the recent ones.')}</p></li>
+<li><b>${L('12시간 후','12 hours later')}</b><p>${L('맨 위 자리를 다음 일정에 넘기고 최근 결과로 내려갑니다.','The next event moves to the top, and the result joins the list of recent ones.')}</p></li>
 </ol>
 </section>
 <section>
@@ -40,17 +40,17 @@ ${[['far',L('3일 전','3 days before'),L('열차가 떨어져 있습니다','Th
 <li><div class="cd"><b>Claude</b><p>${L('저장소에 넣어 둔 설치 안내를 읽고 위젯을 조립해 점검한 뒤, 놓는 순서를 사진으로 보여 줍니다.','Reads the instructions in the repository, builds and checks the widget, then shows the steps in pictures.')}</p></div></li>
 <li><a class="tg on" href="${GIT}" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span>${L('위젯 받기','Get the widget')}<span class="sr"> ${tab}</span></span></a></li>
 </ol>
-<div class="ph">${img('phone.webp',L('홈 화면에 놓인 위젯. 다음 일정은 하루 남은 미국 구인·이직','The widget on a home screen, in Korean. The next event, US JOLTS, is one day away'))}</div>
+<div class="ph">${img('phone.webp',L('홈 화면에 놓인 위젯. 다음 일정은 하루 남은 미국 구인·이직','The widget on a home screen. The next event, US JOLTS, is one day away'))}</div>
 </div>
 </section>
 <section>
 <h2>${L('자료','Data')}</h2>
 <p class="ld">${L('2027년 일정을 발표 기관과 보도에서 모았습니다. 위젯이 한 시간마다 새 목록을 받으므로 바뀐 날짜가 저절로 반영됩니다.','The dates for 2027 come from the issuing bodies and the press. The widget fetches a new list every hour, so changed dates update by themselves.')}</p>
 <table class="big ev"><caption class="sr">${L('일정과 출처','Events and sources')}</caption><thead><tr><th scope="col">${L('지역','Region')}</th><th scope="col">${L('일정','Events')}</th><th scope="col">${L('출처','Sources')}</th></tr></thead><tbody>
-${[[L('미국','US'),L('금리 결정, 고용, 물가, GDP','Rates, jobs, prices, GDP'),L('연방준비제도, 노동통계국, 예산관리국','Fed, BLS, OMB')],
-[L('한국','Korea'),L('금리 결정, 수출입, 산업활동, 만기일','Rates, trade, industry, expiries'),L('산업통상부, 국가데이터처, 거래소, 언론 보도','Trade ministry, statistics office, KRX, press')],
+${[[L('미국','US'),L('금리 결정, 고용, 물가, GDP','Rates, jobs, inflation, GDP'),L('연방준비제도, 노동통계국, 예산관리국','Fed, BLS, OMB')],
+[L('한국','Korea'),L('금리 결정, 수출입, 산업활동, 만기일','Rates, trade, industrial output, option expiry'),L('산업통상부, 국가데이터처, 거래소, 언론 보도','Trade ministry, statistics office, KRX, press')],
 [L('유럽, 일본, 영국','Europe, Japan, UK'),L('금리 결정','Rates'),L('유럽중앙은행, 일본은행, 영란은행','ECB, BoJ, BoE')],
-[L('중국','China'),L('양회, 중앙경제공작회의','Two Sessions, economic conference'),L('정부망, 신화통신','Government site, Xinhua')],
+[L('중국','China'),L('양회, 중앙경제공작회의','Two Sessions, economic work conference'),L('정부망, 신화통신','gov.cn, Xinhua')],
 [L('지수와 행사','Indices, events'),L('지수 변경, G20, OPEC+, CES','Index changes, G20, OPEC+, CES'),L('MSCI, 나스닥, 주최 기관','MSCI, Nasdaq, organisers')]].map(([a,b,c])=>`<tr><th scope="row">${a}</th><td>${b}</td><td>${c}</td></tr>`).join('\n')}
 </tbody></table>
 <dl class="fx"><div><dt>${L('약 200','c. 200')}</dt><dd>${L('2027년 일정','events in 2027')}</dd></div><div><dt>${L('1시간','1 hour')}</dt><dd>${L('새 목록을 받는 간격','between updates')}</dd></div><div><dt>5</dt><dd>${L('금리를 정하는 중앙은행','central banks')}</dd></div><div><dt>${L('약 40명','c. 40')}</dt><dd>${L('사용자, 제작자 추산','users, my estimate')}</dd></div></dl>
