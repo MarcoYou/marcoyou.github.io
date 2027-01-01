@@ -50,7 +50,7 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 /* 누르거나 올리면 반대 색이 아래에서 차올라 바탕이 뒤집힌다 */
 .s::before{content:"";position:absolute;inset:0;background:var(--b);clip-path:inset(100% 0 0);transition:clip-path .55s cubic-bezier(.2,.7,.1,1)}
 .s img{position:relative;width:var(--w);height:auto;max-width:none;transform:translate(var(--x,0),var(--y,0));transition:transform .5s cubic-bezier(.2,.7,.1,1);filter:drop-shadow(2px 3px 3px var(--as)) drop-shadow(16px 14px 16px var(--as))}
-.op{--w:min(88%,123cqh);--x:1%}.we{--w:min(91%,132cqh)}.id{--w:min(93%,105cqh)}.im{--w:77%;--y:2%}.mc{--w:min(94%,148cqh)}.ds{--w:min(94%,130cqh)}
+.op{--w:min(88%,123cqh);--x:1%}.we{--w:min(91%,132cqh)}.id{--w:min(91%,99cqh)}.im{--w:77%;--y:2%}.mc{--w:min(94%,148cqh)}.ds{--w:min(94%,130cqh)}
 .tg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:auto;justify-self:start;align-self:start;border:1px solid;font-weight:700;font-size:12.5px;line-height:1;letter-spacing:-.02em;transition:background-color .25s,color .25s,border-color .25s}.tg span{padding:7px 8.5px}.tg span+span{border-left:1px solid}
 .i .tg{margin-top:13px}.ab{font-size:13px;line-height:1.62;margin-top:9px;letter-spacing:-.02em;text-wrap:pretty}
 .i:is(.on,:focus-visible) .s::before,html:not(.js) .i:hover .s::before{clip-path:inset(0)}
@@ -64,9 +64,17 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 /* 공시 더미: 아래 더미, 빠져나온 장, 위 더미, 그 위에 떠 있는 AI(그림자, 빛, 구와 눈).  */
 .pack{aspect-ratio:850/588}.slip,.ai,.ai svg{position:absolute;inset:0;width:100%;height:100%}.slip+img,.slip img+img,.ai img{filter:none}.orb{position:absolute;left:75.1%;top:20.8%;width:25.4%;aspect-ratio:1}.orb,.orb img+img{will-change:transform}
 /* 전기차: 배터리와 안쪽 바퀴, 골조와 실내, 바깥쪽 바퀴, 차체 */
-.auto{aspect-ratio:940/678}.auto img:not(:first-child){filter:none}
+.auto{aspect-ratio:1032/792;filter:drop-shadow(2px 3px 3px var(--as)) drop-shadow(14px 13px 14px var(--as))}.s .auto img{filter:none}
 /* 위젯: 휴대폰 화면의 기울기에 맞춰 눕힌 창으로 날마다 바뀌는 칸을 들여다본다 */
-.tel{aspect-ratio:1308/798;container-type:inline-size}.tel>img{width:100%;transform:none}.pane{position:absolute;left:63.064%;top:6.847%;width:41.825cqw;height:16.036cqw;overflow:hidden;transform-origin:0 0;transform:matrix(.70711,.40825,-.70711,.40825,0,0);visibility:hidden}.pane img{display:block;width:100%;filter:none;transform:none}.plays .pane{visibility:visible}
+.tel{aspect-ratio:1308/798;container-type:inline-size}.tel>img{width:100%;transform:none}@property --remaining{syntax:"<integer>";initial-value:1;inherits:true}
+.journey{position:absolute;left:63.064%;top:6.847%;width:41.825cqw;transform-origin:0 0;transform:matrix(.70711,.40825,-.70711,.40825,0,0);visibility:hidden}
+.pane{overflow:hidden;aspect-ratio:400/145;transform-origin:0 0;transform:translate(-2%,-3.64%) scale(1.047,1.071);clip-path:inset(7% 1.6% 12% 2.6% round 4%);mask-image:linear-gradient(transparent 8%,#000 16% 81%,transparent 88%)}
+.pane:lang(en){transform:translate(-.08%,.18%) scale(1,1.05)}.pane img{display:block;width:100%;filter:none;transform:none}.plays .journey{visibility:visible}
+.dates{position:absolute;top:18.4cqw;right:.47cqw;color:#786456;width:5.55cqw;font:550 1.67cqw/1 Marco,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:0}
+.dates span{display:grid;align-items:center;text-align:right;height:4.88cqw}
+.dates:lang(en){top:18.71cqw;right:1.5cqw;width:5.15cqw}.dates:lang(en) span{height:4.8cqw}
+.dates [data-day]::after{content:"D-" counter(due);counter-reset:due calc(var(--remaining) + var(--offset));background:#fbf2e3;padding:.64cqw .48cqw .64cqw 0}
+.dates [data-day="1"]{--offset:1}.dates [data-day="3"]{--offset:3}.dates [data-day="6"]{--offset:6}.dates [data-day="8"]{--offset:8}.dates [data-day="9"]{--offset:9}.dates [data-day="10"]{--offset:10}
 /* 디자인 시스템: 먼 판부터 가까운 판 차례로 쌓는다 */
 .desk{aspect-ratio:991/618}.ly .desk img{width:36.02%}.ly .desk img:nth-child(1){left:39.76%;top:0;width:39.46%}.ly .desk img:nth-child(2){left:60.54%;top:17.15%;width:39.46%}.ly .desk img:nth-child(3){left:20.79%;top:22.01%}.ly .desk img:nth-child(4){top:38.35%}.ly .desk img:nth-child(5){left:39.86%;top:35.44%;width:39.35%}.ly .desk img:nth-child(6){left:20.69%;top:58.25%;width:36.13%}
 /* 배: 뱃머리 쪽으로 떠났다가 반대편에서 돌아온다 */
@@ -108,7 +116,7 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 .p:nth-child(3n+2) .dark{transition-delay:.05s}.p:nth-child(3n) .dark{transition-delay:.1s}
 .p a:hover{box-shadow:0 0 0 1px var(--ink),0 16px 30px -14px var(--as)}
 /* 실제 화면: 컴퓨터 화면 위에 휴대폰 화면을 겹친다. 고른 화면이 아래에서 차오르고, 앞 화면은 덮인 뒤에 물러난다 */
-.vw{display:grid;padding-bottom:34px}.v{grid-area:1/1;position:relative;visibility:hidden;transition:visibility 0s .6s}.v img{box-shadow:0 0 0 1px var(--hair),0 22px 40px -20px var(--as)}.v .m{position:absolute;right:-16px;bottom:-34px;width:23%;box-shadow:0 0 0 1px rgba(120,112,100,.35),0 18px 34px -8px var(--bs)}
+.vw{display:grid;padding-bottom:34px}.v{grid-area:1/1;position:relative;visibility:hidden;transition:visibility 0s .6s}.js .v img:not(.loaded){box-shadow:none}@media(min-width:640px){.js .v .w.loaded+.m:not(.loaded){opacity:0}}.v img{box-shadow:0 0 0 1px var(--hair),0 22px 40px -20px var(--as)}.v .m{position:absolute;right:-16px;bottom:-34px;width:23%;box-shadow:0 0 0 1px rgba(120,112,100,.35),0 18px 34px -8px var(--bs)}
 .pj:has(#screen-sage:checked) .v-sage,.pj:has(#screen-cloud:checked) .v-cloud,.pj:has(#screen-pearl:checked) .v-pearl,.pj:has(#screen-slate:checked) .v-slate,.pj:has(#screen-onyx:checked) .v-onyx,.pj:has(#screen-paper:checked) .v-paper,.pj:has(#screen-car:checked) .v-car,.pj:has(#screen-starship:checked) .v-starship,.pj:has(#screen-spark:checked) .v-spark,.pj:has(#screen-mac:checked) .v-mac,.pj:has(#screen-lng:checked) .v-lng,.pj:has(#screen-phone:checked) .v-phone{visibility:visible;z-index:1;transition:none;animation:var(--rise,none) .6s cubic-bezier(.2,.7,.1,1)}
 .cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.mv{position:relative;overflow:hidden;border:0;padding:0;background:none;cursor:pointer;display:block;box-shadow:0 0 0 1px var(--hair),0 16px 30px -14px var(--as)}.mv video{display:block}.mv.off::after{content:"";position:absolute;right:10px;top:10px;width:30px;height:30px;background:#211e1c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath fill='%23f5f2eb' d='M11.5 9v12l9.5-6z'/%3E%3C/svg%3E") center/100%}
 .cl .mv{aspect-ratio:265/562}.cl .mv video{height:calc(100% + 1px);object-fit:cover;object-position:top}
@@ -229,9 +237,7 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 @view-transition{navigation:auto}
 [data-view=about]{scroll-behavior:smooth}
 .cv{view-transition-name:cover}
-@keyframes focus{from{filter:blur(14px);opacity:.35;scale:.9}}
 @keyframes draw{from{mask-position:100% 0}}.sk{mask:linear-gradient(114deg,#000 44%,transparent 56%) 0 0/300% 100% no-repeat;animation:draw 1.7s cubic-bezier(.35,.1,.45,1) .25s backwards}
-.s>img,.ly{animation:focus .7s cubic-bezier(.2,.7,.1,1) var(--d,0s) backwards}.i:nth-child(2){--d:.07s}.i:nth-child(3){--d:.14s}.i:nth-child(4){--d:.21s}.i:nth-child(5){--d:.28s}.i:nth-child(6){--d:.35s}
 @keyframes reel-b{to{transform:translate(calc(-5.374*var(--u)),calc(3.1027*var(--u)))}}@keyframes reel-f{to{transform:translate(calc(5.374*var(--u)),calc(-3.1027*var(--u)))}}
 .plays .back{animation:reel-b 1.5s cubic-bezier(.55,0,.1,1)}.plays .front{animation:reel-f 1.7s cubic-bezier(.55,0,.1,1)}
 @keyframes sail{0%{transform:none;animation-timing-function:cubic-bezier(.6,0,.85,.5)}46%{transform:translate(113.5cqw,-65.5cqw);animation-timing-function:step-end}47%{transform:translate(-113.5cqw,65.5cqw);animation-timing-function:cubic-bezier(.15,.55,.25,1)}}
@@ -245,9 +251,10 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 @keyframes ray{0%{opacity:1}3%{opacity:0;transform:none;clip-path:polygon(85.2% 44%,58.8% 55.6%,54.9% 58.8%,76.9% 77.2%)}3.1%,21%{opacity:0;transform:translate(-32.8%,-31.4%);clip-path:polygon(85.2% 44%,58.8% 55.6%,54.9% 58.8%,56.3% 59.9%)}23%{opacity:1;transform:translate(-32.8%,-31.4%);clip-path:polygon(85.2% 44%,58.8% 55.6%,54.9% 58.8%,56.3% 59.9%);animation-timing-function:cubic-bezier(.35,0,.5,1)}36%{opacity:1;transform:translate(-32.8%,-31.4%);clip-path:polygon(85.2% 44%,58.8% 55.6%,54.9% 58.8%,76.9% 77.2%)}39%{opacity:0;transform:translate(-32.8%,-31.4%);clip-path:polygon(85.2% 44%,58.8% 55.6%,54.9% 58.8%,76.9% 77.2%)}39.1%,65%{opacity:0;transform:none;clip-path:polygon(85.2% 44%,58.8% 55.6%,54.9% 58.8%,56.3% 59.9%)}68%{opacity:1;transform:none;clip-path:polygon(85.2% 44%,58.8% 55.6%,54.9% 58.8%,56.3% 59.9%);animation-timing-function:cubic-bezier(.35,0,.5,1)}96%,100%{opacity:1;transform:none;clip-path:polygon(85.2% 44%,58.8% 55.6%,54.9% 58.8%,76.9% 77.2%)}}
 @keyframes blink{0%,37%,42%,100%{transform:none}39.5%{transform:scaleY(.08)}}
 .plays .slip{animation:slip 3.5s}.plays .slip img+img{animation:mark 3.5s}.plays .orb{animation:orb 3.5s}.plays .shd{animation:shd 3.5s}.plays .ray{animation:ray 3.5s}.orb img+img{transform-origin:40% 58.8%}.plays .orb img+img{animation:blink 3.5s}
-@keyframes far{28%,66%{transform:scale(.8)}}@keyframes lift{28%,66%{transform:translateY(-31%)}}@keyframes drop{28%,66%{transform:translateY(21%)}}@keyframes core{28%,66%{transform:translateY(1%)}}
+@keyframes far{32%,65%{transform:scale(.76)}}@keyframes lift{0%,100%{opacity:1;transform:none}15%,82%{opacity:.42}32%,65%{opacity:.85;transform:translateY(-31%)}}@keyframes drop{32%,65%{transform:translateY(24%)}}@keyframes core{32%,65%{transform:translateY(-1%)}}
 .plays .auto{animation:far 2.8s cubic-bezier(.45,0,.15,1)}.plays .auto img{animation:drop 2.8s cubic-bezier(.45,0,.15,1)}.plays .auto img:nth-child(2){animation-name:core}.plays .auto img:nth-child(4){animation-name:lift}
-@keyframes days{0%{transform:none;animation-timing-function:steps(14,end)}62%,100%{transform:translateY(-93.3333%)}}.plays .pane img{animation:days 2.5s}
+@keyframes days{0%{transform:none;animation-timing-function:steps(14,end)}62%,100%{transform:translateY(-93.333333%)}}.plays .pane img{animation:days 2.5s}
+@keyframes remaining{0%{--remaining:14;animation-timing-function:steps(14,end)}62%,100%{--remaining:0}}.plays .dates{animation:remaining 2.5s}
 @keyframes pop{32%{transform:translateY(-16%)}62%{transform:translateY(3%)}82%{transform:translateY(-1%)}}.plays .desk img{animation:pop .75s cubic-bezier(.35,0,.25,1)}.plays .desk img:nth-child(2){animation-delay:.1s}.plays .desk img:nth-child(3){animation-delay:.2s}.plays .desk img:nth-child(4){animation-delay:.3s}.plays .desk img:nth-child(5){animation-delay:.4s}.plays .desk img:nth-child(6){animation-delay:.5s}
 @keyframes night{from{clip-path:circle(0 at var(--cx,0) var(--cy,0))}to{clip-path:circle(150% at var(--cx,0) var(--cy,0))}}
 /* 프로젝트 사이는 책장처럼 넘긴다 */
