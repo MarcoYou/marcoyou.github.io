@@ -24,7 +24,8 @@
   const all=[...document.querySelectorAll(".mo")];if(!all.length||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
   const go=async s=>{if(s.classList.contains("plays"))return;s.classList.add("plays");await Promise.allSettled(s.getAnimations({subtree:true}).filter(a=>a.animationName!=="focus").map(a=>a.finished));s.classList.remove("plays")};
   if(matchMedia("(hover:hover)").matches)for(const s of all){const a=s.closest("a");a.addEventListener("pointerenter",()=>go(s));a.addEventListener("focus",()=>go(s))}
-  else{const see=new IntersectionObserver(list=>{for(const x of list)if(x.isIntersecting)go(x.target)},{threshold:.9,rootMargin:"-12% 0px -12% 0px"});for(const s of all)see.observe(s)}
+  // 손가락 화면: 눈앞에 들어온 그림을 하나씩 차례로 움직인다. 화면 밖으로 나갔다 돌아오면 다시 움직인다
+  else{const ready=new Set(all);let at=performance.now()+900;const see=new IntersectionObserver(list=>{for(const x of list){const s=x.target;if(!x.isIntersecting)ready.add(s);else if(x.intersectionRatio>=.9&&ready.delete(s)){const now=performance.now(),t=Math.max(at,now);at=t+450;setTimeout(go,t-now,s)}}},{threshold:[0,.9],rootMargin:"-12% 0px -12% 0px"});for(const s of all)see.observe(s)}
 })();
 // 영상은 화면에 들어오면 돌고 나가면 멈춘다. 누르면 멈추거나 다시 돈다
 (()=>{
