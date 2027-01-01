@@ -221,6 +221,14 @@ for(const c of document.querySelectorAll(".cs")){
   let seen=false;const all=()=>c.getAnimations({subtree:true}),hold=()=>{if(!seen)for(const a of all()){a.pause();a.currentTime=0}};
   hold();c.addEventListener("animationstart",hold);
   new IntersectionObserver((l,o)=>{if(!l.some(x=>x.isIntersecting))return;seen=true;o.disconnect();for(const a of all())a.play()},{threshold:.6}).observe(c.querySelector(".pl"))}
+// 산업별 품목과 기업: 누르면 위에 펼쳐져 있던 그림이 접히므로, 그만큼 화면을 함께 옮겨 누른 줄이 손가락 밑에 그대로 있게 한다
+for(const box of document.querySelectorAll(".nds")){
+  const root=document.documentElement,still=matchMedia("(prefers-reduced-motion:reduce)");let open=box.querySelector("input:checked"),frame;
+  box.addEventListener("change",e=>{
+    const row=e.target.closest("label"),above=open.compareDocumentPosition(e.target)&4,shut=above&&still.matches?open.closest(".nd").querySelector(".nop>div").scrollHeight:0;
+    const top=row.getBoundingClientRect().top+shut,end=performance.now()+700;open=e.target;cancelAnimationFrame(frame);root.style.overflowAnchor="none";
+    const hold=now=>{const d=row.getBoundingClientRect().top-top;if(Math.abs(d)>.5)scrollBy({top:d,behavior:"instant"});if(now<end)frame=requestAnimationFrame(hold);else root.style.overflowAnchor=""};
+    hold(0)})}
 // 채팅: 첫 질문은 눈앞에 오면 저절로 흐른다. 다음 질문은 입력칸에 한 글자씩 적히고, 누르면 말풍선이 되어 올라가 답이 이어진다.
 // 그림을 다 받을 때까지는 도구가 조회하는 모습으로 기다린다. 나타나는 움직임은 gallery.css 에 있다
 for(const box of document.querySelectorAll(".cw")){
@@ -251,7 +259,7 @@ for(const box of document.querySelectorAll(".cw")){
     const other=new URL(link.href);
     other.search=url.search;other.searchParams.delete("lang");other.hash=url.hash;link.href=other.href;
   };
-  const fields={film:["clip","process"],fold:["fold","evidence"],screen:["screen",page==="industry-dive"?"explore":"screens"],sheet:["sheet","specimens"],case:["case","convert"],hold:["hold","study"]};
+  const fields={film:["clip","process"],fold:["fold","evidence"],screen:["screen",page==="industry-dive"?"explore":"screens"],sheet:["sheet","specimens"],case:["case","convert"],hold:["hold","study"],node:["node","mapping"]};
   const radios=name=>[...document.getElementsByName(name)].filter(i=>i.type==="radio");
   const value=r=>r.id.slice(r.name.length+1);
   const selected=name=>radios(name).find(x=>x.checked);
