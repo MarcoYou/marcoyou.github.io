@@ -5,46 +5,46 @@
     "en": "I research equities by reading filings and trade data with AI, and build the tools that the analysis needs."
   },
   "intro": {
-    "ko": "미래에셋증권에서 퀀트 전략을 연구합니다. AI로 공시와 무역통계를 읽어 데이터를 구축하고, 팩터와 실적 전망 모형으로 발전시킵니다. 거버넌스와 기후 정보도 투자 신호로 다룹니다. 개인 프로젝트로는 공시를 AI에 잇는 Open Proxy MCP를 비롯해 분석 도구를 만듭니다.",
-    "en": "I research quantitative equity strategies at Mirae Asset Securities, and use AI to turn filings and trade statistics into factors and earnings models. Governance and climate also serve as signals. My personal projects are research tools such as Open Proxy MCP."
+    "ko": "미래에셋증권에서 퀀트 전략을 연구합니다. AI로 공시와 무역통계를 읽어 데이터를 구축하고, 팩터와 실적 전망 모형으로 발전시킵니다. 거버넌스와 기후 정보도 투자 신호로 다룹니다. 개인 프로젝트로는 공시를 AI에 연결하는 Open Proxy를 비롯해 분석 도구를 만듭니다.",
+    "en": "I research quantitative equity strategies at Mirae Asset Securities, and use AI to turn filings and trade statistics into factors and earnings models. Governance and climate also serve as signals. My personal projects are research tools such as Open Proxy."
   },
   "year": "2026",
   "projects": [
     {
-      "id": "open-proxy", "name": "Open Proxy MCP", "kind": "tool", "since": "2026", "tile": "op", "size": [841, 588],
+      "id": "open-proxy", "name": "Open Proxy", "kind": "tool", "since": "2026", "tile": "op", "size": [841, 588],
       "line": {"ko": "AI에게 건네는 한국과 미국의 모든 기업 공시", "en": "Korean and US company filings, handed to AI"},
-      "note": {"ko": "기업에 대해 물으면 AI가 공시 원문을 찾아 읽고, 숫자마다 출처를 붙여 답합니다.", "en": "Ask about a company, and AI finds and reads the filing, then answers with a source for every number."},
-      "own": {"ko": "한국과 미국의 공시를 Claude와 ChatGPT에 잇는 도구입니다. 2026년 9월까지 인증 키 380개, 분석 요청 약 9.9만 건이 쓰였습니다.", "en": "Connects Korean and US company filings to Claude and ChatGPT. 380 user keys and about 99,000 requests by September 2026."}
+      "note": {"ko": "한국과 미국의 기업 공시를 AI에 연결하는 도구입니다. 회사에 대해 물으면 원문을 찾아 읽고, 숫자마다 출처를 붙여 답합니다.", "en": "Connects AI to company filings in Korea and the US. Ask about a company, and it reads the filing and cites a source for every number."},
+      "own": {"ko": "한국과 미국의 공시를 Claude와 ChatGPT에 연결하는 공개 도구입니다. 기능 46개를 만들어 운영하며, 2026년 9월까지 인증 키 380개로 분석 요청 약 9.9만 건을 처리했습니다.", "en": "A public tool that connects Korean and US company filings to Claude and ChatGPT. I built and run its 46 functions, which had answered about 99,000 requests from 380 user keys by September 2026."}
     },
     {
-      "id": "world-export", "name": "World Export Data", "kind": "research", "since": "2026", "tile": "we", "size": [1000, 674],
+      "id": "world-export", "name": "World Export", "kind": "research", "since": "2026", "tile": "we", "size": [1000, 674],
       "line": {"ko": "AI로 무역 데이터를 기업 실적으로 변환", "en": "Trade data turned into company earnings with AI"},
-      "note": {"ko": "사업보고서의 제품을 수출 품목에 이어, 실적이 발표되기 전에 매출의 방향을 봅니다.", "en": "Links products in annual reports to export items, and shows where sales are heading before results are out."},
-      "own": {"ko": "무역통계를 기업 실적으로 바꾸는 데이터와 대시보드입니다. 기업 390곳을 수출 품목 199개에 이었습니다.", "en": "Data and a dashboard that turn trade statistics into company earnings. 390 companies linked to 199 export items."}
+      "note": {"ko": "무역통계를 기업 실적으로 바꾸는 데이터입니다. AI가 제품을 수출 품목에 연결해, 실적이 나오기 전에 매출의 방향을 보여 줍니다.", "en": "Turns trade statistics into company earnings. AI links products to export items, so you see where sales are heading before results are out."},
+      "own": {"ko": "무역통계를 기업 실적으로 바꾸는 데이터와 대시보드입니다. AI가 제품명을 읽고 정해 둔 규칙으로 검증해, 기업 390곳을 수출 품목 199개에 연결했습니다.", "en": "Data and a dashboard that turn trade statistics into company earnings. AI reads the product names and checks them against set rules; 390 companies are linked to 199 export items."}
     },
     {
       "id": "industry-dive", "name": "Industry Dive", "kind": "research", "since": "2026", "tile": "id", "size": [1272, 916],
       "line": {"ko": "제품에서 상장사까지 잇는 공급망 지도", "en": "A supply chain map from product to part to maker"},
-      "note": {"ko": "전기차와 스마트폰 같은 제품을 실제 부품 단위로 나누고, 그 부품을 만드는 회사를 추적합니다.", "en": "Takes products such as electric cars and smartphones apart, and traces each part to the company that makes it."},
-      "own": {"ko": "제품을 부품으로 나눠 상장사까지 잇는 공급망 지도입니다. 전기차, 로켓, 스마트폰을 비롯한 여섯 제품군을 다룹니다.", "en": "A supply chain map from product to part to listed company. Six product families, from electric cars and rockets to smartphones."}
+      "note": {"ko": "제품을 분해해 공급망을 보여 주는 지도입니다. 전기차와 스마트폰을 실제 부품 단위로 나누고, 부품마다 만드는 상장사를 추적합니다.", "en": "A supply chain map that takes electric cars and smartphones apart, and traces each part to the listed company that makes it."},
+      "own": {"ko": "제품을 부품으로 나누고 부품마다 만드는 회사를 찾아 상장사까지 잇는 공급망 지도입니다. 전기차, 로켓, 스마트폰을 비롯한 여섯 제품군을 다룹니다.", "en": "A supply chain map that splits products into parts and finds the maker of each, down to the listed company. Covers six product families, from electric cars and rockets to smartphones."}
     },
     {
       "id": "industry-in-a-minute", "name": "Industry in a Minute", "kind": "film", "since": "2026", "tile": "im", "size": [1000, 902],
       "line": {"ko": "1분 남짓한 반도체 공정 영상", "en": "Chipmaking steps, each explained in about a minute"},
-      "note": {"ko": "장비가 왜 필요하고 어떻게 작동하는지 문장마다 한 장면으로 그립니다. 장면은 AI가 코드로 그립니다.", "en": "Shows why a machine is needed and how it works, one scene for each sentence. AI draws the scenes in code."},
-      "own": {"ko": "반도체 장비와 공정의 원리를 1분 남짓에 설명하는 영상입니다. 장면을 코드로 그려 한국어와 영어로 만듭니다.", "en": "Films of about a minute that explain how chipmaking machines and processes work. Drawn in code, in Korean and English."}
+      "note": {"ko": "반도체 공정을 1분 남짓에 설명하는 영상입니다. 장비가 왜 필요하고 어떻게 작동하는지, 문장마다 한 장면씩 AI가 코드로 그립니다.", "en": "Films that explain chipmaking in about a minute. Why a machine is needed and how it works, one scene per sentence, drawn by AI in code."},
+      "own": {"ko": "장비가 왜 필요하고 어떻게 작동하는지 1분 남짓에 설명하는 영상입니다. 대본부터 장면까지 코드로 만들어 한국어판과 영어판을 함께 냅니다.", "en": "Films of about a minute on why a chipmaking machine is needed and how it works. Made in code from script to scene, in Korean and English."}
     },
     {
-      "id": "market-calendar", "name": "Market Calendar Widgets", "short": "Market Calendar", "kind": "tool", "since": "2026", "tile": "mc", "size": [1308, 798],
+      "id": "market-calendar", "name": "Market Calendar", "kind": "tool", "since": "2026", "tile": "mc", "size": [1308, 798],
       "line": {"ko": "휴대폰 첫 화면에 뜨는 시장 일정", "en": "Market dates on your phone’s home screen"},
-      "note": {"ko": "밤사이 나온 지표와 다가오는 일정을 지하철 노선도처럼 보여 줍니다. 아이폰과 안드로이드에서 됩니다.", "en": "Shows overnight data and coming events like stops on a metro map, on iPhone and Android."},
-      "own": {"ko": "밤사이 나온 지표와 다가오는 일정을 휴대폰 첫 화면에 띄우는 위젯입니다. 2027년 일정 약 200건을 담았습니다.", "en": "A phone widget that shows overnight data and the next market dates. Holds about 200 dates for 2027."}
+      "note": {"ko": "시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표와 다음 일정까지 남은 날을 첫 화면에서 바로 봅니다.", "en": "A phone widget that shows market dates as a metro map. Last night’s data and the days left until the next event, right on your home screen."},
+      "own": {"ko": "밤사이 나온 지표와 다가오는 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 2027년 일정 약 200건을 담았고, 아이폰과 안드로이드에서 됩니다.", "en": "A phone widget that shows overnight data and coming events as a metro map. Holds about 200 dates for 2027, and runs on iPhone and Android."}
     },
     {
       "id": "design-systems", "name": "Design Systems", "kind": "design", "since": "2026", "tile": "ds", "size": [1100, 685],
       "line": {"ko": "AI가 바로 쓰는 금융 화면 디자인 시스템 여섯", "en": "Six design systems for finance, ready for AI to use"},
-      "note": {"ko": "말로 화면을 요청하면 AI가 정해 둔 부품과 규칙으로 차트와 대시보드를 그립니다.", "en": "Ask for a screen in words, and AI draws charts and dashboards from a fixed set of parts and rules."},
-      "own": {"ko": "금융 화면을 AI가 같은 모양으로 그리게 하는 디자인 시스템 여섯 가지입니다. 부품 101개, 차트 35종입니다.", "en": "Six design systems that let AI draw finance screens in one consistent style. 101 parts and 35 kinds of chart."}
+      "note": {"ko": "AI가 금융 화면을 일관되게 그리게 하는 디자인 시스템입니다. 말로 요청하면 같은 부품과 규칙으로 차트와 대시보드를 그립니다.", "en": "Design systems that keep AI-drawn finance screens consistent. Ask in words, and charts and dashboards come from the same parts and rules."},
+      "own": {"ko": "AI가 금융 화면을 일관되게 그리도록 부품과 규칙을 정한 디자인 시스템 여섯 가지입니다. 부품 101개와 차트 35종을 밝은 화면과 어두운 화면으로 갖췄습니다.", "en": "Six design systems whose parts and rules keep finance screens drawn by AI consistent. 101 parts and 35 kinds of chart, each in a light and a dark theme."}
     }
   ],
   "more": [
@@ -102,14 +102,19 @@
   ],
   "study": [
     {
-      "date": "2020 – 2022", "place": {"ko": "파리", "en": "Paris"},
-      "title": "Paris School of Economics & École des Ponts ParisTech", "role": {"ko": "지속가능영향분석 석사", "en": "MSc in Sustainable Impact Analysis"},
+      "degree": {"ko": "석사", "en": "Master’s"}, "date": "2020 – 2022", "place": {"ko": "파리", "en": "Paris"},
+      "title": "Paris School of Economics & École des Ponts ParisTech", "role": {"ko": "지속가능영향분석", "en": "MSc in Sustainable Impact Analysis"},
       "text": {"ko": "프랑스 주식시장의 지속가능성 위험 프리미엄을 4요인 모형으로 연구하고, KCGS ESG 점수로 코스닥 ESG 지수를 설계했습니다.", "en": "Studied the sustainability risk premium in French equities with a four-factor model, and designed a KOSDAQ ESG index from KCGS scores."}
     },
     {
-      "date": "2016 – 2020", "place": {"ko": "파리", "en": "Paris"},
-      "title": "Université Paris-Panthéon-Assas", "role": {"ko": "경제경영학 학사, 금융 전공", "en": "BSc in Economics and Business Administration, Finance"},
-      "text": {"ko": "통화·금융 과정을 마친 뒤 금융공학 석사 1년 차 과정을 이수했습니다.", "en": "Took the currency and finance track, then the first year of a master’s in financial engineering."}
+      "degree": {"ko": "석사 1년 차", "en": "Master’s, year one"}, "date": "2019 – 2020", "place": {"ko": "파리", "en": "Paris"},
+      "title": "Université Paris-Panthéon-Assas", "role": {"ko": "금융공학", "en": "M1 in Financial Engineering"},
+      "text": {"ko": "통계·금융공학 과정을 이수했습니다.", "en": "Statistical and financial engineering track."}
+    },
+    {
+      "degree": {"ko": "학사", "en": "Bachelor’s"}, "date": "2016 – 2019", "place": {"ko": "파리", "en": "Paris"},
+      "title": "Université Paris-Panthéon-Assas", "role": {"ko": "경제경영학, 금융 전공", "en": "BSc in Economics and Business Administration, Finance"},
+      "text": {"ko": "통화·금융 과정을 이수했습니다.", "en": "Currency and finance track."}
     }
   ],
   "skills": [

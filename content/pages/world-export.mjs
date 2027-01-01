@@ -1,4 +1,4 @@
-// World Export Data 페이지. 글은 L('한국어','English')로 나란히 적는다
+// World Export 페이지. 글은 L('한국어','English')로 나란히 적는다
 import {columns,row,count,wall,change} from '../lib/charts.mjs';
 const REPORT='https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156',DART='https://dart.fss.or.kr/dsaf001/main.do?rcpNo=';
 // 2024년 1분기부터 분기별로: 메모리 반도체 수출(HS 8542.32, 십억 달러), SK하이닉스 연결 매출(조 원)
@@ -15,7 +15,7 @@ export default ({L,tab})=>{
     [L('LG에너지솔루션','LG Energy Solution'),'20260312000217',L('<mark>EV용 배터리, ESS용 배터리, 소형 Application용 배터리</mark> 등','<mark>Batteries for EVs, energy storage and small devices</mark>, and others'),'8507.60',L('리튬이온 배터리','Lithium-ion batteries')],
     [L('삼양식품','Samyang Foods'),'20260318001082',L('<mark>봉지면, 용기면</mark>, 스낵류 등','<mark>Packet and cup noodles</mark>, snacks and other foods'),'1902.30',L('라면','Instant noodles')]];
   return {
-  word:'t-we',h1:'World<br>Export<br>Data',
+  word:'t-we',h1:'World<br>Export',
   text:L('제품 이름을 읽고 수출 품목에 잇는 일은 AI가, 규칙과 판단은 제가 맡습니다.','AI reads the product names and links them to export items. The rules and the judgement are mine.'),
   about:L('AI로 무역 데이터를 기업 실적 데이터로 바꾸고, 그 결과를 펀더멘털 분석과 시스테마틱 전략에 씁니다.','AI turns trade data into company earnings data, which I use in fundamental analysis and systematic strategies.'),
   main:`<section>

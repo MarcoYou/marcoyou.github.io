@@ -1,8 +1,8 @@
-// Market Calendar Widgets 페이지. 글은 L('한국어','English')로 나란히 적는다
+// Market Calendar 페이지. 글은 L('한국어','English')로 나란히 적는다
 const GIT='https://github.com/MarcoYou/market-calendar-widget';
 
 export default ({L,tab,img})=>({
-  word:'t-mc',h1:'Market<br>Calendar<br>Widgets',
+  word:'t-mc',h1:'Market<br>Calendar',
   text:L('휴대폰을 켜면 밤사이 나온 지표와 다가오는 일정이 한눈에 보입니다.','Wake your phone, and last night’s figures and the next events are there.'),
   about:L('다가오는 시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표가 다음 날 아침까지 맨 위에 남습니다.','A phone widget that shows upcoming market dates as a subway map. A figure released overnight stays on top until the next morning.'),
   main:`<section>
