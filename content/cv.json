@@ -1,0 +1,138 @@
+{
+  "date": "2027.01",
+  "text": {
+    "ko": "수출 데이터와 팩터 모형 기반의 주식 전략 연구. AI로 공시와 무역통계를 읽어 데이터를 구축하고, 가설 수립부터 백테스트, 실적 전망, 보고서 발간까지 직접 수행. 거버넌스와 기후 정보도 투자 신호로 활용",
+    "en": "Quantitative equity research with export data and factor models. Builds datasets with AI from filings and trade statistics, and takes each idea from hypothesis to backtest, earnings forecast and published report. Uses governance and climate data as further signals"
+  },
+  "work": {
+    "미래에셋증권": [
+      {
+        "key": {"ko": "수출 모멘텀", "en": "Export momentum"},
+        "text": {
+          "ko": ["수출 증가율이 높은 품목의 코스피 기업을 매달 편입하는 팩터 설계", "비교한 13개 스타일 중 수익률과 샤프비율 모두 1위, 시장 조정 초과수익 연 7.9%(t값 2.82)"],
+          "en": [
+            "Designed a factor that holds KOSPI companies behind the fastest-growing export items",
+            "First of 13 styles on return and Sharpe ratio, adjusted excess return 7.9% a year (t 2.82)"
+          ]
+        }
+      },
+      {
+        "key": {"ko": "스타일 팩터", "en": "Style factors"},
+        "text": {
+          "ko": ["위험요인 7개에 거버넌스를 더한 8요인 모형으로 한국 시장의 자기자본비용 추정", "거버넌스 신호를 밸류에 결합한 전략 백테스트"],
+          "en": [
+            "Estimated Korea’s cost of equity with governance added to seven risk factors",
+            "Backtested a value strategy that uses the governance signal"
+          ]
+        }
+      },
+      {
+        "key": {"ko": "데이터 구축", "en": "Data with AI"},
+        "text": {
+          "ko": ["AI로 상장사 310곳의 11년 치 사업보고서 3,022건에서 제품명 1만 5,716개 추출", "역할을 나눈 에이전트 15개와 규칙 284개로 표본 정확도를 85%에서 95%로 개선", "같은 검증에 쓰는 토큰은 93만에서 41만으로 절감"],
+          "en": [
+            "Extracted 15,716 product names from 3,022 annual reports of 310 companies",
+            "Raised sample accuracy from 85% to 95% with 15 agents and 284 rules",
+            "Cut the tokens for the same check from 930,000 to 410,000"
+          ]
+        }
+      },
+      {
+        "key": {"ko": "실적 전망", "en": "Earnings forecasts"},
+        "text": {
+          "ko": ["수출 데이터로 업종과 기업의 실적을 발표 전에 추정", "2026년 3분기 잠정실적 발표 33개사 중 28곳에서 수출과 매출의 증감 방향 일치"],
+          "en": [
+            "Forecast industry and company results from exports, ahead of release",
+            "Exports and sales moved the same way at 28 of 33 companies in Q3 2026"
+          ]
+        }
+      },
+      {
+        "key": {"ko": "밸류에이션", "en": "Valuation"},
+        "text": {
+          "ko": ["자기자본이익률과 자기자본비용을 비교하는 자체 모형으로 코스피의 적정 PBR과 PER 산출", "2026년 5월 기준 적정 PBR 강세 3.5배, 기본 3.0배, 약세 2.6배"],
+          "en": ["Derived fair P/B and P/E for the KOSPI from return on equity and cost of equity", "Fair P/B as of May 2026: bull 3.5, base 3.0, bear 2.6"]
+        }
+      },
+      {
+        "key": {"ko": "거버넌스", "en": "Governance"},
+        "text": {
+          "ko": ["상법 개정, 자사주 소각, 중복상장, 우선주의 기업가치 영향 분석, 2026년 보고서 8편", "비재무 지표 9개로 95개 기업을 평가하는 스코어링 체계 구축"],
+          "en": [
+            "Eight reports in 2026 on company law reform, share cancellation and duplicate listings",
+            "Built a scoring system that rates 95 companies on nine non-financial measures"
+          ]
+        }
+      },
+      {
+        "key": {"ko": "기후", "en": "Climate"},
+        "text": {"ko": ["기후재해 손실을 순자산에서 차감하는 「기후조정 PBR」 고안"], "en": ["Devised a price-to-book ratio adjusted for losses from climate disasters"]}
+      }
+    ],
+    "파라마크벤처스": {
+      "ko": [
+        "인도와 북미의 시리즈 B 이후 핀테크, 소비재, 기후기술 기업 10곳 검토, 투자심의용 제안서 작성",
+        "신규 3건과 후속 1건, 총 760만 달러 투자에 참여",
+        "총 3,200만 달러 규모의 포트폴리오 기업 5곳 실적 분석, 상장과 인수합병 계획 점검"
+      ],
+      "en": [
+        "Reviewed ten Indian and North American companies (Series B and later) and wrote investment memos",
+        "Worked on four investments worth $7.6 million in total, three new and one follow-on",
+        "Tracked the earnings, IPO and M&A plans of a $32 million portfolio of five companies"
+      ]
+    },
+    "군 복무": {"ko": ["유럽과 아프리카의 지정학·국방 분야 프랑스어 자료 번역"], "en": ["Translated French-language material on geopolitics and defence in Europe and Africa"]},
+    "Scala Patrimoine": {
+      "ko": ["회사의 첫 지속가능 테마 펀드에 편입할 종목과 펀드 선별", "지표 17개를 비교하는 대시보드 시제품을 Python으로 제작"],
+      "en": ["Screened securities and funds for the firm’s first sustainable thematic fund", "Prototyped a dashboard in Python that compares 17 indicators"]
+    },
+    "Transdev": {
+      "ko": ["교통 앱 Moovizy 2의 경로 검색과 승차권 판매 기록을 Python으로 회귀분석, 승객의 이용 패턴 규명", "주말 심야에 검색하는 장거리 승객 대상 마케팅 방안 제안"],
+      "en": [
+        "Ran regressions in Python on route searches and ticket sales from Moovizy 2, a French transport app",
+        "Proposed a campaign for long-distance passengers who search late at night on weekends"
+      ]
+    },
+    "AXA France": {
+      "ko": ["2012년 이후 갱신되지 않던 SAS 보고 프로그램 개편과 자동화, 보험 규제기관(ACPR) 제출용 통계 정기 산출", "마이너스 금리 시기에 원금보장형 펀드에서 투자형 상품으로 이동한 자금 집계와 분석"],
+      "en": [
+        "Automated a SAS reporting program not updated since 2012, produced statistics for the regulator (ACPR)",
+        "Measured the money that moved from guaranteed to unit-linked funds while interest rates were negative"
+      ]
+    }
+  },
+  "perf": {
+    "미래에셋증권": {
+      "after": 2,
+      "head": {"ko": ["백테스트", "수익률", "비교 대상", "샤프비율", "기간"], "en": ["Backtest", "Return", "Compared with", "Sharpe ratio", "Period"]},
+      "rows": [
+        {
+          "ko": ["수출 모멘텀", "연 19.9%", "코스피 연 10.7%", "0.65, 코스피 0.43", "2017.04 – 2026.10"],
+          "en": ["Export momentum", "19.9% a year", "KOSPI, 10.7% a year", "0.65 against 0.43", "Apr 2017 – Oct 2026"]
+        },
+        {
+          "ko": ["거버넌스 밸류", "누적 160%", "저PBR 누적 92%", "롱숏 0.8, 저PBR 롱숏 0.5", "2016.01 – 2025.09"],
+          "en": ["Governance value", "160% in total", "Low P/B, 92% in total", "Long-short 0.8 against 0.5", "Jan 2016 – Sep 2025"]
+        }
+      ],
+      "foot": {"ko": "수출 모멘텀은 3개월 보유, 배당 제외, 거래비용 차감 전", "en": "Export momentum: three-month holding period, excluding dividends, before trading costs"}
+    }
+  },
+  "study": [
+    {
+      "ko": ["두 학교의 복수학위, 평점 15.94/20. 재학 당시 과정명 「경제적 의사결정과 비용편익분석」", "학위논문: 프랑스 주식시장의 지속가능성 위험 프리미엄을 4요인 모형으로 추정"],
+      "en": [
+        "Double degree, grade 15.94/20. Programme then called Economic Decision and Cost-Benefit Analysis",
+        "Thesis: sustainability risk premium in French equities, estimated with a four-factor model"
+      ]
+    }
+  ],
+  "award": {
+    "ko": "금융투자분석사(금융투자협회, 2025.10), SCR(GARP, 2022.05), KCGS 논문 공모전 최종 10편 선정(2021)",
+    "en": "Certified Research Analyst (Korea, 2025), SCR (GARP, 2022), final ten of the KCGS paper contest (2021)"
+  },
+  "reports": ["Agentic Quant", "멀티플 탈출", "거버넌스 퀀트투자 방법론", "거버넌스 α 인베스팅"],
+  "papers": ["Valuation of ESG risk", "State-backed structured finance"],
+  "acts": ["YTN 더 프롬프트+", "제1회 서울 기후금융 컨퍼런스", "한국기업거버넌스포럼 55차 세미나", "Build with AI 해커톤"],
+  "short": {"Korea Corporate Governance Forum, 55th seminar": "Korea Corporate Governance Forum"}
+}
