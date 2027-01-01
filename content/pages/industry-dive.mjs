@@ -5,7 +5,7 @@ export default ({L,tab,img})=>{
   const out=(u,t)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${t}<span class="sr"> ${tab}</span></a>`,src=(...x)=>`<p class="src">${x.join('')}</p>`;
   const goods=[['car',L('전기차','EV'),L('현대 아이오닉 5','Hyundai Ioniq 5')],['starship',L('로켓','Rocket'),L('스페이스X 스타십','SpaceX Starship')],['spark',L('DGX 스파크','DGX Spark'),L('엔비디아 DGX 스파크','NVIDIA DGX Spark')],['mac',L('맥 스튜디오','Mac Studio'),L('애플 맥 스튜디오','Apple Mac Studio')],['lng',L('LNG 운반선','LNG carrier'),L('LNG 운반선의 화물창','cargo tank of an LNG carrier')],['phone',L('스마트폰','Phone'),L('삼성 갤럭시 S26','Samsung Galaxy S26')]];
   return {
-  word:'t-id',h1:'Industry<br>Dive',
+  word:'t-id',h1:'Industry <br>Dive',
   text:L('제품을 부품 단위로 나누고, 부품에 적힌 이름에서 상장사까지 따라갑니다.','I break a product down into its parts, and follow the names on the parts to listed companies.'),
   about:L('제품을 부품 단위로 분해한 도면에서 부품을 만드는 상장사까지 근거를 따라가는 산업 분석 도구입니다.','An industry research tool that follows the evidence from an exploded drawing of a product to the listed companies behind its parts.'),
   main:`<section>
@@ -42,7 +42,7 @@ ${src(out('https://www.parts4gsm.com/en/samsung-galaxy-z-fold8-f971b-battery-mai
 <p class="ld">${L('부품과 회사를 이은 기록마다 근거의 종류를 적습니다. 보도만 있는 관계와 실물에서 확인한 관계를 같게 보지 않습니다.','Each link between a part and a company carries its type of evidence. A press report does not count as much as a name read on the part.')}</p>
 <div class="two">
 <div>${[[L('업계 보도','Industry reports'),22],[L('사양·실물·발표','Specs, labels, releases'),16,1],[L('수리 부품','Spare parts'),4],[L('설계·개발','Design, development'),2]].map(([a,v,h])=>row({name:a.replace(/·/g,'<span class="dot">·</span>'),value:v,max:24,text:String(v),hot:h})).join('\n')}</div>
-<dl class="fx col"><div><dt>44</dt><dd>${L('폴드8과 플립8의 관계 기록','records on Fold8 and Flip8')}</dd></div><div><dt>23</dt><dd>${L('기록에 나온 회사','companies in the records')}</dd></div><div><dt>21</dt><dd>${L('그중 상장사','of them listed')}</dd></div></dl>
+<dl class="fx col"><div><dt>44</dt><dd>${L('폴드8과 플립8의 부품과 회사를 이은 기록','links from parts to companies, Fold8 and Flip8')}</dd></div><div><dt>23</dt><dd>${L('기록에 나온 회사','companies in the records')}</dd></div><div><dt>21</dt><dd>${L('그중 상장사','of them listed')}</dd></div></dl>
 </div>
 </section>`};
 };

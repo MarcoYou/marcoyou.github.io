@@ -1,14 +1,19 @@
+// 없는 주소로 왔는데 /en/ 으로 시작하면 404 페이지를 영어로 바꿔 보인다
+{const en=document.querySelector("template[data-lang=en]");if(en&&location.pathname.startsWith("/en/")){document.documentElement.lang="en";document.querySelector(".bk").replaceChildren(en.content)}}
 // 밝은 화면과 어두운 화면을 바꾼다. 단추 자리에서 원이 번지듯 뒤집힌다
 (()=>{
   const h=document.documentElement,b=document.querySelector("[data-theme-button]"),m=document.querySelector('meta[name="theme-color"]');
   const set=dark=>{h.dataset.theme=dark?"dark":"light";b.title=b.dataset[h.dataset.theme];b.setAttribute("aria-label",b.title);if(m)m.content=getComputedStyle(document.querySelector(".cv")).backgroundColor};
   set(h.dataset.theme==="dark");
+  // 다른 탭에서 바꾸거나 뒤로 가기로 돌아와도 마지막에 고른 화면을 따른다
+  const sync=()=>{let k;try{k=localStorage.getItem("marco-portfolio-theme")==="dark"}catch{return}if(k!==(h.dataset.theme==="dark"))set(k)};
+  addEventListener("storage",sync);addEventListener("pageshow",e=>e.persisted&&sync());
   b.addEventListener("click",()=>{
     const dark=h.dataset.theme!=="dark",r=b.getBoundingClientRect();
     try{localStorage.setItem("marco-portfolio-theme",dark?"dark":"light")}catch{}
     if(!document.startViewTransition||matchMedia("(prefers-reduced-motion:reduce)").matches)return set(dark);
     h.style.setProperty("--cx",r.left+r.width/2+"px");h.style.setProperty("--cy",r.top+r.height/2+"px");h.classList.add("flip");
-    document.startViewTransition(()=>set(dark)).finished.finally(()=>h.classList.remove("flip"));
+    const move=document.startViewTransition(()=>set(dark));move.ready.catch(()=>{});move.finished.finally(()=>h.classList.remove("flip"));
   });
 })();
 // 일곱 번째 프로젝트부터: 여섯 칸씩 좌우로 넘긴다. 손으로 밀어도 번호가 따라온다
@@ -31,10 +36,24 @@
 (()=>{
   const all=[...document.querySelectorAll(".mv")];if(!all.length)return;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const see=new IntersectionObserver(list=>{for(const x of list){const v=x.target.firstElementChild;if(x.isIntersecting&&!still&&!v.dataset.held)v.play().catch(()=>{});else if(!x.isIntersecting)v.pause()}},{threshold:.35});
-  for(const b of all){see.observe(b);b.addEventListener("click",()=>{const v=b.firstElementChild;if(v.paused){delete v.dataset.held;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}})}
+  // 멈춰 있으면 재생 표시를 띄우고, 읽어 주는 이름도 누르면 일어날 일로 바꾼다
+  for(const b of all){const v=b.firstElementChild,name=()=>{b.classList.toggle("off",v.paused);b.setAttribute("aria-label",`${b.dataset.name}, ${v.paused?b.dataset.play:b.dataset.stop}`)};v.addEventListener("play",name);v.addEventListener("pause",name);see.observe(b);b.addEventListener("click",()=>{const v=b.firstElementChild;if(v.paused){delete v.dataset.held;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}})}
 })();
-// 주소 끝에 ?clip=hbm 처럼 적으면 그 영상을 고른 채로 연다
+// 주소 끝에 ?clip=hbm 처럼 적으면 그 영상을 고른 채로 연다. 다른 영상을 고르면 주소도 따라 바뀌어 그대로 보낼 수 있다
 (()=>{
-  const id=new URLSearchParams(location.search).get("clip"),pick=/^[a-z]+$/.test(id||"")&&document.getElementById("film-"+id);if(!pick)return;
-  pick.checked=true;const f=document.querySelector(".f-"+id),box=f.parentElement;box.scrollLeft=f.offsetLeft-box.offsetLeft-20;
+  const all=[...document.querySelectorAll('[name=film]')];if(!all.length)return;
+  const id=new URLSearchParams(location.search).get("clip"),pick=all.find(x=>x.id==="film-"+id);
+  for(const x of all)x.addEventListener("change",()=>history.replaceState(history.state,"","?clip="+x.id.slice(5)));
+  if(!pick)return;pick.checked=true;const f=document.querySelector(".f-"+id),box=f.parentElement;box.scrollLeft=f.offsetLeft-box.offsetLeft-20;
+  if(matchMedia("(max-width:899px)").matches)box.scrollIntoView({block:"start"});
 })();
+// 언어를 바꿔도 고른 것과 보던 자리를 지킨다. 이 탭 안에만 잠시 적어 둔다
+(()=>{
+  const key="marco-portfolio-keep",here=location.pathname.replace(/^\/en(?=\/)/,""),link=document.querySelector(".end a[hreflang]"),max=()=>document.documentElement.scrollHeight-innerHeight;
+  link?.addEventListener("click",()=>{try{sessionStorage.setItem(key,JSON.stringify({here,on:[...document.querySelectorAll("input:checked")].map(x=>x.id),at:max()>0?scrollY/max():0}))}catch{}});
+  let k;try{k=JSON.parse(sessionStorage.getItem(key));sessionStorage.removeItem(key)}catch{}
+  if(!k||k.here!==here)return;for(const id of k.on||[]){const x=document.getElementById(id);if(x&&!x.checked){x.checked=true;x.dispatchEvent(new Event("change",{bubbles:true}))}}
+  if(k.at>.01&&!location.hash)scrollTo(0,k.at*max());
+})();
+// 견본의 어두운 장은 페이지가 다 열린 뒤에 미리 받아 둔다
+addEventListener("load",()=>(window.requestIdleCallback||setTimeout)(()=>{for(const i of document.querySelectorAll(".p .dark img"))i.loading="eager"}));

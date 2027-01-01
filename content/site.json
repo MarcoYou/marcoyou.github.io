@@ -1,342 +1,683 @@
 {
   "role": {"ko": "퀀트·ESG 애널리스트", "en": "Quant & ESG Analyst"},
-  "line": {
-    "ko": "AI로 공시와 무역 데이터를 읽어 주식을 연구하고, 필요한 분석 도구는 직접 만듭니다.",
-    "en": "I research equities by reading filings and trade data with AI, and build the tools that the analysis needs."
-  },
-  "intro": {
-    "ko": "미래에셋증권에서 퀀트 전략을 연구합니다. AI로 공시와 무역통계를 읽어 데이터를 구축하고, 팩터와 실적 전망 모형으로 발전시킵니다. 거버넌스와 기후 정보도 투자 신호로 다룹니다. 개인 프로젝트로는 공시를 AI에 연결하는 Open Proxy를 비롯해 분석 도구를 만듭니다.",
-    "en": "I research quantitative equity strategies at Mirae Asset Securities, and use AI to turn filings and trade statistics into factors and earnings models. Governance and climate also serve as signals. My personal projects are research tools such as Open Proxy."
-  },
+  "line": {"ko": "AI로 공시와 무역 데이터를 읽어 주식을 연구하고, 필요한 분석 도구는 직접 만듭니다.", "en": "I research equities by reading filings and trade data with AI, and build the tools that the analysis needs."},
+  "intro": {"ko": "미래에셋증권에서 퀀트 전략을 연구합니다. AI로 공시와 무역통계를 읽어 데이터를 구축하고, 팩터와 실적 전망 모형으로 발전시킵니다. 거버넌스와 기후 정보도 투자 신호로 다룹니다. 개인 프로젝트로는 공시를 AI에 연결하는 Open Proxy를 비롯해 분석 도구를 만듭니다.", "en": "I research quantitative equity strategies at Mirae Asset Securities, and use AI to turn filings and trade statistics into factors and earnings models. Governance and climate also serve as signals. My personal projects are research tools such as Open Proxy."},
   "year": "2026",
   "projects": [
     {
-      "id": "open-proxy", "name": "Open Proxy", "kind": "tool", "since": "2026", "tile": "op", "size": [841, 588],
+      "id": "open-proxy",
+      "name": "Open Proxy",
+      "kind": "tool",
+      "since": "2026",
+      "tile": "op",
+      "size": [841, 588],
       "line": {"ko": "AI에게 건네는 한국과 미국의 모든 기업 공시", "en": "Korean and US company filings, handed to AI"},
-      "note": {"ko": "한국과 미국의 기업 공시를 AI에 연결하는 도구입니다. 회사에 대해 물으면 원문을 찾아 읽고, 숫자마다 출처를 붙여 답합니다.", "en": "Connects AI to company filings in Korea and the US. Ask about a company, and it reads the filing and cites a source for every number."},
-      "own": {"ko": "한국과 미국의 공시를 Claude와 ChatGPT에 연결하는 공개 도구입니다. 기능 46개를 만들어 운영하며, 2026년 9월까지 인증 키 380개로 분석 요청 약 9.9만 건을 처리했습니다.", "en": "A public tool that connects Korean and US company filings to Claude and ChatGPT. I built and run its 46 functions, which had answered about 99,000 requests from 380 user keys by September 2026."}
+      "note": {"ko": "한국과 미국의 기업 공시를 AI에 연결하는 도구입니다. 회사에 대해 물으면 원문을 찾아 읽고, 공시 링크를 붙여 답합니다.", "en": "Connects AI to company filings in Korea and the US. Ask about a company, and it finds the filing, reads it and answers with the link."},
+      "see": {"to": "#analysis", "ko": "엔비디아 분기 실적을 물었을 때 열리는 답", "en": "The answer to a question about NVIDIA’s quarters"},
+      "own": {"ko": "한국과 미국의 공시를 AI에 연결하는 공개 서비스. 도구 46개, 누적 인증 키 380개, 10주간 분석 요청 약 9.9만 건", "en": "Connects Korean and US company filings to AI. 46 tools, 380 access keys, about 99,000 requests in ten weeks"}
     },
     {
-      "id": "world-export", "name": "World Export", "kind": "research", "since": "2026", "tile": "we", "size": [1000, 674],
-      "line": {"ko": "AI로 무역 데이터를 기업 실적으로 변환", "en": "Trade data turned into company earnings with AI"},
-      "note": {"ko": "무역통계를 기업 실적으로 바꾸는 데이터입니다. AI가 제품을 수출 품목에 연결해, 실적이 나오기 전에 매출의 방향을 보여 줍니다.", "en": "Turns trade statistics into company earnings. AI links products to export items, so you see where sales are heading before results are out."},
-      "own": {"ko": "무역통계를 기업 실적으로 바꾸는 데이터와 대시보드입니다. AI가 제품명을 읽고 정해 둔 규칙으로 검증해, 기업 390곳을 수출 품목 199개에 연결했습니다.", "en": "Data and a dashboard that turn trade statistics into company earnings. AI reads the product names and checks them against set rules; 390 companies are linked to 199 export items."}
+      "id": "world-export",
+      "name": "World Export",
+      "kind": "research",
+      "since": "2026",
+      "tile": "we",
+      "size": [1000, 674],
+      "line": {"ko": "AI로 무역 데이터를 기업 실적으로 변환", "en": "Trade data turned into company results with AI"},
+      "note": {"ko": "무역통계를 기업 실적으로 바꾸는 데이터입니다. AI가 제품을 수출 품목에 연결해, 실적이 나오기 전에 매출의 방향을 보여 줍니다.", "en": "Turns trade statistics into company results. AI links products to export items, so you see where sales are heading before companies report."},
+      "see": {"to": "#convert", "ko": "네 기업의 수출과 매출을 맞댄 차트", "en": "Exports and sales of four companies, face to face"},
+      "own": {"ko": "무역통계를 기업 실적으로 바꾸는 데이터와 대시보드. AI가 제품명을 읽어 기업 390곳을 수출 품목 199개에 연결", "en": "Turns trade statistics into company results. AI reads product names and links 390 companies to 199 export items"}
     },
     {
-      "id": "industry-dive", "name": "Industry Dive", "kind": "research", "since": "2026", "tile": "id", "size": [1272, 916],
+      "id": "industry-dive",
+      "name": "Industry Dive",
+      "kind": "research",
+      "since": "2026",
+      "tile": "id",
+      "size": [1272, 916],
       "line": {"ko": "제품에서 상장사까지 잇는 공급망 지도", "en": "A supply chain map from product to part to maker"},
       "note": {"ko": "제품을 분해해 공급망을 보여 주는 지도입니다. 전기차와 스마트폰을 실제 부품 단위로 나누고, 부품마다 만드는 상장사를 추적합니다.", "en": "A supply chain map that takes electric cars and smartphones apart, and traces each part to the listed company that makes it."},
-      "own": {"ko": "제품을 부품으로 나누고 부품마다 만드는 회사를 찾아 상장사까지 잇는 공급망 지도입니다. 전기차, 로켓, 스마트폰을 비롯한 여섯 제품군을 다룹니다.", "en": "A supply chain map that splits products into parts and finds the maker of each, down to the listed company. Covers six product families, from electric cars and rockets to smartphones."}
+      "see": {"to": "#evidence", "ko": "둥관 NVT에서 모회사 TDK까지 추적한 과정", "en": "The trail from Dongguan NVT to its parent, TDK"},
+      "own": {"ko": "제품을 부품으로 나누고 부품마다 만드는 상장사를 추적하는 공급망 지도. 전기차, 로켓, 스마트폰을 비롯한 여섯 제품군", "en": "Supply chain map from product to part to the listed company that makes it. Six product families, from cars to phones"}
     },
     {
-      "id": "industry-in-a-minute", "name": "Industry in a Minute", "kind": "film", "since": "2026", "tile": "im", "size": [1000, 902],
+      "id": "industry-in-a-minute",
+      "name": "Industry in a Minute",
+      "kind": "film",
+      "since": "2026",
+      "tile": "im",
+      "size": [1000, 902],
       "line": {"ko": "1분 남짓한 반도체 공정 영상", "en": "Chipmaking steps, each explained in about a minute"},
       "note": {"ko": "반도체 공정을 1분 남짓에 설명하는 영상입니다. 장비가 왜 필요하고 어떻게 작동하는지, 문장마다 한 장면씩 AI가 코드로 그립니다.", "en": "Films that explain chipmaking in about a minute. Why a machine is needed and how it works, one scene per sentence, drawn by AI in code."},
-      "own": {"ko": "장비가 왜 필요하고 어떻게 작동하는지 1분 남짓에 설명하는 영상입니다. 대본부터 장면까지 코드로 만들어 한국어판과 영어판을 함께 냅니다.", "en": "Films of about a minute on why a chipmaking machine is needed and how it works. Made in code from script to scene, in Korean and English."}
+      "see": {"to": "?clip=hbm", "ko": "HBM 적층 영상", "en": "The film on how HBM is stacked"},
+      "own": {"ko": "반도체 장비의 필요성과 작동 원리를 1분 남짓에 설명하는 영상. 대본부터 장면까지 코드로 제작, 한국어판과 영어판", "en": "Films of about a minute on why a chipmaking machine is needed and how it works. Made in code, in Korean and English"}
     },
     {
-      "id": "market-calendar", "name": "Market Calendar", "kind": "tool", "since": "2026", "tile": "mc", "size": [1308, 798],
+      "id": "market-calendar",
+      "name": "Market Calendar",
+      "kind": "tool",
+      "since": "2026",
+      "tile": "mc",
+      "size": [1308, 798],
       "line": {"ko": "휴대폰 첫 화면에 뜨는 시장 일정", "en": "Market dates on your phone’s home screen"},
       "note": {"ko": "시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표와 다음 일정까지 남은 날을 첫 화면에서 바로 봅니다.", "en": "A phone widget that shows market dates as a metro map. Last night’s data and the days left until the next event, right on your home screen."},
-      "own": {"ko": "밤사이 나온 지표와 다가오는 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 2027년 일정 약 200건을 담았고, 아이폰과 안드로이드에서 됩니다.", "en": "A phone widget that shows overnight data and coming events as a metro map. Holds about 200 dates for 2027, and runs on iPhone and Android."}
+      "see": {"to": "#overnight", "ko": "자정이 지나도 발표 결과가 남는 위젯", "en": "A late release that stays visible the next morning"},
+      "own": {"ko": "밤사이 나온 지표와 다가오는 일정을 지하철 노선도로 보여 주는 휴대폰 위젯. 2027년 일정 약 200건, 아이폰과 안드로이드", "en": "Phone widget that shows overnight data and coming events as a metro map. About 200 dates for 2027, on iPhone and Android"}
     },
     {
-      "id": "design-systems", "name": "Design Systems", "kind": "design", "since": "2026", "tile": "ds", "size": [1100, 685],
+      "id": "design-systems",
+      "name": "Design Systems",
+      "kind": "design",
+      "since": "2026",
+      "tile": "ds",
+      "size": [1100, 685],
       "line": {"ko": "AI가 바로 쓰는 금융 화면 디자인 시스템 여섯", "en": "Six design systems for finance, ready for AI to use"},
       "note": {"ko": "AI가 금융 화면을 일관되게 그리게 하는 디자인 시스템입니다. 말로 요청하면 같은 부품과 규칙으로 차트와 대시보드를 그립니다.", "en": "Design systems that keep AI-drawn finance screens consistent. Ask in words, and charts and dashboards come from the same parts and rules."},
-      "own": {"ko": "AI가 금융 화면을 일관되게 그리도록 부품과 규칙을 정한 디자인 시스템 여섯 가지입니다. 부품 101개와 차트 35종을 밝은 화면과 어두운 화면으로 갖췄습니다.", "en": "Six design systems whose parts and rules keep finance screens drawn by AI consistent. 101 parts and 35 kinds of chart, each in a light and a dark theme."}
+      "see": {"to": "https://claude.ai/artifact/WGgF59i5WZ2tnuqsTUYsYt", "ko": "부품을 직접 눌러 보는 모음집", "en": "The collection, with parts to press"},
+      "own": {"ko": "AI가 금융 화면을 일관되게 그리도록 부품과 규칙을 정한 디자인 시스템 여섯 가지. 차트 35종을 포함한 부품 101개", "en": "Six design systems that keep finance screens drawn by AI consistent. 101 parts, including 35 kinds of chart"}
     }
   ],
   "more": [
-    {"title": {"ko": "AI공시알리미", "en": "AI filing alerts"}, "url": "https://t.me/opendisco",
-     "note": {"ko": "AI가 어려운 공시를 요약해 실시간으로 보내는 텔레그램 채널입니다. 약 320명이 구독합니다.", "en": "A Telegram channel in Korean that sends AI summaries of company filings as they come out. About 320 subscribers."}}
+    {
+      "title": {"ko": "AI공시알리미", "en": "AI filing alerts"},
+      "url": "https://t.me/opendisco",
+      "note": {"ko": "AI가 공시를 요약해 실시간으로 보내는 텔레그램 채널. 구독자 약 320명", "en": "Telegram channel in Korean that sends AI summaries of company filings as they come out. About 320 subscribers"}
+    }
   ],
   "work": [
     {
-      "date": "2024.10 – now", "place": {"ko": "서울", "en": "Seoul"},
+      "date": "2024.10 – now",
+      "place": {"ko": "서울", "en": "Seoul"},
       "title": {"ko": "미래에셋증권", "en": "Mirae Asset Securities"},
       "role": {"ko": "퀀트·ESG 애널리스트, 리서치센터 투자전략팀", "en": "Quant & ESG Analyst, Investment Strategy, Research Centre"},
       "did": [
-        {"key": {"ko": "수출 모멘텀", "en": "Export momentum"},
-         "text": {"ko": "수출 증가율이 높은 품목의 기업을 매달 담는 팩터를 설계했습니다. 백테스트에서 연복리 19.9%로 코스피 10.7%를 앞섰고, 비교한 13개 스타일 가운데 수익률과 샤프비율이 가장 높았습니다. 시장 민감도를 조정한 초과수익은 연 7.9%, t값은 2.82입니다.", "en": "Designed a factor that buys companies linked to fast-growing export items each month. In backtests it returned 19.9% a year against 10.7% for the KOSPI, with the highest return and Sharpe ratio of the 13 styles compared. The market-adjusted excess return is 7.9% a year, with a t-statistic of 2.82."},
-         "basis": {"ko": "2017년 4월~2026년 10월, 배당 제외, 거래비용 차감 전", "en": "April 2017 to October 2026, excluding dividends, before trading costs"}},
-        {"key": {"ko": "데이터 구축", "en": "Data with AI"},
-         "text": {"ko": "AI로 상장사 310곳의 11년 치 사업보고서 3,022건에서 제품명 1만 5,716개를 뽑아 수출 품목에 이었습니다. AI 에이전트 15개에 역할을 나누고 규칙 284개와 자동 검사를 붙여, 표본 검증 정확도를 85%에서 95%로 높이고 토큰 사용량은 절반 이하로 줄였습니다.", "en": "Used AI to take 15,716 product names from 3,022 annual reports of 310 listed companies and link them to export items. With 15 specialised agents, 284 rules and automatic checks, accuracy on a sample rose from 85% to 95% while token use fell by more than half."}},
-        {"key": {"ko": "실적 전망", "en": "Earnings forecasts"},
-         "text": {"ko": "수출로 업종과 기업의 실적을 발표 전에 추정합니다. 2026년 3분기 잠정실적을 낸 33개사 가운데 28곳에서 수출과 매출이 같은 방향으로 움직였습니다.", "en": "Estimates industry and company results from exports before they are reported. In the third quarter of 2026, exports and sales moved the same way at 28 of the 33 companies that had reported."}},
-        {"key": {"ko": "스타일 팩터", "en": "Style factors"},
-         "text": {"ko": "밸류 스타일에 거버넌스 신호를 결합했습니다. 기존 위험요인 7개에 거버넌스를 더한 8요인 모형으로 이 신호가 시장의 자기자본비용에 반영된다는 점을 확인했습니다. PBR 구간마다 거버넌스 우수기업을 고른 전략은 10년 누적 160%로 저PBR 전략의 92%를 앞섰고, 롱숏 샤프비율도 0.8로 저PBR 전략의 0.5보다 높았습니다.", "en": "Combined the value style with governance signals. An eight-factor model, which adds governance to seven known risk factors, showed that the market’s cost of equity reflects this signal. Picking well-governed companies at every level of price-to-book returned 160% over ten years, against 92% for buying low price-to-book, with a long-short Sharpe ratio of 0.8 against 0.5."},
-         "basis": {"ko": "2016년 1월~2025년 9월 백테스트", "en": "Backtest, January 2016 to September 2025"}},
-        {"key": {"ko": "밸류에이션", "en": "Valuation"},
-         "text": {"ko": "자기자본비용과 자기자본이익률을 비교하는 자체 모형으로 코스피의 적정 PBR과 PER을 강세, 기본, 약세 시나리오로 산출했습니다.", "en": "Derived fair price-to-book and P/E ratios for the KOSPI in bull, base and bear cases, with an in-house model that compares return on equity with the cost of equity."}},
-        {"key": {"ko": "거버넌스", "en": "Governance"},
-         "text": {"ko": "상법 개정, 자사주 소각, 중복상장, 우선주, 배당소득 분리과세가 기업가치에 미치는 영향을 2026년에 보고서 8편으로 분석했습니다. 비재무 지표 9개로 95개 기업을 평가하는 스코어링 체계도 구축했습니다.", "en": "Published eight reports in 2026 on what company law reform, treasury share cancellation, duplicate listings, preferred shares and dividend tax mean for valuations. Also built a scoring system that rates 95 companies on nine non-financial measures."}},
-        {"key": {"ko": "기후", "en": "Climate"},
-         "text": {"ko": "기후재해 손실을 순자산에서 차감하는 「기후조정 PBR」을 고안해 발표했습니다.", "en": "Devised and presented a price-to-book ratio adjusted for losses from climate disasters."}}
+        {
+          "key": {"ko": "수출 모멘텀", "en": "Export momentum"},
+          "text": {
+            "ko": ["수출 증가율이 높은 품목의 코스피 기업을 매달 편입하는 팩터 설계", "백테스트 연복리 19.9%(코스피 10.7%), 샤프비율 0.65(코스피 0.43), 비교한 13개 스타일 중 모두 1위", "시장 민감도를 조정한 초과수익 연 7.9%, t값 2.82"],
+            "en": [
+              "Designed a factor that holds the KOSPI companies behind the fastest-growing export items, re-formed every month",
+              "Backtest returned 19.9% a year against 10.7% for the KOSPI, with a Sharpe ratio of 0.65 against 0.43, first of 13 styles on both",
+              "Market-adjusted excess return of 7.9% a year, t-statistic 2.82"
+            ]
+          },
+          "basis": {"ko": "2017.04–2026.10, 3개월 보유, 배당 제외, 거래비용 차감 전", "en": "Apr 2017 – Oct 2026, three-month holding period, excluding dividends, before trading costs"}
+        },
+        {
+          "key": {"ko": "데이터 구축", "en": "Data with AI"},
+          "text": {
+            "ko": [
+              "AI로 상장사 310곳의 11년 치 사업보고서 3,022건에서 제품명 1만 5,716개를 추출해 수출 품목에 연결",
+              "역할을 나눈 에이전트 15개, 규칙 284개, 자동 검사로 구성",
+              "표본 정확도를 85%에서 95%로 개선, 같은 검증에 쓰는 토큰은 93만에서 41만으로 절감"
+            ],
+            "en": [
+              "Used AI to extract 15,716 product names from 3,022 annual reports (310 listed companies, 11 years) and link them to export items",
+              "Built from 15 specialised agents, 284 rules and automatic checks",
+              "Raised accuracy on a sample from 85% to 95%, and cut the tokens for the same check from 930,000 to 410,000"
+            ]
+          }
+        },
+        {
+          "key": {"ko": "실적 전망", "en": "Earnings forecasts"},
+          "text": {
+            "ko": ["수출 데이터로 업종과 기업의 실적을 발표 전에 추정", "2026년 3분기 잠정실적 발표 33개사 중 28곳에서 수출과 매출의 증감 방향 일치"],
+            "en": [
+              "Forecast industry and company results from export data, ahead of release",
+              "Exports and sales moved the same way at 28 of the first 33 companies to report Q3 2026"
+            ]
+          }
+        },
+        {
+          "key": {"ko": "스타일 팩터", "en": "Style factors"},
+          "text": {
+            "ko": [
+              "위험요인 7개에 거버넌스를 더한 8요인 모형으로 한국 시장의 자기자본비용 추정", "거버넌스 신호가 자기자본비용에 반영된다는 점 확인",
+              "PBR 구간마다 거버넌스 우수기업을 고른 매수 전략 누적 160%, 단순 저PBR 전략 92%",
+              "롱숏 샤프비율 0.8, 단순 PBR 롱숏 0.5"
+            ],
+            "en": [
+              "Estimated the Korean market’s cost of equity with an eight-factor model that adds governance to seven known risk factors", "Found that governance is priced into the cost of equity",
+              "Long-only strategy that picks well-governed companies at every level of price-to-book returned 160% in total, against 92% for plain low price-to-book",
+              "Long-short Sharpe ratio of 0.8, against 0.5 for plain price-to-book"
+            ]
+          },
+          "basis": {"ko": "2016.01–2025.09 백테스트", "en": "Backtest, Jan 2016 – Sep 2025"}
+        },
+        {
+          "key": {"ko": "밸류에이션", "en": "Valuation"},
+          "text": {
+            "ko": ["자기자본이익률과 자기자본비용을 비교하는 자체 모형으로 코스피의 적정 PBR과 PER 산출", "2026년 5월 기준 적정 PBR 강세 3.5배, 기본 3.0배, 약세 2.6배"],
+            "en": [
+              "Derived fair price-to-book and P/E ratios for the KOSPI with an in-house model that compares return on equity with the cost of equity",
+              "Fair price-to-book as of May 2026: 3.5 in the bull case, 3.0 in the base case, 2.6 in the bear case"
+            ]
+          }
+        },
+        {
+          "key": {"ko": "거버넌스", "en": "Governance"},
+          "text": {
+            "ko": ["상법 개정, 자사주 소각, 중복상장, 우선주, 배당소득 분리과세의 기업가치 영향 분석", "관련 보고서 2026년 8편 발간", "비재무 지표 9개로 95개 기업을 평가하는 스코어링 체계 구축"],
+            "en": [
+              "Analysed what company law reform, treasury share cancellation, duplicate listings, preferred shares and dividend tax mean for valuations", "Published eight reports on these subjects in 2026",
+              "Built a scoring system that rates 95 companies on nine non-financial measures"
+            ]
+          }
+        },
+        {
+          "key": {"ko": "기후", "en": "Climate"},
+          "text": {"ko": ["기후재해 손실을 순자산에서 차감하는 「기후조정 PBR」 고안과 발표"], "en": ["Devised and presented a price-to-book ratio adjusted for losses from climate disasters"]}
+        }
       ]
     },
     {
-      "date": "2024.02 – 2024.09", "place": {"ko": "서울", "en": "Seoul"},
-      "title": {"ko": "파라마크벤처스", "en": "Paramark Ventures"}, "role": {"ko": "투자심사역", "en": "Investment Analyst"},
-      "text": {"ko": "인도 핀테크와 미국 기후기술 기업의 시장 규모와 재무 전망을 검토하고 투자 실사를 수행했습니다.", "en": "Assessed Indian fintech and US climate technology companies through market sizing, financial modelling and investment due diligence."}
+      "date": "2024.02 – 2024.09",
+      "place": {"ko": "서울", "en": "Seoul"},
+      "title": {"ko": "파라마크벤처스", "en": "Paramark Ventures"},
+      "role": {"ko": "투자심사역", "en": "Investment Analyst"},
+      "did": [
+        {
+          "key": {"ko": "투자 검토", "en": "Deal review"},
+          "text": {
+            "ko": ["시리즈 B 이후 단계의 인도와 북미 핀테크, 소비재, 기후기술 기업 10곳 검토", "시장 규모, 재무 전망, 기업가치 분석과 투자심의용 제안서 작성"],
+            "en": [
+              "Reviewed ten companies in India and North America at Series B or later, in fintech, consumer goods and climate technology",
+              "Sized markets, modelled finances, valued the companies and wrote memos for the investment committee"
+            ]
+          }
+        },
+        {
+          "key": {"ko": "투자 집행", "en": "Investments"},
+          "text": {"ko": ["신규 3건과 후속 1건, 총 760만 달러 투자에 참여"], "en": ["Worked on four investments worth $7.6 million in total, three new and one follow-on"]}
+        },
+        {
+          "key": {"ko": "사후관리", "en": "Portfolio"},
+          "text": {
+            "ko": ["총 3,200만 달러 규모의 포트폴리오 기업 5곳 담당", "실적 분석, 상장과 인수합병 계획 점검, 이사회 대리 참석"],
+            "en": ["Looked after a $32 million portfolio of five companies", "Analysed their earnings, tracked IPO and M&A plans, and attended board meetings as proxy"]
+          }
+        }
+      ]
     },
     {
       "date": "2022.07 – 2024.01",
-      "title": {"ko": "군 복무", "en": "Military service"}, "role": {"ko": "프랑스어 통역", "en": "French interpreter"}
+      "title": {"ko": "군 복무", "en": "Military service"},
+      "role": {"ko": "프랑스어 통역", "en": "French interpreter"},
+      "text": {"ko": ["유럽과 아프리카의 지정학·국방 분야 프랑스어 자료 번역"], "en": ["Translated French-language material on geopolitics and defence in Europe and Africa"]}
     },
     {
-      "date": "2021.05 – 2021.10", "place": {"ko": "파리", "en": "Paris"},
-      "title": "Scala Patrimoine", "role": {"ko": "ESG 분석 인턴, 자산운용팀", "en": "ESG Analyst Intern, Asset Management"},
-      "text": {"ko": "지속가능투자 펀드 출시를 지원하고, 지속가능발전목표 지표 17개를 한눈에 보는 대시보드 시제품을 제작했습니다.", "en": "Helped launch a sustainable investment fund and prototyped a dashboard for 17 indicators linked to the Sustainable Development Goals."}
+      "date": "2021.05 – 2021.10",
+      "place": {"ko": "파리", "en": "Paris"},
+      "title": "Scala Patrimoine",
+      "role": {"ko": "ESG 분석 인턴, 자산운용팀", "en": "ESG Analyst Intern, Asset Management"},
+      "did": [
+        {
+          "key": {"ko": "펀드 출시", "en": "Fund launch"},
+          "text": {
+            "ko": ["회사의 첫 지속가능 테마 펀드에 편입할 종목과 펀드 선별", "유럽 공시 규정(SFDR) 준수 지침 초안 작성"],
+            "en": ["Screened securities and funds for the firm’s first sustainable thematic fund", "Drafted its compliance guide to the EU disclosure rules (SFDR)"]
+          }
+        },
+        {
+          "key": {"ko": "대시보드", "en": "Dashboard"},
+          "text": {
+            "ko": ["지속가능발전목표 지표 17개를 비교하는 대시보드 시제품을 Python으로 제작"],
+            "en": ["Prototyped a dashboard in Python that compares 17 indicators linked to the Sustainable Development Goals"]
+          }
+        }
+      ]
     },
     {
-      "date": "2020.11 – 2021.04", "place": {"ko": "파리", "en": "Paris"},
-      "title": "Transdev", "role": {"ko": "경제 연구원, 석사 과정 프로젝트", "en": "Graduate Economic Researcher, master’s capstone project"},
-      "text": {"ko": "대중교통 운영사의 대규모 데이터를 통계로 분석했습니다.", "en": "Ran statistical analysis on large datasets for the public transport operator."}
+      "date": "2020.11 – 2021.04",
+      "place": {"ko": "파리", "en": "Paris"},
+      "title": "Transdev",
+      "role": {"ko": "경제 연구원, 석사 과정 프로젝트", "en": "Graduate Economic Researcher, master’s capstone project"},
+      "did": [
+        {
+          "key": {"ko": "회귀분석", "en": "Regression"},
+          "text": {
+            "ko": ["프랑스 교통 앱 Moovizy 2의 경로 검색과 승차권 판매 기록을 Python으로 회귀분석", "승객의 이용 패턴 규명"],
+            "en": ["Ran regressions in Python on route searches and ticket sales from Moovizy 2, a French transport app", "Explained how passengers use the app"]
+          }
+        },
+        {
+          "key": {"ko": "제안", "en": "Proposal"},
+          "text": {
+            "ko": ["주말 심야에 검색하는 장거리 승객 대상 마케팅 방안 제안", "후속 연구에 필요한 추가 수집 데이터 정리"],
+            "en": ["Proposed a campaign for long-distance passengers who search late at night on weekends", "Listed the data to collect for further research"]
+          }
+        }
+      ]
     },
     {
-      "date": "2019.10 – 2020.09", "place": {"ko": "낭테르", "en": "Nanterre"},
-      "title": "AXA France", "role": {"ko": "데이터 분석가, 생명보험 계리팀", "en": "Data Analyst, Life Insurance Actuarial Team"},
-      "text": {"ko": "펀드 간 자금 이동과 고객 가입 통계를 집계해 내부 분석과 규제 보고에 활용했습니다.", "en": "Produced statistics on fund transfers and subscriptions for internal analysis and regulatory reporting."}
+      "date": "2019.10 – 2020.09",
+      "place": {"ko": "낭테르", "en": "Nanterre"},
+      "title": "AXA France",
+      "role": {"ko": "데이터 분석가, 생명보험 계리팀", "en": "Data Analyst, Life Insurance Actuarial Team"},
+      "did": [
+        {
+          "key": {"ko": "규제 보고", "en": "Regulatory data"},
+          "text": {"ko": ["보험 규제기관(ACPR) 제출용 통계 정기 산출"], "en": ["Produced regular statistics for the French insurance regulator, the ACPR"]}
+        },
+        {
+          "key": {"ko": "자동화", "en": "Automation"},
+          "text": {"ko": ["2012년 이후 갱신되지 않던 SAS 보고 프로그램 개편과 자동화"], "en": ["Overhauled and automated a SAS reporting program that had not been updated since 2012"]}
+        },
+        {
+          "key": {"ko": "자금 흐름", "en": "Fund flows"},
+          "text": {
+            "ko": ["마이너스 금리 시기에 원금보장형 펀드에서 투자형 상품으로 이동한 자금 집계, 분석 보고서 작성"],
+            "en": ["Measured the money that moved from guaranteed euro funds to unit-linked products while interest rates were negative, and wrote a report on it"]
+          }
+        }
+      ]
     }
   ],
   "study": [
     {
-      "degree": {"ko": "석사", "en": "Master’s"}, "date": "2020 – 2022", "place": {"ko": "파리", "en": "Paris"},
-      "title": "Paris School of Economics & École des Ponts ParisTech", "role": {"ko": "지속가능영향분석", "en": "MSc in Sustainable Impact Analysis"},
-      "text": {"ko": "프랑스 주식시장의 지속가능성 위험 프리미엄을 4요인 모형으로 연구하고, KCGS ESG 점수로 코스닥 ESG 지수를 설계했습니다.", "en": "Studied the sustainability risk premium in French equities with a four-factor model, and designed a KOSDAQ ESG index from KCGS scores."}
+      "degree": {"ko": "석사", "en": "Master’s"},
+      "date": "2020 – 2022",
+      "place": {"ko": "파리", "en": "Paris"},
+      "title": "Paris School of Economics & École des Ponts ParisTech",
+      "role": {"ko": "지속가능영향분석", "en": "MSc in Sustainable Impact Analysis"},
+      "did": [
+        {
+          "key": {"ko": "학위", "en": "Degree"},
+          "text": {
+            "ko": ["두 학교의 복수학위, 평점 15.94/20", "재학 당시 과정명 「경제적 의사결정과 비용편익분석」"],
+            "en": ["Double degree from both schools, grade 15.94/20", "Programme then called Economic Decision and Cost-Benefit Analysis"]
+          }
+        },
+        {
+          "key": {"ko": "학위논문", "en": "Thesis"},
+          "text": {"ko": ["프랑스 주식시장의 지속가능성 위험 프리미엄을 4요인 모형으로 추정"], "en": ["Estimated the sustainability risk premium in French equities with a four-factor model"]}
+        },
+        {
+          "key": {"ko": "공모전", "en": "Paper contest"},
+          "text": {
+            "ko": ["KCGS ESG 점수와 이중차분법으로 코스닥 ESG 지수를 설계한 논문, 2021년 최종 10편 선정"],
+            "en": ["Designed a KOSDAQ ESG index from KCGS scores with difference-in-differences, among the final ten papers in 2021"]
+          }
+        }
+      ]
     },
     {
-      "degree": {"ko": "석사 1년 차", "en": "Master’s, year one"}, "date": "2019 – 2020", "place": {"ko": "파리", "en": "Paris"},
-      "title": "Université Paris-Panthéon-Assas", "role": {"ko": "금융공학", "en": "M1 in Financial Engineering"},
-      "text": {"ko": "통계·금융공학 과정을 이수했습니다.", "en": "Statistical and financial engineering track."}
+      "degree": {"ko": "석사 1년 차", "en": "Master’s, year one"},
+      "date": "2019 – 2020",
+      "place": {"ko": "파리", "en": "Paris"},
+      "title": "Université Paris-Panthéon-Assas",
+      "role": {"ko": "금융공학", "en": "M1 in Financial Engineering"},
+      "text": {"ko": ["계량경제·통계 전공, 금융공학 트랙 이수"], "en": ["First year of the master’s in econometrics and statistics, financial engineering track"]}
     },
     {
-      "degree": {"ko": "학사", "en": "Bachelor’s"}, "date": "2016 – 2019", "place": {"ko": "파리", "en": "Paris"},
-      "title": "Université Paris-Panthéon-Assas", "role": {"ko": "경제경영학, 금융 전공", "en": "BSc in Economics and Business Administration, Finance"},
-      "text": {"ko": "통화·금융 과정을 이수했습니다.", "en": "Currency and finance track."}
+      "degree": {"ko": "학사", "en": "Bachelor’s"},
+      "date": "2016 – 2019",
+      "place": {"ko": "파리", "en": "Paris"},
+      "title": "Université Paris-Panthéon-Assas",
+      "role": {"ko": "경제경영학, 금융 전공", "en": "BSc in Economics and Business Administration, Finance"},
+      "text": {"ko": ["통화·금융 트랙 이수"], "en": ["Money and finance track"]}
     }
   ],
   "skills": [
-    {"date": "2025.10", "title": {"ko": "금융투자분석사", "en": "Certified Research Analyst"}, "note": {"ko": "금융투자협회", "en": "Korea Financial Investment Association"}},
+    {
+      "date": "2025.10",
+      "title": {"ko": "금융투자분석사", "en": "Certified Research Analyst"},
+      "note": {"ko": "금융투자협회", "en": "Korea Financial Investment Association"}
+    },
     {"date": "2022.05", "title": "SCR", "note": {"ko": "GARP 지속가능·기후 리스크", "en": "GARP Sustainability and Climate Risk"}},
-    {"title": {"ko": "언어", "en": "Languages"}, "note": {"ko": "한국어(모국어), 영어(이중언어), 프랑스어(유창)", "en": "Korean (native), English (bilingual), French (fluent)"}},
-    {"title": {"ko": "분석 도구", "en": "Tools"}, "note": "Python, SQL, R"}
+    {
+      "title": {"ko": "퀀트 분석", "en": "Quant"},
+      "note": {"ko": "팩터 설계와 백테스트, 다요인 회귀분석, 이중차분법, 자기자본비용과 적정 배수 추정", "en": "Factor design, backtesting, multi-factor regression, difference-in-differences, cost of equity, fair multiples"}
+    },
+    {"title": {"ko": "통계 도구", "en": "Statistics"}, "note": "Python, SQL, R, SAS, Stata"},
+    {"title": {"ko": "금융 데이터", "en": "Market data"}, "note": "Bloomberg, Eikon, Morningstar, DART, SEC EDGAR"},
+    {
+      "title": {"ko": "AI 개발", "en": "AI engineering"},
+      "note": {"ko": "Claude Code, MCP 서버 개발, 다중 에이전트 설계와 자동 검증", "en": "Claude Code, MCP server development, multi-agent design with automatic checks"}
+    },
+    {
+      "title": {"ko": "언어", "en": "Languages"},
+      "note": {"ko": "한국어(모국어), 영어(이중언어), 프랑스어(유창)", "en": "Korean (native), English (bilingual), French (fluent)"}
+    }
   ],
   "acts": [
     {
       "date": "2026.12",
-      "title": {"ko": "YTN 더 프롬프트+", "en": "YTN The Prompt+"}, "role": {"ko": "인터뷰, 「15개의 AI 에이전트가 일하는 증권사」", "en": "Interview, “The securities firm where 15 AI agents work”"},
-      "text": {"ko": "AI 에이전트에게 역할을 나눠 맡겨 기업 310곳의 사업보고서 11년 치, 3,022건을 분석한 연구를 소개했습니다.", "en": "Showed how AI agents divided the work of reading 3,022 annual reports, 11 years of filings from 310 companies."},
+      "title": {"ko": "YTN 더 프롬프트+", "en": "YTN The Prompt+"},
+      "role": {"ko": "인터뷰, 「15개의 AI 에이전트가 일하는 증권사」", "en": "Interview, “The securities firm where 15 AI agents work”"},
+      "text": {
+        "ko": ["AI 에이전트의 역할 분담으로 기업 310곳의 사업보고서 11년 치, 3,022건을 분석한 연구 소개"],
+        "en": ["Showed how AI agents divided the work of reading 3,022 annual reports, 11 years of filings from 310 companies"]
+      },
       "links": [[{"ko": "방송 영상", "en": "Video (Korean)"}, "https://www.youtube.com/watch?v=KGK13XI4F9g&t=720s"]]
     },
     {
-      "date": "2026.10", "place": {"ko": "서울", "en": "Seoul"},
-      "title": {"ko": "제1회 서울 기후금융 컨퍼런스", "en": "1st Seoul Climate Finance Conference"}, "role": {"ko": "발표, 기후조정 PBR", "en": "Speaker, on a climate-adjusted price-to-book ratio"},
-      "text": {"ko": "기후재해 손실을 순자산에서 차감해 저평가 여부를 다시 판단하는 방법을 제안했습니다. 생산중단 공시 305건을 분석한 결과입니다.", "en": "Proposed deducting climate losses from book value before calling a stock cheap, based on 305 filings about halted production."},
-      "links": [[{"ko": "발표 내용", "en": "Coverage of the talk"}, {"ko": "https://www.esgeconomy.com/news/articleView.html?idxno=17094", "en": "https://www.asiae.co.kr/en/article/2026102216365124285"}], [{"ko": "현장", "en": "Photo (Korean)"}, "https://www.impacton.net/news/articleView.html?idxno=30403"]]
+      "date": "2026.10",
+      "place": {"ko": "서울", "en": "Seoul"},
+      "title": {"ko": "제1회 서울 기후금융 컨퍼런스", "en": "1st Seoul Climate Finance Conference"},
+      "role": {"ko": "발표, 기후조정 PBR", "en": "Speaker, on a climate-adjusted price-to-book ratio"},
+      "text": {
+        "ko": ["기후재해 손실을 순자산에서 차감해 저평가 여부를 다시 판단하는 방법 제안", "생산중단 공시 305건 분석에 기반"],
+        "en": ["Proposed deducting climate losses from book value before calling a stock cheap", "Based on 305 filings about halted production"]
+      },
+      "links": [
+        [
+          {"ko": "발표 내용", "en": "Coverage of the talk"},
+          {"ko": "https://www.esgeconomy.com/news/articleView.html?idxno=17094", "en": "https://www.asiae.co.kr/en/article/2026102216365124285"}
+        ],
+        [{"ko": "현장", "en": "Photo (Korean)"}, "https://www.impacton.net/news/articleView.html?idxno=30403"]
+      ]
     },
     {
-      "date": "2026.09", "place": {"ko": "부산", "en": "Busan"},
-      "title": {"ko": "서울대·삼일PwC 기후 리스크 포럼", "en": "Seoul National University and Samil PwC forum on climate risk"}, "role": {"ko": "패널 토론, 2026 기후산업국제박람회", "en": "Panellist, at the 2026 World Climate Industry Expo"},
-      "text": {"ko": "기후 리스크 정보를 투자와 기업의 의사결정에 활용할 때의 과제와 개선 방향을 논의했습니다.", "en": "Discussed what still stands between climate risk data and its use in investment and company decisions."},
+      "date": "2026.09",
+      "place": {"ko": "부산", "en": "Busan"},
+      "title": {"ko": "서울대·삼일PwC 기후 리스크 포럼", "en": "Seoul National University and Samil PwC forum on climate risk"},
+      "role": {"ko": "패널 토론, 2026 기후산업국제박람회", "en": "Panellist, at the 2026 World Climate Industry Expo"},
+      "text": {
+        "ko": ["기후 리스크 정보를 투자와 기업 의사결정에 활용할 때의 과제와 개선 방향 논의"],
+        "en": ["Discussed what still stands between climate risk data and its use in investment and company decisions"]
+      },
       "links": [[{"ko": "토론 내용", "en": "Coverage (Korean)"}, "https://biz.heraldcorp.com/article/10878532"]]
     },
     {
-      "date": "2026.09", "place": {"ko": "제주", "en": "Jeju"},
-      "title": {"ko": "2026 기후테크 스타트업 챌린지", "en": "Climate Tech Startup Challenge 2026"}, "role": {"ko": "청중평가단, 결선 발표 심사", "en": "Audience jury, final pitches"},
-      "text": {"ko": "중소벤처기업부와 KAIST가 연 결선에서 기후테크 창업팀 10곳의 발표를 평가했습니다.", "en": "Scored ten climate tech teams in the final pitches held by the Ministry of SMEs and Startups and KAIST."},
+      "date": "2026.09",
+      "place": {"ko": "제주", "en": "Jeju"},
+      "title": {"ko": "2026 기후테크 스타트업 챌린지", "en": "Climate Tech Startup Challenge 2026"},
+      "role": {"ko": "청중평가단, 결선 발표 심사", "en": "Audience jury, final pitches"},
+      "text": {
+        "ko": ["중소벤처기업부와 KAIST가 연 결선에서 기후테크 창업팀 10곳의 발표 평가"],
+        "en": ["Scored ten climate tech teams in the final pitches held by the Ministry of SMEs and Startups and KAIST"]
+      },
       "links": [[{"ko": "결선 소식", "en": "Coverage"}, {"ko": "https://www.venturesquare.net/1112497/", "en": "https://www.venturesquare.net/en/1112500/"}]]
     },
     {
-      "date": "2026.09", "place": {"ko": "제주", "en": "Jeju"},
-      "title": {"ko": "2026 기후테크 스타트업 서밋", "en": "Climate Tech Startup Summit 2026"}, "role": {"ko": "참가", "en": "Participant"},
-      "text": {"ko": "기후를 움직이는 AI와 AI를 움직이는 에너지를 주제로 카카오임팩트와 소풍벤처스가 사흘간 연 행사입니다.", "en": "Three days on climate, AI and the power that AI needs, hosted by Kakao Impact and Sopoong Ventures."},
+      "date": "2026.09",
+      "place": {"ko": "제주", "en": "Jeju"},
+      "title": {"ko": "2026 기후테크 스타트업 서밋", "en": "Climate Tech Startup Summit 2026"},
+      "role": {"ko": "참가", "en": "Participant"},
+      "text": {
+        "ko": ["기후를 움직이는 AI와 AI를 움직이는 에너지를 주제로 카카오임팩트와 소풍벤처스가 사흘간 연 행사"],
+        "en": ["Three days on climate, AI and the power that AI needs, hosted by Kakao Impact and Sopoong Ventures"]
+      },
       "links": [[{"ko": "참가자", "en": "Participants"}, "https://impactclimate.net/ctss/2026/participants/"]]
     },
     {
-      "date": "2026.08", "place": {"ko": "서울", "en": "Seoul"},
-      "title": {"ko": "한국기업거버넌스포럼 55차 세미나", "en": "Korea Corporate Governance Forum, 55th seminar"}, "role": {"ko": "패널 토론, 우선주 디스카운트의 원인과 해법", "en": "Panellist, on the discount of preferred shares"},
-      "text": {"ko": "구형과 신형, 유동성에 따라 할인 원인을 구분하고, 현대차가 우선주를 소각하면 주당이익이 10.6% 늘어난다는 분석을 제시했습니다.", "en": "Separated the causes of the discount by share type and liquidity, and showed that cancelling preferred shares would lift Hyundai Motor’s earnings per share by 10.6%."},
-      "links": [[{"ko": "세미나 영상", "en": "Video (Korean)"}, "https://www.youtube.com/watch?v=5nbWC3maeiU"], [{"ko": "토론 내용", "en": "Coverage (Korean)"}, "https://www.mk.co.kr/news/stock/12140554"]]
+      "date": "2026.08",
+      "place": {"ko": "서울", "en": "Seoul"},
+      "title": {"ko": "한국기업거버넌스포럼 55차 세미나", "en": "Korea Corporate Governance Forum, 55th seminar"},
+      "role": {"ko": "패널 토론, 우선주 디스카운트의 원인과 해법", "en": "Panellist, on the discount of preferred shares"},
+      "text": {
+        "ko": ["구형과 신형, 유동성에 따라 우선주 할인 원인 구분", "현대차의 우선주 소각 시 주당이익 10.6% 증가 분석 제시"],
+        "en": [
+          "Separated the causes of the discount by share type and liquidity",
+          "Showed that cancelling preferred shares would lift Hyundai Motor’s earnings per share by 10.6%"
+        ]
+      },
+      "links": [
+        [{"ko": "세미나 영상", "en": "Video (Korean)"}, "https://www.youtube.com/watch?v=5nbWC3maeiU"],
+        [{"ko": "토론 내용", "en": "Coverage (Korean)"}, "https://www.mk.co.kr/news/stock/12140554"]
+      ]
     },
     {
-      "date": "2026.01 – 2026.06", "count": 3,
-      "title": {"ko": "미래에셋 스마트머니", "en": "Mirae Asset Smart Money"}, "role": {"ko": "애널리스트리포트 출연, 3회", "en": "Analyst Report, three episodes in Korean"},
-      "text": {"ko": "거버넌스 개혁의 원년이 될 2026년, 코스피 중복상장 현황, 주주환원에서 배당이 중요한 이유를 설명했습니다.", "en": "Explained governance reform in 2026, duplicate listings on the KOSPI, and why dividends matter in shareholder returns."},
-      "links": [[{"ko": "배당", "en": "Dividends"}, "https://www.youtube.com/watch?v=SraAPinfzGI"], [{"ko": "중복상장", "en": "Duplicate listings"}, "https://www.youtube.com/watch?v=-9WGHRiW32I"], [{"ko": "거버넌스 개혁", "en": "Governance reform"}, "https://www.youtube.com/watch?v=VdiCpq3oLWo"]]
+      "date": "2026.01 – 2026.06",
+      "count": 3,
+      "title": {"ko": "미래에셋 스마트머니", "en": "Mirae Asset Smart Money"},
+      "role": {"ko": "애널리스트리포트 출연, 3회", "en": "Analyst Report, three episodes in Korean"},
+      "text": {
+        "ko": ["거버넌스 개혁의 원년 2026년, 코스피 중복상장 현황, 주주환원에서 배당이 중요한 이유 설명"],
+        "en": ["Explained governance reform in 2026, duplicate listings on the KOSPI, and why dividends matter in shareholder returns"]
+      },
+      "links": [
+        [{"ko": "배당", "en": "Dividends"}, "https://www.youtube.com/watch?v=SraAPinfzGI"],
+        [{"ko": "중복상장", "en": "Duplicate listings"}, "https://www.youtube.com/watch?v=-9WGHRiW32I"],
+        [{"ko": "거버넌스 개혁", "en": "Governance reform"}, "https://www.youtube.com/watch?v=VdiCpq3oLWo"]
+      ]
     },
     {
       "date": "2026.02",
-      "title": {"ko": "NH-Amundi 알도니", "en": "NH-Amundi Aldoni"}, "role": {"ko": "ESG 전문가 3인 대담", "en": "Discussion among three ESG specialists"},
-      "text": {"ko": "2026년의 핵심 과제로 밸류업과 스튜어드십 코드를 꼽고, 투자 전략을 설명했습니다.", "en": "Named the Value-up programme and the stewardship code as the themes of 2026, and explained how to invest in them."},
+      "title": {"ko": "NH-Amundi 알도니", "en": "NH-Amundi Aldoni"},
+      "role": {"ko": "ESG 전문가 3인 대담", "en": "Discussion among three ESG specialists"},
+      "text": {
+        "ko": ["2026년 핵심 과제로 밸류업과 스튜어드십 코드를 꼽고 투자 전략 설명"],
+        "en": ["Named the Value-up programme and the stewardship code as the themes of 2026, and explained how to invest in them"]
+      },
       "links": [[{"ko": "대담 영상", "en": "Video (Korean)"}, "https://www.youtube.com/watch?v=-yUo2J9z-EQ&t=548s"]]
     },
     {
-      "date": "2025.08", "place": {"ko": "온라인", "en": "Online"},
-      "title": {"ko": "AIGCC 한국 워킹그룹", "en": "AIGCC Korea Working Group"}, "role": {"ko": "특강, 기후변화를 보는 국내 투자자의 시각과 대응", "en": "Guest lecture, on how Korean investors view climate change"},
-      "text": {"ko": "아시아 기후변화 투자자 그룹(AIGCC)의 회원 기관에 정부의 기후정책과 국내 기관투자자의 대응을 영어로 설명했습니다.", "en": "Briefed members of the Asia Investor Group on Climate Change on Korea’s climate policy and the response of domestic institutions."},
+      "date": "2025.08",
+      "place": {"ko": "온라인", "en": "Online"},
+      "title": {"ko": "AIGCC 한국 워킹그룹", "en": "AIGCC Korea Working Group"},
+      "role": {"ko": "특강, 기후변화를 보는 국내 투자자의 시각과 대응", "en": "Guest lecture, on how Korean investors view climate change"},
+      "text": {
+        "ko": ["아시아 기후변화 투자자 그룹(AIGCC) 회원 기관에 정부의 기후정책과 국내 기관투자자의 대응을 영어로 강연"],
+        "en": ["Briefed members of the Asia Investor Group on Climate Change on Korea’s climate policy and the response of domestic institutions"]
+      },
       "links": [[{"ko": "주최 기관", "en": "Organiser"}, "https://aigcc.net/"]]
     },
     {
-      "date": "2025.06", "place": {"ko": "서울", "en": "Seoul"},
-      "title": {"ko": "Build with AI 해커톤", "en": "Build with AI hackathon"}, "role": {"ko": "시제품 발표", "en": "Prototype demo"},
-      "text": {"ko": "Gemini와 n8n으로 시제품을 만들어 발표했습니다. 모두의연구소가 열고 구글과 ZER01NE이 후원했습니다.", "en": "Built and presented a prototype with Gemini and n8n. Hosted by Modulabs with support from Google and ZER01NE."},
+      "date": "2025.06",
+      "place": {"ko": "서울", "en": "Seoul"},
+      "title": {"ko": "Build with AI 해커톤", "en": "Build with AI hackathon"},
+      "role": {"ko": "시제품 발표", "en": "Prototype demo"},
+      "text": {
+        "ko": ["Gemini와 n8n으로 시제품 제작과 발표", "모두의연구소 주최, 구글과 ZER01NE 후원"],
+        "en": ["Built and presented a prototype with Gemini and n8n", "Hosted by Modulabs with support from Google and ZER01NE"]
+      },
       "links": [[{"ko": "참가 후기", "en": "My post (Korean)"}, "https://kr.linkedin.com/posts/marcoyou_zer01ne-activity-7342141445987778560-v9QO"]]
     }
   ],
   "press": [
-    {"topic": {"ko": "우선주", "en": "Preferred shares"}, "at": [
-      ["아시아경제", "2026.11", "https://core.asiae.co.kr/article/2026111015431631084"],
-      ["아시아경제", "2026.11", "https://core.asiae.co.kr/article/2026110610390776898"],
-      ["블로터", "2026.09", "https://www.bloter.net/news/articleView.html?idxno=673372"],
-      ["이코노미스트", "2026.09", "https://economist.co.kr/article/view/ecn202609080035"],
-      ["매일경제", "2026.08", "https://www.mk.co.kr/news/stock/12140554"],
-      ["뉴스토마토", "2026.08", "https://newstomato.com/ReadNews.aspx?no=1311960"],
-      ["아시아경제", "2026.02", "https://core.asiae.co.kr/article/2026021108164215542"],
-      ["MTN", "2026.01", "https://news.mtn.co.kr/news-detail/2026012716213588899"]
-    ]},
-    {"topic": {"ko": "자사주와 주주환원", "en": "Buybacks and shareholder returns"}, "at": [
-      ["헤럴드경제", "2026.12", "https://news.nate.com/view/20261208n35248"],
-      ["전자신문", "2026.11", "https://www.etnews.com/20261102000299"],
-      ["동행미디어 시대", "2026.06", "https://www.sidae.com/article/2026060515441683039"],
-      ["이투데이", "2026.03", "https://www.etoday.co.kr/news/view/2564171"],
-      ["한겨레", "2026.03", "https://www.hani.co.kr/arti/economy/economy_general/1248472.html"],
-      ["이투데이", "2026.03", "https://www.etoday.co.kr/news/view/2561775"],
-      ["헤럴드경제", "2026.03", "https://biz.heraldcorp.com/article/10684190"],
-      ["아시아경제", "2026.02", "https://core.asiae.co.kr/article/2026022708100243651"]
-    ]},
-    {"topic": {"ko": "배당소득 분리과세", "en": "Dividend tax reform"}, "at": [
-      ["이코노미스트", "2026.02", "https://economist.co.kr/article/view/ecn202602100083"],
-      ["알파경제", "2026.02", "https://kr.investing.com/news/stock-market-news/article-1821668"],
-      ["디지털타임스", "2026.02", "https://www.dt.co.kr/article/12044936"],
-      ["한경ESG", "2026.02", "https://www.hankyung.com/article/202601187322i"],
-      ["서울파이낸스", "2026.01", "https://www.seoulfn.com/news/articleView.html?idxno=619566"],
-      ["헤럴드경제", "2026.01", "https://biz.heraldcorp.com/article/10656831"],
-      ["헤럴드경제", "2026.01", "https://biz.heraldcorp.com/article/10657011"]
-    ]},
-    {"topic": {"ko": "중복상장과 지주사", "en": "Duplicate listings and holding companies"}, "at": [
-      ["한경머니", "2026.07", "https://magazine.hankyung.com/money/article/202606156640c"],
-      ["이투데이", "2026.04", "https://www.etoday.co.kr/news/view/2579934"],
-      ["비즈워치", "2026.04", "https://news.bizwatch.co.kr/article/market/2026/04/28/0028"],
-      ["매일경제", "2026.04", "https://www.mk.co.kr/news/stock/12014778"]
-    ]},
-    {"topic": {"ko": "기후 위험과 기업가치", "en": "Climate risk and company value"}, "at": [
-      ["아시아경제", "2026.10", "https://view.asiae.co.kr/article/2026102916373234808"],
-      ["아시아경제", "2026.10", "https://core.asiae.co.kr/article/2026102216365124285"],
-      ["ESG경제", "2026.10", "https://www.esgeconomy.com/news/articleView.html?idxno=17094"],
-      ["임팩트온", "2026.10", "https://www.impacton.net/news/articleView.html?idxno=30403"]
-    ]},
-    {"topic": {"ko": "상법 개정과 주주총회", "en": "Company law reform and AGMs"}, "at": [
-      ["노컷뉴스", "2026.03", "https://news.nate.com/view/20260321n01147"],
-      ["한국경제", "2026.03", "https://www.hankyung.com/article/2026031929056"],
-      ["동행미디어 시대", "2026.03", "https://www.sidae.com/article/2026031909354934857"]
-    ]},
-    {"topic": {"ko": "주가누르기 방지법", "en": "Suppressed share prices bill"}, "at": [
-      ["아시아경제", "2026.08", "https://core.asiae.co.kr/article/2026081009074809788"],
-      ["아시아경제", "2026.08", "https://core.asiae.co.kr/article/2026080700072665674"],
-      ["한국금융경제신문", "2026.08", "https://www.kfenews.co.kr/news/articleView.html?idxno=662010"]
-    ]}
+    {
+      "topic": {"ko": "우선주", "en": "Preferred shares"},
+      "at": [
+        ["아시아경제", "2026.11", "https://core.asiae.co.kr/article/2026111015431631084"],
+        ["아시아경제", "2026.11", "https://core.asiae.co.kr/article/2026110610390776898"],
+        ["블로터", "2026.09", "https://www.bloter.net/news/articleView.html?idxno=673372"],
+        ["이코노미스트", "2026.09", "https://economist.co.kr/article/view/ecn202609080035"],
+        ["매일경제", "2026.08", "https://www.mk.co.kr/news/stock/12140554"],
+        ["뉴스토마토", "2026.08", "https://newstomato.com/ReadNews.aspx?no=1311960"],
+        ["아시아경제", "2026.02", "https://core.asiae.co.kr/article/2026021108164215542"],
+        ["MTN", "2026.01", "https://news.mtn.co.kr/news-detail/2026012716213588899"]
+      ]
+    },
+    {
+      "topic": {"ko": "자사주와 주주환원", "en": "Buybacks and shareholder returns"},
+      "at": [
+        ["헤럴드경제", "2026.12", "https://news.nate.com/view/20261208n35248"],
+        ["전자신문", "2026.11", "https://www.etnews.com/20261102000299"],
+        ["동행미디어 시대", "2026.06", "https://www.sidae.com/article/2026060515441683039"],
+        ["이투데이", "2026.03", "https://www.etoday.co.kr/news/view/2564171"],
+        ["한겨레", "2026.03", "https://www.hani.co.kr/arti/economy/economy_general/1248472.html"],
+        ["이투데이", "2026.03", "https://www.etoday.co.kr/news/view/2561775"],
+        ["헤럴드경제", "2026.03", "https://biz.heraldcorp.com/article/10684190"],
+        ["아시아경제", "2026.02", "https://core.asiae.co.kr/article/2026022708100243651"]
+      ]
+    },
+    {
+      "topic": {"ko": "배당소득 분리과세", "en": "Dividend tax reform"},
+      "at": [
+        ["이코노미스트", "2026.02", "https://economist.co.kr/article/view/ecn202602100083"],
+        ["알파경제", "2026.02", "https://kr.investing.com/news/stock-market-news/article-1821668"],
+        ["디지털타임스", "2026.02", "https://www.dt.co.kr/article/12044936"],
+        ["한경ESG", "2026.02", "https://www.hankyung.com/article/202601187322i"],
+        ["서울파이낸스", "2026.01", "https://www.seoulfn.com/news/articleView.html?idxno=619566"],
+        ["헤럴드경제", "2026.01", "https://biz.heraldcorp.com/article/10656831"],
+        ["헤럴드경제", "2026.01", "https://biz.heraldcorp.com/article/10657011"]
+      ]
+    },
+    {
+      "topic": {"ko": "중복상장과 지주사", "en": "Duplicate listings and holding companies"},
+      "at": [
+        ["한경머니", "2026.07", "https://magazine.hankyung.com/money/article/202606156640c"],
+        ["이투데이", "2026.04", "https://www.etoday.co.kr/news/view/2579934"],
+        ["비즈워치", "2026.04", "https://news.bizwatch.co.kr/article/market/2026/04/28/0028"],
+        ["매일경제", "2026.04", "https://www.mk.co.kr/news/stock/12014778"]
+      ]
+    },
+    {
+      "topic": {"ko": "기후 위험과 기업가치", "en": "Climate risk and company value"},
+      "at": [
+        ["아시아경제", "2026.10", "https://view.asiae.co.kr/article/2026102916373234808"],
+        ["아시아경제", "2026.10", "https://core.asiae.co.kr/article/2026102216365124285"],
+        ["ESG경제", "2026.10", "https://www.esgeconomy.com/news/articleView.html?idxno=17094"],
+        ["임팩트온", "2026.10", "https://www.impacton.net/news/articleView.html?idxno=30403"]
+      ]
+    },
+    {
+      "topic": {"ko": "상법 개정과 주주총회", "en": "Company law reform and AGMs"},
+      "at": [
+        ["노컷뉴스", "2026.03", "https://news.nate.com/view/20260321n01147"],
+        ["한국경제", "2026.03", "https://www.hankyung.com/article/2026031929056"],
+        ["동행미디어 시대", "2026.03", "https://www.sidae.com/article/2026031909354934857"]
+      ]
+    },
+    {
+      "topic": {"ko": "주가누르기 방지법", "en": "Suppressed share prices bill"},
+      "at": [
+        ["아시아경제", "2026.08", "https://core.asiae.co.kr/article/2026081009074809788"],
+        ["아시아경제", "2026.08", "https://core.asiae.co.kr/article/2026080700072665674"],
+        ["한국금융경제신문", "2026.08", "https://www.kfenews.co.kr/news/articleView.html?idxno=662010"]
+      ]
+    }
   ],
   "outlets": {
-    "아시아경제": "Asia Business Daily", "블로터": "Bloter", "이코노미스트": "Economist Korea", "매일경제": "Maeil Business", "뉴스토마토": "News Tomato", "MTN": "MTN",
-    "헤럴드경제": "Herald Business", "전자신문": "ETNews", "동행미디어 시대": "Sidae", "이투데이": "eToday", "한겨레": "Hankyoreh", "알파경제": "Alphabiz", "디지털타임스": "Digital Times",
-    "한경ESG": "Hankyung ESG", "서울파이낸스": "Seoul Finance", "한경머니": "Hankyung Money", "비즈워치": "BizWatch", "ESG경제": "ESG Economy", "임팩트온": "Impact On",
-    "노컷뉴스": "NoCut News", "한국경제": "Korea Economic Daily", "한국금융경제신문": "Korea Financial Economy News"
+    "아시아경제": "Asia Business Daily",
+    "블로터": "Bloter",
+    "이코노미스트": "Economist Korea",
+    "매일경제": "Maeil Business",
+    "뉴스토마토": "News Tomato",
+    "MTN": "MTN",
+    "헤럴드경제": "Herald Business",
+    "전자신문": "ETNews",
+    "동행미디어 시대": "Sidae",
+    "이투데이": "eToday",
+    "한겨레": "Hankyoreh",
+    "알파경제": "Alphabiz",
+    "디지털타임스": "Digital Times",
+    "한경ESG": "Hankyung ESG",
+    "서울파이낸스": "Seoul Finance",
+    "한경머니": "Hankyung Money",
+    "비즈워치": "BizWatch",
+    "ESG경제": "ESG Economy",
+    "임팩트온": "Impact On",
+    "노컷뉴스": "NoCut News",
+    "한국경제": "Korea Economic Daily",
+    "한국금융경제신문": "Korea Financial Economy News"
   },
   "reports": [
     {
-      "date": "2026.11", "url": "https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156",
-      "title": "Agentic Quant", "note": {"ko": "AI로 발굴하는 수출의 알파", "en": "Finding alpha in exports with AI"}
+      "date": "2026.11",
+      "url": "https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156",
+      "title": "Agentic Quant",
+      "note": {"ko": "AI로 발굴하는 수출의 알파", "en": "Finding alpha in exports with AI"}
     },
     {
-      "date": "2026.09", "url": "https://securities.miraeasset.com/bbs/board/message/view.do?categoryId=1539&messageId=2342419",
+      "date": "2026.09",
+      "url": "https://securities.miraeasset.com/bbs/board/message/view.do?categoryId=1539&messageId=2342419",
       "title": {"ko": "기후변화발 전력시장 충격", "en": "Climate shocks in the power market"},
       "note": {"ko": "드러나는 투자기회", "en": "Where the investment opportunities emerge"}
     },
     {
-      "date": "2026.08", "url": {"ko": "https://t.me/eqmirae/3160", "en": "https://securities.miraeasset.com/bbs/download/2146917.pdf?attachmentId=2146917"},
+      "date": "2026.08",
+      "url": {"ko": "https://t.me/eqmirae/3160", "en": "https://securities.miraeasset.com/bbs/download/2146917.pdf?attachmentId=2146917"},
       "title": {"ko": "주주환원은 시간의 함수", "en": "Shareholder returns are a long-term story"},
       "note": {"ko": "애플 사례로 본 자사주 매입의 누적 효과, 공저", "en": "How buybacks add up, the case of Apple. Joint report"}
     },
     {
-      "date": "2026.08", "url": "https://t.me/eqmirae/3126",
+      "date": "2026.08",
+      "url": "https://t.me/eqmirae/3126",
       "title": {"ko": "주가누르기 방지법, 무엇이 달라졌나", "en": "The bill against suppressed share prices"},
       "note": {"ko": "의원안과 세제개편안의 적용 대상 비교", "en": "Which companies fall under each of the two proposals"}
     },
     {
-      "date": "2026.06", "url": {"ko": "/projects/open-proxy/#report", "en": "/en/projects/open-proxy/#report"},
-      "title": "ESG × AI", "note": {"ko": "기업분석, AI가 도와드릴게요", "en": "Using AI for company analysis"}
+      "date": "2026.06",
+      "url": {"ko": "/projects/open-proxy/#report", "en": "/en/projects/open-proxy/#report"},
+      "title": "ESG × AI",
+      "note": {"ko": "기업분석, AI가 도와드릴게요", "en": "Using AI for company analysis"}
     },
     {
-      "date": "2026.05", "url": "https://securities.miraeasset.com/bbs/download/2144873.pdf?attachmentId=2144873",
+      "date": "2026.05",
+      "url": "https://securities.miraeasset.com/bbs/download/2144873.pdf?attachmentId=2144873",
       "title": {"ko": "멀티플 탈출", "en": "Escape from low multiples"},
       "note": {"ko": "코스피 적정 PBR과 PER 시나리오", "en": "Fair price-to-book and P/E scenarios for the KOSPI"}
     },
     {
-      "date": "2026.03", "url": "https://t.me/eqmirae/2884",
+      "date": "2026.03",
+      "url": "https://t.me/eqmirae/2884",
       "title": {"ko": "중복상장, 9%가 26% 소유", "en": "Duplicate listings, 9% owns 26%"},
       "note": {"ko": "그러나 74% 지배, 지주사 할인의 원인", "en": "Yet controls 74%, and why holding companies trade at a discount"}
     },
     {
-      "date": "2026.03", "url": "https://securities.miraeasset.com/bbs/board/message/view.do?categoryId=1535&messageId=2338650",
+      "date": "2026.03",
+      "url": "https://securities.miraeasset.com/bbs/board/message/view.do?categoryId=1535&messageId=2338650",
       "title": {"ko": "2026 상장사 주총 방어 전략 시나리오", "en": "Defence scenarios for the 2026 AGMs"},
       "note": {"ko": "상법 개정에 따른 정관과 이사 선임", "en": "Charters and director elections under the revised law"}
     },
     {
-      "date": "2026.02", "url": "https://t.me/eqmirae/2803",
+      "date": "2026.02",
+      "url": "https://t.me/eqmirae/2803",
       "title": {"ko": "3차 상법개정안 통과", "en": "The third company law reform"},
       "note": {"ko": "자사주 완전 리셋 가시권", "en": "A full reset of treasury shares in sight"}
     },
     {
-      "date": "2026.02", "url": "https://t.me/eqmirae/2774",
+      "date": "2026.02",
+      "url": "https://t.me/eqmirae/2774",
       "title": {"ko": "FY25 고배당기업 리스트", "en": "High-dividend companies of FY25"},
       "note": {"ko": "배당소득 분리과세 중간점검", "en": "Interim check on the dividend tax reform"}
     },
     {
-      "date": "2026.02", "url": "https://t.me/eqmirae/2768",
+      "date": "2026.02",
+      "url": "https://t.me/eqmirae/2768",
       "title": {"ko": "저평가 우선주 투자기회", "en": "Undervalued preferred shares"},
       "note": {"ko": "가짜를 조심하라", "en": "Telling the real ones from the fakes"}
     },
     {
-      "date": "2026.01", "url": "https://t.me/eqmirae/2694",
+      "date": "2026.01",
+      "url": "https://t.me/eqmirae/2694",
       "title": {"ko": "배당소득 분리과세", "en": "Dividend tax reform"},
       "note": {"ko": "대형주가 결국 대세", "en": "Why large caps benefit most"}
     },
     {
-      "date": "2025.12", "url": "https://t.me/eqmirae/2674",
+      "date": "2025.12",
+      "url": "https://t.me/eqmirae/2674",
       "title": {"ko": "미래 ESG 레이팅 Preview", "en": "Mirae ESG Rating, a preview"},
       "note": {"ko": "리서치센터의 자체 ESG 평가 체계", "en": "The research centre’s own rating system"}
     },
     {
-      "date": "2025.11", "url": "https://securities.miraeasset.com/bbs/download/2139829.pdf?attachmentId=2139829",
+      "date": "2025.11",
+      "url": "https://securities.miraeasset.com/bbs/download/2139829.pdf?attachmentId=2139829",
       "title": {"ko": "거버넌스 퀀트투자 방법론", "en": "Quantitative investing with governance data"},
       "note": {"ko": "비재무정보 시대의 도래", "en": "Governance risk and the cost of equity"}
     },
     {
-      "date": "2025.02", "url": "https://t.me/miraebond/1740",
+      "date": "2025.02",
+      "url": "https://t.me/miraebond/1740",
       "title": {"ko": "거버넌스 α 인베스팅", "en": "Governance alpha investing"},
       "note": {"ko": "신뢰자본의 차이", "en": "How governance quality moves price-to-book"}
     },
     {
-      "date": "2024.12", "url": "https://t.me/eqmirae/1859",
+      "date": "2024.12",
+      "url": "https://t.me/eqmirae/1859",
       "title": {"ko": "ESG는 자본비용이다", "en": "ESG is the cost of capital"},
       "note": {"ko": "ESG 성과와 자기자본비용의 관계", "en": "ESG performance and the cost of equity"}
     }
   ],
   "papers": [
     {
-      "date": "2026.11", "url": "https://doi.org/10.17256/jer.2026.31.3.002",
+      "date": "2026.11",
+      "url": "https://doi.org/10.17256/jer.2026.31.3.002",
       "title": "Valuation of ESG risk",
       "note": {"ko": "한국 시장 애널리스트 전망의 실증, 공저. Journal of Economic Research 31(3)", "en": "Evidence from analysts’ forecasts in Korea, joint paper. Journal of Economic Research 31(3)"}
     },
     {
-      "date": "2026.06", "url": "https://www.hankyung.com/article/202605208429G",
+      "date": "2026.06",
+      "url": "https://www.hankyung.com/article/202605208429G",
       "title": {"ko": "기관투자자의 ESG 공시 활용", "en": "How institutional investors use ESG disclosure"},
       "note": {"ko": "한경ESG 기고", "en": "Column in Hankyung ESG magazine"}
     },
     {
-      "date": "2025.03", "url": "https://doi.org/10.1016/b978-0-443-24736-1.00004-9",
+      "date": "2025.03",
+      "url": "https://doi.org/10.1016/b978-0-443-24736-1.00004-9",
       "title": "State-backed structured finance",
       "note": {"ko": "탄소중립 재원의 민간자본 조달, 제1저자. Elsevier 단행본 4장", "en": "Raising private capital for net zero, first author. Chapter 4 of an Elsevier book"}
     }
