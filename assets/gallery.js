@@ -197,7 +197,7 @@ for(const c of document.querySelectorAll(".cs")){
       const aliases={
         "automotive-hyundai-ioniq5":"car","automotive-tesla-model-s":"car","automotive-tesla-model-y":"car",ev:"car",
         "space-starship":"starship","ai-dgx-spark":"spark","ai-mac-studio":"mac",studio:"mac",
-        "lng-carrier":"lng","lng-membrane":"lng","electronics-phone":"phone"
+        "lng-samsung-174k":"lng","lng-carrier":"lng","lng-membrane":"lng","electronics-phone":"phone"
       };
       const slug=(frag.match(/^(?:sage\/|product\/)?([\w-]+)(?:\/|\?|$)/i)?.[1]||"").toLowerCase();
       for(const key of [slug,q.get("product")]){
