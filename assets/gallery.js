@@ -221,6 +221,23 @@ for(const c of document.querySelectorAll(".cs")){
   let seen=false;const all=()=>c.getAnimations({subtree:true}),hold=()=>{if(!seen)for(const a of all()){a.pause();a.currentTime=0}};
   hold();c.addEventListener("animationstart",hold);
   new IntersectionObserver((l,o)=>{if(!l.some(x=>x.isIntersecting))return;seen=true;o.disconnect();for(const a of all())a.play()},{threshold:.6}).observe(c.querySelector(".pl"))}
+// 채팅: 첫 질문은 눈앞에 오면 저절로 흐른다. 다음 질문은 입력칸에 한 글자씩 적히고, 누르면 말풍선이 되어 올라가 답이 이어진다.
+// 그림을 다 받을 때까지는 도구가 조회하는 모습으로 기다린다. 나타나는 움직임은 gallery.css 에 있다
+for(const box of document.querySelectorAll(".cw")){
+  const turns=[...box.querySelectorAll(".tn")],pen=box.querySelector(".cm"),[typed,rest]=pen.querySelectorAll("b,i"),send=pen.querySelector("button"),end=box.querySelector(".ce");
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches,wait=ms=>new Promise(r=>setTimeout(r,still?0:ms)),words=t=>t.querySelector(".q").textContent;
+  // 이 너비와 밝기에서 보이는 그림만 미리 받는다
+  const load=t=>Promise.all([...t.querySelectorAll(".wg img")].filter(i=>getComputedStyle(i).display!=="none").map(i=>{i.loading="eager";return i.decode().catch(()=>{})}));
+  let at=0,watch,pass=0;
+  const type=text=>{const mine=++pass,start=performance.now(),pace=Math.min(30,1100/text.length),step=now=>{if(mine!==pass)return;const n=Math.max(0,Math.min(text.length,Math.ceil((now-start)/pace)));typed.textContent=text.slice(0,n);rest.textContent=text.slice(n);if(n<text.length)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const offer=()=>{const t=turns[at];pen.hidden=!t;end.hidden=!!t;if(!t)return;const text=words(t);send.setAttribute("aria-label",`${pen.dataset.send}: ${text}`);typed.textContent=still?text:"";rest.textContent=still?"":text;pen.classList.remove("off");load(t);
+    if(!still){watch=new IntersectionObserver((l,o)=>{if(l.some(x=>x.isIntersecting)){o.disconnect();type(text)}},{threshold:.9});watch.observe(pen)}};
+  const ask=async keys=>{const t=turns[at];if(!t||at&&pen.classList.contains("off"))return;at++;pass++;watch?.disconnect();pen.classList.add("off");t.classList.add("in");
+    if(at>1){if(keys)t.focus({preventScroll:true});t.scrollIntoView({block:"start",behavior:still?"auto":"smooth"})}
+    await Promise.all([wait(1350),Promise.race([load(t),wait(6000)])]);t.classList.add("ok");await wait(1500);offer()};
+  pen.classList.add("off");pen.addEventListener("click",e=>ask(!e.detail));
+  if(still)ask();else new IntersectionObserver((l,o)=>{if(l.some(x=>x.isIntersecting)){o.disconnect();ask()}},{rootMargin:"0px 0px -14% 0px"}).observe(turns[0].querySelector(".wk"));
+}
 // 프로젝트 안에서 고른 항목을 주소와 언어 전환 링크에 함께 반영한다.
 (()=>{
   const one=s=>document.querySelector(s),link=one(".end a[hreflang]");
