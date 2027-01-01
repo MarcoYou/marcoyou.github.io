@@ -2,6 +2,14 @@
   const doc=document.documentElement;
   doc.classList.add("js");
   try{if(localStorage.getItem("marco-portfolio-theme")==="dark")doc.dataset.theme="dark"}catch{}
+  // 프로젝트 사이에서만 책장 넘김의 방향을 이어받는다.
+  if(doc.dataset.view!=="project")addEventListener("pagereveal",({viewTransition})=>{
+    try{sessionStorage.removeItem("marco-portfolio-from")}catch{}
+    // 홈이 다시 보이는 순간부터 카드가 터치를 받도록 전환 화면을 걷어 낸다.
+    if(doc.dataset.view!=="home"||!viewTransition)return;
+    viewTransition.ready.catch(e=>{if(e.name!=="AbortError")throw e});
+    viewTransition.skipTransition();
+  });
   if(doc.dataset.view!=="home")return;
   const paths={openproxy:"projects/open-proxy/",trade:"projects/world-export/",widgets:"projects/market-calendar/",films:"projects/industry-in-a-minute/",design:"projects/industry-dive/",about:"about/"};
   function route(){
