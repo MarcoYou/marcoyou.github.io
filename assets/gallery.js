@@ -30,49 +30,51 @@ for(const img of document.querySelectorAll(".v img")){
   if(img.complete&&img.naturalWidth)loaded();
   else img.addEventListener("load",loaded,{once:true});
 }
-// 첫 화면의 그림은 일부러 머물 때만 색이 뒤집히며 한 번 움직인다.
-// 마우스는 칸 위에서 멈추거나 느려질 때, 손가락은 잠시 누르고 있거나 가볍게 누를 때 반응한다. 지나가는 마우스와 스크롤에는 반응하지 않는다.
+// 첫 화면의 그림은 일부러 머물 때만 색이 뒤집히며 한 번 움직인다. 저절로 움직이지 않고, 지나가는 마우스와 스크롤에는 반응하지 않는다.
+// 마우스는 칸 위에서 멈추거나 느려질 때 움직이고, 누르면 바로 연다.
+// 손가락은 대고 있는 동안 제 빠르기로 움직인다. 떼면 움직임의 요점(gallery.css 의 --show)까지 보여 준 뒤 연다.
+// 가볍게 누르면 그 요점까지 빨리 감고, 그사이에 한 번 더 누르면 바로 연다. 손가락이 미끄러지면 열지 않는다.
 (()=>{
   const cards=[...document.querySelectorAll("a.i")];
   if(!cards.length)return;
   const motion=matchMedia("(prefers-reduced-motion:reduce)");
   const REST=120,NEAR=24,LATEST=400; // 마우스: 24px 안에서 0.12초 머물거나, 칸에 들어온 지 0.4초가 되면
-  const HOLD=150;                    // 손가락: 0.15초 누르고 있으면
-  const FIRST=130;                   // 가볍게 누르면 첫 장면을 이만큼 보이고 연다
-  let navigation,press,waiting;
-  function cancel(){
-    clearTimeout(navigation);
+  const HOLD=150;                    // 손가락: 0.15초 대고 있으면. 스크롤은 그 전에 시작된다
+  const TAP=800;                     // 가볍게 눌러도 움직임을 이만큼은 보여 준다. 이미 그만큼 대고 있었으면 떼는 대로 연다
+  const SLIP=14;                     // 손가락이 이보다 멀리서 떨어지면 누른 것이 아니다
+  let waiting,press,opening,again;   // 움직이기를 기다리는 중, 지금 댄 손가락, 곧 열 칸, 방금 열려던 칸
+  function stop(){
     clearTimeout(waiting);
-    press=null;
+    clearTimeout(opening?.timer);
+    const was=opening||press;
+    press=opening=null;
+    return was;
   }
-  addEventListener("pointerdown",cancel,true);
-  addEventListener("keydown",cancel);
-  addEventListener("popstate",cancel);
-  addEventListener("pagehide",cancel);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancel()});
+  addEventListener("pointerdown",e=>{
+    const was=stop();
+    again=was?.a;
+    if(was&&!was.a.contains(e.target))was.reset();
+  },true);
+  for(const type of ["keydown","popstate","pagehide"])addEventListener(type,()=>stop()?.reset());
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()?.reset()});
   for(const a of cards){
     const art=a.querySelector(".mo");
-    let playing,serial=0,from,since;
+    const moves=()=>art.getAnimations({subtree:true}).filter(x=>x.animationName);
+    let playing,began,from,since;
     const play=()=>{
-      if(!art||motion.matches)return;
-      if(playing)return playing;
+      if(!art||motion.matches||playing)return;
       art.classList.add("plays");
-      const frames=art.getAnimations({subtree:true}).filter(x=>x.animationName);
-      const done=Promise.allSettled(frames.map(x=>x.finished));
-      playing=done;
+      began=performance.now();
+      const done=playing=Promise.allSettled(moves().map(x=>x.finished));
       done.then(()=>{if(playing===done){playing=null;art.classList.remove("plays")}});
-      return done;
     };
     const start=()=>{
-      serial++;
       from=null;
       a.classList.add("on");
-      return play();
+      play();
     };
     const reset=()=>{
-      serial++;
-      from=null;
-      playing=null;
+      from=playing=null;
       a.classList.remove("on");
       art?.classList.remove("plays");
     };
@@ -93,55 +95,149 @@ for(const img of document.querySelectorAll(".v img")){
       a.classList.remove("on");
     });
     a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))play()});
-    const touch=async mine=>{
-      mine.shown=performance.now();
-      const done=start(),n=serial;
-      await Promise.all([done,new Promise(r=>setTimeout(r,300))]);
-      if(serial===n)a.classList.remove("on");
-    };
     a.addEventListener("pointerdown",e=>{
-      if(e.pointerType==="mouse"||e.button!==0)return;
-      const mine=press={a,start:performance.now()};
-      waiting=setTimeout(touch,HOLD,mine);
+      if(e.pointerType==="mouse"||e.button!==0||!e.isPrimary)return;
+      press={a,reset,id:e.pointerId,x:e.clientX,y:e.clientY,again:again===a};
+      if(!playing)waiting=setTimeout(start,HOLD);
     });
-    // 스크롤이 시작되면 멈춘다
-    a.addEventListener("pointercancel",()=>{cancel();reset()});
-    addEventListener("pagehide",reset);
-    a.addEventListener("click",e=>{
-      if(press?.a!==a){
-        // 두 번의 터치가 함께 처리돼 앞선 클릭이 늦게 도착해도 마지막 카드를 연다.
-        if(press&&e.pointerType==="touch"&&performance.now()-press.start<FIRST)e.preventDefault();
-        return;
-      }
+    // 스크롤이 시작되면 처음 모습으로 돌아간다
+    a.addEventListener("pointercancel",()=>{if(press?.a===a)stop();reset()});
+    a.addEventListener("pointerup",e=>{
       const mine=press;
-      clearTimeout(waiting);
-      if(!mine.shown)touch(mine);
-      const remaining=FIRST-(performance.now()-mine.shown);
-      cancel();
-      if(remaining<=0||motion.matches||e.defaultPrevented||e.detail===0||
-        e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||
-        a.target||a.hasAttribute("download")||a.origin!==location.origin)return;
-      // 가볍게 누른 경우에만 첫 장면이 그려질 만큼 기다린다.
-      e.preventDefault();
-      const url=a.href,source=location.href;
-      navigation=setTimeout(()=>{
-        if(a.isConnected&&a.href===url&&source===location.href&&!document.hidden)location.assign(url);
-      },remaining);
+      if(mine?.a!==a||mine.id!==e.pointerId)return;
+      stop();
+      if(Math.hypot(e.clientX-mine.x,e.clientY-mine.y)>SLIP)return reset();
+      if(!a.classList.contains("on"))start();
+      const shown=performance.now()-began,left=playing&&!mine.again?1000*getComputedStyle(art).getPropertyValue("--show")-shown:0;
+      const wait=Math.max(0,Math.min(TAP-shown,left));
+      if(wait&&left>wait)for(const x of moves())x.updatePlaybackRate(Math.min(3,left/wait));
+      opening={a,reset,timer:setTimeout(()=>{if(a.isConnected&&!document.hidden)location.assign(a.href)},wait)};
     });
+    // 손가락을 뗄 때 이미 열기로 했으므로 뒤따라오는 클릭은 쓰지 않는다. 마우스와 키보드의 클릭은 그대로 연다
+    a.addEventListener("click",e=>{if(opening?.a===a)e.preventDefault()});
+    // 길게 눌러도 메뉴가 움직임을 가리지 않게 한다
+    a.addEventListener("contextmenu",e=>{if(press?.a===a)e.preventDefault()});
   }
 })();
+// 공정 라인: 영상을 한 편 넘기면 칩도 다음 공정으로 간다. 손으로 민 만큼 --p 가 바뀌고, 칩의 모양은 gallery.css 가 그 값으로 정한다
+function processLine(line,chosen){
+  const strip=line.querySelector(".fs"),cards=[...strip.children],items=cards.map(c=>c.querySelector("input"));
+  const [before,after]=line.querySelectorAll(".lp button");
+  const films=cards.map(c=>c.querySelector("video")),names=cards.map(c=>c.querySelector(".sn b").textContent);
+  const still=matchMedia("(prefers-reduced-motion:reduce)");
+  const step=()=>cards[1].getBoundingClientRect().left-cards[0].getBoundingClientRect().left||1;
+  let now=-1,visible=false,width,pace,timer;
+  // 지금 편과 다음 편만 받아 둔다. 움직임을 줄인 화면에서는 누를 때 받는다
+  const ready=()=>{if(visible&&!still.matches)for(const v of [films[now],films[now+1]])if(v)v.preload="auto"};
+  function play(){
+    films.forEach((v,i)=>{
+      if(i!==now||!visible)v.pause();
+      else if(!still.matches&&!v.dataset.held)v.play().catch(()=>{});
+    });
+  }
+  function turn(i){
+    if(i===now)return;
+    now=i;
+    cards.forEach((c,k)=>c.classList.toggle("on",k===i));
+    for(const [b,k] of [[before,i-1],[after,i+1]]){
+      b.setAttribute("aria-disabled",!names[k]);
+      if(names[k])b.querySelector("span").textContent=names[k];
+    }
+    // 새 공정의 영상은 처음부터 보인다
+    delete films[i].dataset.held;
+    if(films[i].readyState)films[i].currentTime=0;
+    ready();play();
+  }
+  function show(){
+    let at=Math.max(0,Math.min(cards.length-1,strip.scrollLeft/step()));
+    if(Math.abs(at-Math.round(at))<.01)at=Math.round(at); // 멈춘 자리의 반올림 차이
+    line.style.setProperty("--p",at.toFixed(3));
+    turn(Math.round(at));
+  }
+  // 휠과 터치패드로 아무리 세게 밀어도 한 편만 넘어간다: 멈출 수 있는 자리를 지금 편과 그 앞뒤로만 둔다
+  const allow=i=>cards.forEach((c,k)=>c.classList.toggle("far",Math.abs(k-i)>1));
+  let drag=null,frame=0,goal=0; // 손가락, 미끄러지는 중인 그림, 향하고 있는 편
+  const halt=()=>{cancelAnimationFrame(frame);frame=0};
+  const go=(i,smooth=true)=>{
+    halt();allow(goal=i);
+    const from=strip.scrollLeft,far=i*step()-from;
+    if(!smooth||still.matches||Math.abs(far)<1){strip.classList.remove("held");strip.scrollTo({left:from+far,behavior:"instant"});show();return sync()}
+    // 민 거리가 길수록 조금 더 오래, 끝에서 느려지며 멈춘다
+    const start=performance.now(),length=Math.min(460,220+Math.abs(far)*.6);
+    strip.classList.add("held");
+    const slide=t=>{
+      const k=Math.max(0,Math.min(1,(t-start)/length));
+      strip.scrollLeft=from+far*(1-(1-k)**3);
+      if(k<1)frame=requestAnimationFrame(slide);
+      else{frame=0;strip.classList.remove("held");show();sync()}
+    };
+    frame=requestAnimationFrame(slide);
+  };
+  const sync=()=>{if(now<0||drag?.moved||frame)return;allow(goal=now);if(!items[now].checked){items[now].checked=true;chosen(items[now])}};
+  // 손가락: 영상이 손을 그대로 따라오고, 놓으면 민 쪽으로 딱 한 편 넘어간다. 위아래로 밀면 쪽이 움직인다
+  strip.addEventListener("pointerdown",e=>{
+    if(e.pointerType==="mouse"||!e.isPrimary)return;
+    halt();drag={id:e.pointerId,x:e.clientX,left:strip.scrollLeft,at:performance.now(),moved:false};
+  });
+  strip.addEventListener("pointermove",e=>{
+    if(e.pointerId!==drag?.id)return;
+    const x=e.clientX-drag.x;
+    if(!drag.moved){if(Math.abs(x)<6)return;drag.moved=true;strip.setPointerCapture(e.pointerId);strip.classList.add("held")}
+    strip.scrollLeft=Math.max((goal-1)*step(),Math.min((goal+1)*step(),drag.left-x));
+  });
+  const drop=e=>{
+    if(e.pointerId!==drag?.id)return;
+    const {moved,x,at}=drag,far=e.clientX-x,quick=Math.abs(far)/(performance.now()-at)>.35;drag=null;
+    if(!moved){
+      // 옆 편을 누르면 그 편으로 간다. 미끄러지던 것을 손가락으로 세웠으면 마저 보낸다
+      const side=e.type==="pointerup"&&performance.now()-at<500?cards.findIndex(c=>c.querySelector(".mv").contains(e.target)):-1;
+      if(side>=0&&side!==goal)go(side);else if(strip.classList.contains("held"))go(goal);
+      return;
+    }
+    const next=e.type==="pointerup"&&(Math.abs(far)>=24||quick)?goal-Math.sign(far):goal;
+    go(Math.max(0,Math.min(cards.length-1,next)));
+  };
+  strip.addEventListener("pointerup",drop);strip.addEventListener("pointercancel",drop);
+  const restore=()=>{width=strip.clientWidth;pace=step();go(Math.max(0,items.findIndex(x=>x.checked)),false);show()};
+  strip.addEventListener("scroll",()=>{requestAnimationFrame(show);clearTimeout(timer);timer=setTimeout(sync,120)},{passive:true});
+  items.forEach((x,i)=>x.addEventListener("change",()=>go(i)));
+  cards.forEach((c,i)=>c.querySelector(".mv").addEventListener("click",()=>{if(i!==now)go(i)}));
+  for(const b of [before,after])b.addEventListener("click",()=>{if(b.getAttribute("aria-disabled")!=="true")go(now+ +b.dataset.go)});
+  new IntersectionObserver(l=>{visible=l.at(-1).isIntersecting;ready();play()},{threshold:.25}).observe(strip);
+  restore();
+  // 창의 높이만 바뀌어도 영상의 크기가 달라지므로, 보던 공정을 다시 가운데에 놓는다
+  return {restore,sync,resize:()=>{if(strip.clientWidth!==width||Math.abs(step()-pace)>.5)restore()}};
+}
+
 // 영상은 화면에 들어오면 돌고 나가면 멈춘다. 누르면 멈추거나 다시 돈다
 (()=>{
   const all=[...document.querySelectorAll(".mv")];if(!all.length)return;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
   const see=new IntersectionObserver(list=>{for(const x of list){const v=x.target.firstElementChild;if(x.isIntersecting&&!still&&!v.dataset.held)v.play().catch(()=>{});else if(!x.isIntersecting)v.pause()}},{threshold:.35});
   // 멈춰 있으면 재생 표시를 띄우고, 읽어 주는 이름도 누르면 일어날 일로 바꾼다
-  for(const b of all){const v=b.firstElementChild,name=()=>{b.classList.toggle("off",v.paused);b.setAttribute("aria-label",`${b.dataset.name}, ${v.paused?b.dataset.play:b.dataset.stop}`)};v.addEventListener("play",name);v.addEventListener("pause",name);see.observe(b);b.addEventListener("click",()=>{const v=b.firstElementChild;if(v.paused){delete v.dataset.held;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}})}
+  for(const b of all){const v=b.firstElementChild,name=()=>{b.classList.toggle("off",v.paused);b.setAttribute("aria-label",`${b.dataset.name}, ${v.paused?b.dataset.play:b.dataset.stop}`)};v.addEventListener("play",name);v.addEventListener("pause",name);if(!b.closest(".ln"))see.observe(b);b.addEventListener("click",()=>{const v=b.firstElementChild;if(b.closest(".f:not(.on)"))return;if(v.paused){delete v.dataset.held;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}})}
 })();
 // 수출과 매출 차트: 펼쳐진 채로 나타나 접혀 합쳐지는 움직임은 gallery.css 에 있다. 아직 눈앞에 없으면 처음 자리에서 기다렸다가, 들어올 때 움직인다
 for(const c of document.querySelectorAll(".cs")){
   let seen=false;const all=()=>c.getAnimations({subtree:true}),hold=()=>{if(!seen)for(const a of all()){a.pause();a.currentTime=0}};
   hold();c.addEventListener("animationstart",hold);
   new IntersectionObserver((l,o)=>{if(!l.some(x=>x.isIntersecting))return;seen=true;o.disconnect();for(const a of all())a.play()},{threshold:.6}).observe(c.querySelector(".pl"))}
+// 채팅: 첫 질문은 눈앞에 오면 저절로 흐른다. 다음 질문은 입력칸에 한 글자씩 적히고, 누르면 말풍선이 되어 올라가 답이 이어진다.
+// 그림을 다 받을 때까지는 도구가 조회하는 모습으로 기다린다. 나타나는 움직임은 gallery.css 에 있다
+for(const box of document.querySelectorAll(".cw")){
+  const turns=[...box.querySelectorAll(".tn")],pen=box.querySelector(".cm"),[typed,rest]=pen.querySelectorAll("b,i"),send=pen.querySelector("button"),end=box.querySelector(".ce");
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches,wait=ms=>new Promise(r=>setTimeout(r,still?0:ms)),words=t=>t.querySelector(".q").textContent;
+  // 이 너비와 밝기에서 보이는 그림만 미리 받는다
+  const load=t=>Promise.all([...t.querySelectorAll(".wg img")].filter(i=>getComputedStyle(i).display!=="none").map(i=>{i.loading="eager";return i.decode().catch(()=>{})}));
+  let at=0,watch,pass=0;
+  const type=text=>{const mine=++pass,start=performance.now(),pace=Math.min(30,1100/text.length),step=now=>{if(mine!==pass)return;const n=Math.max(0,Math.min(text.length,Math.ceil((now-start)/pace)));typed.textContent=text.slice(0,n);rest.textContent=text.slice(n);if(n<text.length)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  const offer=()=>{const t=turns[at];pen.hidden=!t;end.hidden=!!t;if(!t)return;const text=words(t);send.setAttribute("aria-label",`${pen.dataset.send}: ${text}`);typed.textContent=still?text:"";rest.textContent=still?"":text;pen.classList.remove("off");load(t);
+    if(!still){watch=new IntersectionObserver((l,o)=>{if(l.some(x=>x.isIntersecting)){o.disconnect();type(text)}},{threshold:.9});watch.observe(pen)}};
+  const ask=async keys=>{const t=turns[at];if(!t||at&&pen.classList.contains("off"))return;at++;pass++;watch?.disconnect();pen.classList.add("off");t.classList.add("in");
+    if(at>1){if(keys)t.focus({preventScroll:true});t.scrollIntoView({block:"start",behavior:still?"auto":"smooth"})}
+    await Promise.all([wait(1350),Promise.race([load(t),wait(6000)])]);t.classList.add("ok");await wait(1500);offer()};
+  pen.classList.add("off");pen.addEventListener("click",e=>ask(!e.detail));
+  if(still)ask();else new IntersectionObserver((l,o)=>{if(l.some(x=>x.isIntersecting)){o.disconnect();ask()}},{rootMargin:"0px 0px -14% 0px"}).observe(turns[0].querySelector(".wk"));
+}
 // 프로젝트 안에서 고른 항목을 주소와 언어 전환 링크에 함께 반영한다.
 (()=>{
   const one=s=>document.querySelector(s),link=one(".end a[hreflang]");
@@ -212,6 +308,11 @@ for(const c of document.querySelectorAll(".cs")){
     }
     if(page==="industry-in-a-minute"&&["film-guide","film-route-title"].includes(frag))target="process";
 
+    if(page==="industry-in-a-minute"){
+      const moved={hbm:"bond",robot:"gpu"}[q.get("clip")];
+      if(moved)q.set("clip",moved);
+    }
+
     for(const [name,[key,id]] of Object.entries(fields)){
       const input=active(name,q.get(key));
       if(input){input.checked=true;target||=id}
@@ -260,7 +361,10 @@ for(const c of document.querySelectorAll(".cs")){
     strip.addEventListener("scrollend",sync);
     strips.push({restore,sync,resize:()=>{if(layoutChanged())restore()}});restore();
   }
-  bind(".vw","screen");bind(".fs","film");bind(".dn","widget");
+  bind(".vw","screen");bind(".dn","widget");
+
+  const line=one(".ln");
+  if(line)strips.push(processLine(line,pick));
   addEventListener("resize",()=>strips.forEach(x=>x.resize()),{passive:true});
 
   // 선택지가 없는 목록은 현재 방문 기록에 따로 저장한다.
