@@ -30,49 +30,51 @@ for(const img of document.querySelectorAll(".v img")){
   if(img.complete&&img.naturalWidth)loaded();
   else img.addEventListener("load",loaded,{once:true});
 }
-// 첫 화면의 그림은 일부러 머물 때만 색이 뒤집히며 한 번 움직인다.
-// 마우스는 칸 위에서 멈추거나 느려질 때, 손가락은 잠시 누르고 있거나 가볍게 누를 때 반응한다. 지나가는 마우스와 스크롤에는 반응하지 않는다.
+// 첫 화면의 그림은 일부러 머물 때만 색이 뒤집히며 한 번 움직인다. 저절로 움직이지 않고, 지나가는 마우스와 스크롤에는 반응하지 않는다.
+// 마우스는 칸 위에서 멈추거나 느려질 때 움직이고, 누르면 바로 연다.
+// 손가락은 대고 있는 동안 제 빠르기로 움직인다. 떼면 움직임의 요점(gallery.css 의 --show)까지 보여 준 뒤 연다.
+// 가볍게 누르면 그 요점까지 빨리 감고, 그사이에 한 번 더 누르면 바로 연다. 손가락이 미끄러지면 열지 않는다.
 (()=>{
   const cards=[...document.querySelectorAll("a.i")];
   if(!cards.length)return;
   const motion=matchMedia("(prefers-reduced-motion:reduce)");
   const REST=120,NEAR=24,LATEST=400; // 마우스: 24px 안에서 0.12초 머물거나, 칸에 들어온 지 0.4초가 되면
-  const HOLD=150;                    // 손가락: 0.15초 누르고 있으면
-  const FIRST=130;                   // 가볍게 누르면 첫 장면을 이만큼 보이고 연다
-  let navigation,press,waiting;
-  function cancel(){
-    clearTimeout(navigation);
+  const HOLD=150;                    // 손가락: 0.15초 대고 있으면. 스크롤은 그 전에 시작된다
+  const TAP=800;                     // 가볍게 눌러도 움직임을 이만큼은 보여 준다. 이미 그만큼 대고 있었으면 떼는 대로 연다
+  const SLIP=14;                     // 손가락이 이보다 멀리서 떨어지면 누른 것이 아니다
+  let waiting,press,opening,again;   // 움직이기를 기다리는 중, 지금 댄 손가락, 곧 열 칸, 방금 열려던 칸
+  function stop(){
     clearTimeout(waiting);
-    press=null;
+    clearTimeout(opening?.timer);
+    const was=opening||press;
+    press=opening=null;
+    return was;
   }
-  addEventListener("pointerdown",cancel,true);
-  addEventListener("keydown",cancel);
-  addEventListener("popstate",cancel);
-  addEventListener("pagehide",cancel);
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancel()});
+  addEventListener("pointerdown",e=>{
+    const was=stop();
+    again=was?.a;
+    if(was&&!was.a.contains(e.target))was.reset();
+  },true);
+  for(const type of ["keydown","popstate","pagehide"])addEventListener(type,()=>stop()?.reset());
+  document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()?.reset()});
   for(const a of cards){
     const art=a.querySelector(".mo");
-    let playing,serial=0,from,since;
+    const moves=()=>art.getAnimations({subtree:true}).filter(x=>x.animationName);
+    let playing,began,from,since;
     const play=()=>{
-      if(!art||motion.matches)return;
-      if(playing)return playing;
+      if(!art||motion.matches||playing)return;
       art.classList.add("plays");
-      const frames=art.getAnimations({subtree:true}).filter(x=>x.animationName);
-      const done=Promise.allSettled(frames.map(x=>x.finished));
-      playing=done;
+      began=performance.now();
+      const done=playing=Promise.allSettled(moves().map(x=>x.finished));
       done.then(()=>{if(playing===done){playing=null;art.classList.remove("plays")}});
-      return done;
     };
     const start=()=>{
-      serial++;
       from=null;
       a.classList.add("on");
-      return play();
+      play();
     };
     const reset=()=>{
-      serial++;
-      from=null;
-      playing=null;
+      from=playing=null;
       a.classList.remove("on");
       art?.classList.remove("plays");
     };
@@ -93,41 +95,28 @@ for(const img of document.querySelectorAll(".v img")){
       a.classList.remove("on");
     });
     a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))play()});
-    const touch=async mine=>{
-      mine.shown=performance.now();
-      const done=start(),n=serial;
-      await Promise.all([done,new Promise(r=>setTimeout(r,300))]);
-      if(serial===n)a.classList.remove("on");
-    };
     a.addEventListener("pointerdown",e=>{
-      if(e.pointerType==="mouse"||e.button!==0)return;
-      const mine=press={a,start:performance.now()};
-      waiting=setTimeout(touch,HOLD,mine);
+      if(e.pointerType==="mouse"||e.button!==0||!e.isPrimary)return;
+      press={a,reset,id:e.pointerId,x:e.clientX,y:e.clientY,again:again===a};
+      if(!playing)waiting=setTimeout(start,HOLD);
     });
-    // 스크롤이 시작되면 멈춘다
-    a.addEventListener("pointercancel",()=>{cancel();reset()});
-    addEventListener("pagehide",reset);
-    a.addEventListener("click",e=>{
-      if(press?.a!==a){
-        // 두 번의 터치가 함께 처리돼 앞선 클릭이 늦게 도착해도 마지막 카드를 연다.
-        if(press&&e.pointerType==="touch"&&performance.now()-press.start<FIRST)e.preventDefault();
-        return;
-      }
+    // 스크롤이 시작되면 처음 모습으로 돌아간다
+    a.addEventListener("pointercancel",()=>{if(press?.a===a)stop();reset()});
+    a.addEventListener("pointerup",e=>{
       const mine=press;
-      clearTimeout(waiting);
-      if(!mine.shown)touch(mine);
-      const remaining=FIRST-(performance.now()-mine.shown);
-      cancel();
-      if(remaining<=0||motion.matches||e.defaultPrevented||e.detail===0||
-        e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||
-        a.target||a.hasAttribute("download")||a.origin!==location.origin)return;
-      // 가볍게 누른 경우에만 첫 장면이 그려질 만큼 기다린다.
-      e.preventDefault();
-      const url=a.href,source=location.href;
-      navigation=setTimeout(()=>{
-        if(a.isConnected&&a.href===url&&source===location.href&&!document.hidden)location.assign(url);
-      },remaining);
+      if(mine?.a!==a||mine.id!==e.pointerId)return;
+      stop();
+      if(Math.hypot(e.clientX-mine.x,e.clientY-mine.y)>SLIP)return reset();
+      if(!a.classList.contains("on"))start();
+      const shown=performance.now()-began,left=playing&&!mine.again?1000*getComputedStyle(art).getPropertyValue("--show")-shown:0;
+      const wait=Math.max(0,Math.min(TAP-shown,left));
+      if(wait&&left>wait)for(const x of moves())x.updatePlaybackRate(Math.min(3,left/wait));
+      opening={a,reset,timer:setTimeout(()=>{if(a.isConnected&&!document.hidden)location.assign(a.href)},wait)};
     });
+    // 손가락을 뗄 때 이미 열기로 했으므로 뒤따라오는 클릭은 쓰지 않는다. 마우스와 키보드의 클릭은 그대로 연다
+    a.addEventListener("click",e=>{if(opening?.a===a)e.preventDefault()});
+    // 길게 눌러도 메뉴가 움직임을 가리지 않게 한다
+    a.addEventListener("contextmenu",e=>{if(press?.a===a)e.preventDefault()});
   }
 })();
 // 공정 라인: 영상을 한 편 넘기면 칩도 다음 공정으로 간다. 손으로 민 만큼 --p 가 바뀌고, 칩의 모양은 gallery.css 가 그 값으로 정한다
