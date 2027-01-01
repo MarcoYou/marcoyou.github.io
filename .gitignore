@@ -1,0 +1,19 @@
+# The publication branch contains site output only.
+/content/
+/tools/
+/src/
+/scripts/
+/data/
+**/node_modules/
+**/.env*
+*.map
+*.sql
+*.sqlite*
+*.db
+*.csv
+*.jsonl
+*.parquet
+*.py
+*.cjs
+*.mjs
+.DS_Store

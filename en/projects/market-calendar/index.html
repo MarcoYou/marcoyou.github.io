@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#dbd5ca">
 <title>Market Calendar · Geonho You</title><meta name="description" content="A phone widget that shows upcoming market dates as a metro map. A figure released overnight stays on top until the next morning.">
 <link rel="canonical" href="https://marcoyou.github.io/en/projects/market-calendar/"><link rel="alternate" hreflang="ko" href="https://marcoyou.github.io/projects/market-calendar/"><link rel="alternate" hreflang="en" href="https://marcoyou.github.io/en/projects/market-calendar/"><link rel="alternate" hreflang="x-default" href="https://marcoyou.github.io/en/projects/market-calendar/">
-<meta property="og:title" content="Market Calendar · Geonho You"><meta property="og:site_name" content="Geonho You"><meta property="og:type" content="website"><meta property="og:description" content="A phone widget that shows upcoming market dates as a metro map. A figure released overnight stays on top until the next morning."><meta property="og:locale" content="en_US"><meta property="og:url" content="https://marcoyou.github.io/en/projects/market-calendar/"><meta property="og:image" content="https://marcoyou.github.io/assets/share-market-calendar-en.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Market Calendar · Geonho You"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/gallery.css?v=1837389b58">
+<meta property="og:title" content="Market Calendar · Geonho You"><meta property="og:site_name" content="Geonho You"><meta property="og:type" content="website"><meta property="og:description" content="A phone widget that shows upcoming market dates as a metro map. A figure released overnight stays on top until the next morning."><meta property="og:locale" content="en_US"><meta property="og:url" content="https://marcoyou.github.io/en/projects/market-calendar/"><meta property="og:image" content="https://marcoyou.github.io/assets/share-market-calendar-en.jpg?v=d9d06d1581"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Market Calendar · Geonho You"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/gallery.css?v=ac869e97b0">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" as="font" href="/assets/instrument.woff2" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=7824c03b61"></script><script src="/assets/turn.js?v=a75089a7c8"></script><script defer src="/assets/gallery.js?v=3b502f5ec4"></script>
+<script src="/assets/theme.js?v=c778c702cc"></script><script src="/assets/turn.js?v=a75089a7c8"></script><script defer src="/assets/gallery.js?v=8e21fe15b5"></script>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="bk">
@@ -24,7 +24,7 @@
 <section>
 <h2>The map</h2>
 <p class="ld">Market dates drawn as a metro map. Each station is an event, and the train is today.</p>
-<div class="dn">
+<div class="dn" id="screen">
 <figure><img src="/assets/widget-light-en.webp?v=5b01ebc417" width="1012" height="1636" alt="The widget by day: Korean consumer prices today, and the next eight events" loading="lazy" decoding="async"><figcaption><b>Day</b><span>from 7 am</span></figcaption></figure>
 <figure class="k"><img src="/assets/widget-dark-en.webp?v=e8980fff17" width="1012" height="1636" alt="The widget by night" loading="lazy" decoding="async"><figcaption><b>Night</b><span>from 7 pm</span></figcaption></figure>
 </div>
@@ -49,7 +49,7 @@
 <li><b>12 hours later</b><p>The next event moves to the top, and the result joins the list of recent ones.</p></li>
 </ol>
 </section>
-<section>
+<section id="install">
 <h2>Install</h2>
 <p class="ld">You install it in one sentence. Give Claude the address of the repository, and it builds the widget for you, on iPhone or Android.</p>
 <div class="two ins">

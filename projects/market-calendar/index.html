@@ -6,11 +6,11 @@
 <meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#dbd5ca">
 <title>Market Calendar · 유건호 · Geonho You</title><meta name="description" content="다가오는 시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표가 다음 날 아침까지 맨 위에 남습니다.">
 <link rel="canonical" href="https://marcoyou.github.io/projects/market-calendar/"><link rel="alternate" hreflang="ko" href="https://marcoyou.github.io/projects/market-calendar/"><link rel="alternate" hreflang="en" href="https://marcoyou.github.io/en/projects/market-calendar/"><link rel="alternate" hreflang="x-default" href="https://marcoyou.github.io/en/projects/market-calendar/">
-<meta property="og:title" content="Market Calendar · 유건호 · Geonho You"><meta property="og:site_name" content="Geonho You"><meta property="og:type" content="website"><meta property="og:description" content="다가오는 시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표가 다음 날 아침까지 맨 위에 남습니다."><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://marcoyou.github.io/projects/market-calendar/"><meta property="og:image" content="https://marcoyou.github.io/assets/share-market-calendar.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Market Calendar · 유건호 · Geonho You"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/gallery.css?v=1837389b58">
+<meta property="og:title" content="Market Calendar · 유건호 · Geonho You"><meta property="og:site_name" content="Geonho You"><meta property="og:type" content="website"><meta property="og:description" content="다가오는 시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표가 다음 날 아침까지 맨 위에 남습니다."><meta property="og:locale" content="ko_KR"><meta property="og:url" content="https://marcoyou.github.io/projects/market-calendar/"><meta property="og:image" content="https://marcoyou.github.io/assets/share-market-calendar.jpg?v=81afc6397d"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Market Calendar · 유건호 · Geonho You"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/gallery.css?v=ac869e97b0">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" as="font" href="/assets/instrument.woff2" type="font/woff2" crossorigin><link rel="preload" as="font" href="/assets/gallery-ko.woff2" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=7824c03b61"></script><script src="/assets/turn.js?v=a75089a7c8"></script><script defer src="/assets/gallery.js?v=3b502f5ec4"></script>
+<script src="/assets/theme.js?v=c778c702cc"></script><script src="/assets/turn.js?v=a75089a7c8"></script><script defer src="/assets/gallery.js?v=8e21fe15b5"></script>
 </head>
 <body><a class="skip" href="#main">본문으로 이동</a>
 <div class="bk">
@@ -24,7 +24,7 @@
 <section>
 <h2>노선</h2>
 <p class="ld">시장 일정을 지하철 노선도로 그렸습니다. 역은 다가오는 일정이고, 열차는 오늘입니다.</p>
-<div class="dn">
+<div class="dn" id="screen">
 <figure><img src="/assets/widget-light-ko.webp?v=64ff1d811a" width="1012" height="1636" alt="낮 테마의 위젯. 12월 소비자물가동향 당일과 다음 일정 여덟 개" loading="lazy" decoding="async"><figcaption><b>낮</b><span>아침 7시부터</span></figcaption></figure>
 <figure class="k"><img src="/assets/widget-dark-ko.webp?v=6e0c3715a3" width="1012" height="1636" alt="밤 테마의 위젯" loading="lazy" decoding="async"><figcaption><b>밤</b><span>저녁 7시부터</span></figcaption></figure>
 </div>
@@ -49,7 +49,7 @@
 <li><b>12시간 후</b><p>맨 위 자리를 다음 일정에 넘기고 최근 결과로 내려갑니다.</p></li>
 </ol>
 </section>
-<section>
+<section id="install">
 <h2>설치</h2>
 <p class="ld">설치도 AI에게 말로 맡깁니다. 저장소 주소와 한 문장이면 Claude가 위젯을 만들어 줍니다. 아이폰과 안드로이드에서 작동합니다.</p>
 <div class="two ins">
