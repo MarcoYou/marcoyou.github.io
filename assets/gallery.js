@@ -30,14 +30,19 @@ for(const img of document.querySelectorAll(".v img")){
   if(img.complete&&img.naturalWidth)loaded();
   else img.addEventListener("load",loaded,{once:true});
 }
-// 마우스와 키보드로 들어오거나 손가락을 댈 때만 각 그림을 한 번 재생한다.
+// 첫 화면의 그림은 일부러 머물 때만 색이 뒤집히며 한 번 움직인다.
+// 마우스는 칸 위에서 멈추거나 느려질 때, 손가락은 잠시 누르고 있거나 가볍게 누를 때 반응한다. 지나가는 마우스와 스크롤에는 반응하지 않는다.
 (()=>{
   const cards=[...document.querySelectorAll("a.i")];
   if(!cards.length)return;
   const motion=matchMedia("(prefers-reduced-motion:reduce)");
-  let navigation,press;
+  const REST=120,NEAR=24,LATEST=400; // 마우스: 24px 안에서 0.12초 머물거나, 칸에 들어온 지 0.4초가 되면
+  const HOLD=150;                    // 손가락: 0.15초 누르고 있으면
+  const FIRST=130;                   // 가볍게 누르면 첫 장면을 이만큼 보이고 연다
+  let navigation,press,waiting;
   function cancel(){
     clearTimeout(navigation);
+    clearTimeout(waiting);
     press=null;
   }
   addEventListener("pointerdown",cancel,true);
@@ -47,7 +52,7 @@ for(const img of document.querySelectorAll(".v img")){
   document.addEventListener("visibilitychange",()=>{if(document.hidden)cancel()});
   for(const a of cards){
     const art=a.querySelector(".mo");
-    let playing,serial=0;
+    let playing,serial=0,from,since;
     const play=()=>{
       if(!art||motion.matches)return;
       if(playing)return playing;
@@ -58,8 +63,15 @@ for(const img of document.querySelectorAll(".v img")){
       done.then(()=>{if(playing===done){playing=null;art.classList.remove("plays")}});
       return done;
     };
+    const start=()=>{
+      serial++;
+      from=null;
+      a.classList.add("on");
+      return play();
+    };
     const reset=()=>{
       serial++;
+      from=null;
       playing=null;
       a.classList.remove("on");
       art?.classList.remove("plays");
@@ -67,34 +79,49 @@ for(const img of document.querySelectorAll(".v img")){
     // 캐시에서 돌아오면 예전 좌표로 pointerenter가 다시 온다. 움직인 뒤 한 번만 재생한다.
     a.addEventListener("pointermove",e=>{
       if(e.pointerType!=="mouse"||a.classList.contains("on"))return;
-      serial++;
-      a.classList.add("on");
-      play();
+      const now=performance.now();
+      if(!from)since=now;
+      else if(Math.hypot(e.clientX-from.x,e.clientY-from.y)<NEAR)return;
+      from={x:e.clientX,y:e.clientY};
+      clearTimeout(waiting);
+      waiting=setTimeout(start,Math.max(0,Math.min(REST,since+LATEST-now)));
     });
-    a.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")a.classList.remove("on")});
+    a.addEventListener("pointerleave",e=>{
+      if(e.pointerType!=="mouse")return;
+      clearTimeout(waiting);
+      from=null;
+      a.classList.remove("on");
+    });
     a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))play()});
-    a.addEventListener("pointerdown",async e=>{
-      if(e.pointerType==="mouse"||e.button!==0)return;
-      press={a,start:performance.now()};
-      const n=++serial;
-      a.classList.add("on");
-      await Promise.all([play(),new Promise(r=>setTimeout(r,300))]);
+    const touch=async mine=>{
+      mine.shown=performance.now();
+      const done=start(),n=serial;
+      await Promise.all([done,new Promise(r=>setTimeout(r,300))]);
       if(serial===n)a.classList.remove("on");
+    };
+    a.addEventListener("pointerdown",e=>{
+      if(e.pointerType==="mouse"||e.button!==0)return;
+      const mine=press={a,start:performance.now()};
+      waiting=setTimeout(touch,HOLD,mine);
     });
+    // 스크롤이 시작되면 멈춘다
     a.addEventListener("pointercancel",()=>{cancel();reset()});
     addEventListener("pagehide",reset);
     a.addEventListener("click",e=>{
       if(press?.a!==a){
         // 두 번의 터치가 함께 처리돼 앞선 클릭이 늦게 도착해도 마지막 카드를 연다.
-        if(press&&e.pointerType==="touch"&&performance.now()-press.start<130)e.preventDefault();
+        if(press&&e.pointerType==="touch"&&performance.now()-press.start<FIRST)e.preventDefault();
         return;
       }
-      const remaining=130-(performance.now()-press.start);
+      const mine=press;
+      clearTimeout(waiting);
+      if(!mine.shown)touch(mine);
+      const remaining=FIRST-(performance.now()-mine.shown);
       cancel();
       if(remaining<=0||motion.matches||e.defaultPrevented||e.detail===0||
         e.button!==0||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||
         a.target||a.hasAttribute("download")||a.origin!==location.origin)return;
-      // 빠르게 탭한 경우에만 첫 장면이 그려질 만큼 기다린다.
+      // 가볍게 누른 경우에만 첫 장면이 그려질 만큼 기다린다.
       e.preventDefault();
       const url=a.href,source=location.href;
       navigation=setTimeout(()=>{
