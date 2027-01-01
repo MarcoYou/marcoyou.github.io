@@ -142,9 +142,16 @@ for(const c of document.querySelectorAll(".cs")){
     const index=()=>name==="widget"?Number(theme==="dark"):items.indexOf(selected(name));
     const left=i=>Math.max(0,Math.min(strip.scrollWidth-strip.clientWidth,
       cards[i].getBoundingClientRect().left-cards[0].getBoundingClientRect().left));
-    function restore(){const i=index();if(mobile.matches&&i>=0&&strip.scrollWidth>strip.clientWidth)strip.scrollLeft=left(i)}
+    let width,compact;
+    const layoutChanged=()=>strip.clientWidth!==width||mobile.matches!==compact;
+    function restore(){
+      width=strip.clientWidth;compact=mobile.matches;
+      const i=index();
+      if(mobile.matches&&i>=0&&strip.scrollWidth>width)strip.scrollLeft=left(i);
+    }
     function sync(){
-      if(!mobile.matches||strip.scrollWidth<=strip.clientWidth)return;
+      if(layoutChanged())return restore();
+      if(!mobile.matches||strip.scrollWidth<=width)return;
       const dist=cards.map((c,i)=>Math.abs(strip.scrollLeft-left(i)));
       const i=dist.indexOf(Math.min(...dist));
       if(i===index())return;
@@ -154,25 +161,37 @@ for(const c of document.querySelectorAll(".cs")){
     let timer;
     strip.addEventListener("scroll",()=>{clearTimeout(timer);timer=setTimeout(sync,90)},{passive:true});
     strip.addEventListener("scrollend",sync);
-    strips.push({restore,sync});restore();
+    strips.push({restore,sync,resize:()=>{if(layoutChanged())restore()}});restore();
   }
   bind(".vw","screen");bind(".fs","film");bind(".dn","widget");
-  mobile.addEventListener("change",()=>strips.forEach(x=>x.restore()));
+  addEventListener("resize",()=>strips.forEach(x=>x.resize()),{passive:true});
 
-  // 번역을 열 때에만 직전의 세로 위치와 선택지가 없는 가로 목록 위치를 복원한다.
+  // 선택지가 없는 목록은 현재 방문 기록에 따로 저장한다.
   const store="marco-portfolio-keep",others=[...document.querySelectorAll(".dc,.cl,.gs")];
   const height=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  const storeStrips=()=>{
+    const positions=others.map(x=>x.scrollLeft/Math.max(1,x.scrollWidth-x.clientWidth));
+    if(others.length)try{history.replaceState({...history.state,positions},"")}catch{}
+    return positions;
+  };
+  const restoreStrips=positions=>others.forEach((x,i)=>x.scrollLeft=(positions?.[i]||0)*(x.scrollWidth-x.clientWidth));
+  let saveTimer;
+  for(const el of others)el.addEventListener("scroll",()=>{
+    clearTimeout(saveTimer);saveTimer=setTimeout(storeStrips,100);
+  },{passive:true});
+  if(others.length)addEventListener("pagehide",storeStrips);
   link.addEventListener("click",e=>{
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
     strips.forEach(s=>s.sync());
-    const left=others.map(x=>x.scrollLeft/Math.max(1,x.scrollWidth-x.clientWidth));
+    const left=storeStrips();
     try{sessionStorage.setItem(store,JSON.stringify({to:link.href,at:scrollY/height(),left}))}catch{}
   });
   let prev;
   try{prev=JSON.parse(sessionStorage.getItem(store));sessionStorage.removeItem(store)}catch{}
   const back=performance.getEntriesByType("navigation")[0]?.type==="back_forward";
+  if(back&&history.state?.positions)restoreStrips(history.state.positions);
   if(!back&&prev?.to===location.href&&Number.isFinite(prev.at)){
-    others.forEach((x,i)=>x.scrollLeft=(prev.left?.[i]||0)*(x.scrollWidth-x.clientWidth));
+    restoreStrips(prev.left);
     if(!url.hash)scrollTo(0,prev.at*height());
   }else if(!back)jump?.scrollIntoView({block:"start"});
 })();

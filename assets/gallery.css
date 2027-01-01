@@ -269,7 +269,7 @@ a.tg{position:relative}@media(pointer:coarse){.sw input{top:-8px;height:calc(100
 html:not(.js) [data-theme-button]{display:none}main :is(section,h2,div)[id]{scroll-margin-top:26px}
 @media(min-width:900px) and (max-width:1179px) and (hover:hover){.dc{scrollbar-width:thin;scrollbar-color:var(--bar) transparent;padding-bottom:18px}}
 @media(max-width:374px){.fq text:last-child,.fv :is(s,svg){display:none}}
-@media(max-width:360px){.sw.four{font-size:12px}.cv nav{margin-inline:-4px;gap:6px;font-size:13px}.cv .end button,.cv .end a{min-width:36px}.cv .end a{margin-right:-6px}}
+@media(max-width:360px){.sw.four{font-size:12px}}@media(max-width:380px){.cv nav{margin-inline:-4px;gap:5px;font-size:13px}.cv .end button,.cv .end a{min-width:36px}.cv .end a{margin-right:-6px}}
 /* 고대비 화면: 고른 것과 강조한 막대가 바탕에 묻히지 않게 한다 */
 @media(forced-colors:active){.sk{display:none}.sw input:checked+span,.fl input:checked+span{background:Highlight;color:HighlightText;forced-color-adjust:none}.ch rect,.hb rect,.wl{fill:GrayText}.fc rect{fill:GrayText;stroke:Canvas}.fc .on{fill:CanvasText}.fc text{fill:CanvasText;stroke:Canvas}.ch :is(.hot,.over,text),.h .hb rect,.cn .on{fill:CanvasText}.ch .vi{fill:Canvas}.ch line{stroke:CanvasText}:is(.dc,.cha) mark{background:Highlight;color:HighlightText;forced-color-adjust:none}}
 /* 종이에는 언제나 흰 바탕에 먹색으로 찍는다 */
