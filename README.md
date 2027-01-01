@@ -9,16 +9,16 @@
 [포트폴리오](https://marcoyou.github.io/) · [About](https://marcoyou.github.io/about/) · [국문 이력서 PDF](https://marcoyou.github.io/assets/marco-you-ko.pdf)
 
 <!-- ko -->
-미래에셋증권에서 퀀트 전략을 연구합니다. AI로 공시와 무역통계를 읽어 데이터를 구축하고, 팩터와 실적 전망 모형으로 발전시킵니다. 거버넌스와 기후 정보도 투자 신호로 다룹니다. 개인 프로젝트로는 공시를 AI에 연결하는 Open Proxy를 비롯해 분석 도구를 만듭니다.
+미래에셋증권에서 퀀트 전략을 연구합니다. AI로 공시와 무역통계를 읽어 데이터를 구축하고, 팩터와 실적 전망 모형으로 발전시킵니다. 거버넌스와 기후 정보도 투자 신호로 다룹니다. 개인 프로젝트로는 공시를 AI에 연결하는 Open Proxy를 비롯한 여러 분석 도구를 만듭니다.
 
 | 프로젝트 | 설명 | 예시 |
 | --- | --- | --- |
 | [Open Proxy](https://marcoyou.github.io/projects/open-proxy/) | 한국과 미국의 기업 공시를 AI에 연결하는 도구입니다. 회사에 대해 물으면 원문을 찾아 읽고, 공시 링크를 붙여 답합니다. | [엔비디아 분기 실적을 물었을 때 열리는 답](https://marcoyou.github.io/projects/open-proxy/#analysis) |
-| [World Export](https://marcoyou.github.io/projects/world-export/) | 무역통계를 기업 실적으로 바꾸는 데이터입니다. AI가 제품을 수출 품목에 연결해, 실적이 나오기 전에 매출의 방향을 보여 줍니다. | [네 기업의 수출과 매출을 맞댄 차트](https://marcoyou.github.io/projects/world-export/#convert) |
-| [Industry Dive](https://marcoyou.github.io/projects/industry-dive/) | 제품을 분해해 공급망을 보여 주는 지도입니다. 전기차와 스마트폰을 실제 부품 단위로 나누고, 부품마다 만드는 상장사를 추적합니다. | [둥관 NVT에서 모회사 TDK까지 추적한 과정](https://marcoyou.github.io/projects/industry-dive/#evidence) |
-| [Industry in a Minute](https://marcoyou.github.io/projects/industry-in-a-minute/) | 반도체 공정을 1분 남짓에 설명하는 영상입니다. 장비가 왜 필요하고 어떻게 작동하는지, 문장마다 한 장면씩 AI가 코드로 그립니다. | [HBM 적층 영상](https://marcoyou.github.io/projects/industry-in-a-minute/?clip=hbm) |
-| [Market Calendar](https://marcoyou.github.io/projects/market-calendar/) | 시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표와 다음 일정까지 남은 날을 첫 화면에서 바로 봅니다. | [자정이 지나도 발표 결과가 남는 위젯](https://marcoyou.github.io/projects/market-calendar/#overnight) |
-| [Design Systems](https://marcoyou.github.io/projects/design-systems/) | AI가 금융 화면을 일관되게 그리게 하는 디자인 시스템입니다. 말로 요청하면 같은 부품과 규칙으로 차트와 대시보드를 그립니다. | [부품을 직접 눌러 보는 모음집](https://claude.ai/artifact/WGgF59i5WZ2tnuqsTUYsYt) |
+| [World Export](https://marcoyou.github.io/projects/world-export/) | 무역통계를 기업별 실적 지표로 변환한 데이터입니다. AI가 제품을 수출 품목에 연결해, 실적이 나오기 전에 매출의 방향을 보여 줍니다. | [네 기업의 수출과 매출을 맞댄 차트](https://marcoyou.github.io/projects/world-export/#convert) |
+| [Industry Dive](https://marcoyou.github.io/projects/industry-dive/) | 제품을 분해해 공급망을 보여 주는 지도입니다. 전기차와 스마트폰을 실제 부품 단위로 나누고, 각 부품을 만드는 상장사를 추적합니다. | [둥관 NVT에서 모회사 TDK까지 추적한 과정](https://marcoyou.github.io/projects/industry-dive/#evidence) |
+| [Industry in a Minute](https://marcoyou.github.io/projects/industry-in-a-minute/) | 반도체 공정을 1분 남짓으로 설명하는 영상입니다. 장비가 왜 필요하고 어떻게 작동하는지, 한 문장에 한 장면씩 AI가 코드로 그립니다. | [공정을 따라 이어지는 영상](https://marcoyou.github.io/projects/industry-in-a-minute/#process) |
+| [Market Calendar](https://marcoyou.github.io/projects/market-calendar/) | 시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표와 다음 일정까지 남은 일수를 홈 화면에서 바로 봅니다. | [자정이 지나도 발표 결과가 남는 위젯](https://marcoyou.github.io/projects/market-calendar/#overnight) |
+| [Design Systems](https://marcoyou.github.io/projects/design-systems/) | AI가 금융 화면을 일관되게 그리도록 돕는 디자인 시스템입니다. 말로 요청하면 같은 구성 요소와 규칙으로 차트와 대시보드를 그립니다. | [구성 요소를 직접 눌러 보는 모음집](https://claude.ai/artifact/WGgF59i5WZ2tnuqsTUYsYt) |
 <!-- /ko -->
 
 ## English
@@ -26,16 +26,16 @@
 [Portfolio](https://marcoyou.github.io/en/) · [About](https://marcoyou.github.io/en/about/) · [English CV PDF](https://marcoyou.github.io/assets/marco-you-en.pdf)
 
 <!-- en -->
-I research quantitative equity strategies at Mirae Asset Securities, and use AI to turn filings and trade statistics into factors and earnings models. Governance and climate also serve as signals. My personal projects are research tools such as Open Proxy.
+I research quantitative equity strategies at Mirae Asset Securities, and use AI to turn filings and trade data into factors and earnings models. I also use governance and climate data as signals. My personal projects include research tools such as Open Proxy.
 
 | Project | What it is | Example |
 | --- | --- | --- |
-| [Open Proxy](https://marcoyou.github.io/en/projects/open-proxy/) | Connects AI to company filings in Korea and the US. Ask about a company, and it finds the filing, reads it and answers with the link. | [The answer to a question about NVIDIA’s quarters](https://marcoyou.github.io/en/projects/open-proxy/#analysis) |
-| [World Export](https://marcoyou.github.io/en/projects/world-export/) | Turns trade statistics into company results. AI links products to export items, so you see where sales are heading before companies report. | [Exports and sales of four companies, face to face](https://marcoyou.github.io/en/projects/world-export/#convert) |
-| [Industry Dive](https://marcoyou.github.io/en/projects/industry-dive/) | A supply chain map that takes electric cars and smartphones apart, and traces each part to the listed company that makes it. | [The trail from Dongguan NVT to its parent, TDK](https://marcoyou.github.io/en/projects/industry-dive/#evidence) |
-| [Industry in a Minute](https://marcoyou.github.io/en/projects/industry-in-a-minute/) | Films that explain chipmaking in about a minute. Why a machine is needed and how it works, one scene per sentence, drawn by AI in code. | [The film on how HBM is stacked](https://marcoyou.github.io/en/projects/industry-in-a-minute/?clip=hbm) |
-| [Market Calendar](https://marcoyou.github.io/en/projects/market-calendar/) | A phone widget that shows market dates as a metro map. Last night’s data and the days left until the next event, right on your home screen. | [A late release that stays visible the next morning](https://marcoyou.github.io/en/projects/market-calendar/#overnight) |
-| [Design Systems](https://marcoyou.github.io/en/projects/design-systems/) | Design systems that keep AI-drawn finance screens consistent. Ask in words, and charts and dashboards come from the same parts and rules. | [The collection, with parts to press](https://claude.ai/artifact/WGgF59i5WZ2tnuqsTUYsYt) |
+| [Open Proxy](https://marcoyou.github.io/en/projects/open-proxy/) | Connects AI to company filings in Korea and the US. Ask about a company, and AI finds the filing, reads it and answers with a link to the source. | [A question about NVIDIA’s quarterly results, and the answer](https://marcoyou.github.io/en/projects/open-proxy/#analysis) |
+| [World Export](https://marcoyou.github.io/en/projects/world-export/) | Tracks company revenue through trade data. AI matches products to export categories, so you see where revenue is heading before companies report. | [Exports and revenue of four companies, face to face](https://marcoyou.github.io/en/projects/world-export/#convert) |
+| [Industry Dive](https://marcoyou.github.io/en/projects/industry-dive/) | A supply chain map of electric cars and smartphones, taken apart on screen. It traces parts to the listed companies that make them. | [The trail from Dongguan NVT to its parent, TDK](https://marcoyou.github.io/en/projects/industry-dive/#evidence) |
+| [Industry in a Minute](https://marcoyou.github.io/en/projects/industry-in-a-minute/) | Films of about a minute on how chips are made: why each machine is needed and how it works, one sentence per scene, drawn in code by AI. | [The films along the process line](https://marcoyou.github.io/en/projects/industry-in-a-minute/#process) |
+| [Market Calendar](https://marcoyou.github.io/en/projects/market-calendar/) | A phone widget that shows market events as a metro map. Data released overnight in Korea and the days left until the next event, on your home screen. | [An overnight release, still on top the next morning](https://marcoyou.github.io/en/projects/market-calendar/#overnight) |
+| [Design Systems](https://marcoyou.github.io/en/projects/design-systems/) | Design systems that keep AI-drawn finance screens consistent. Describe a chart or a dashboard, and AI builds it from the same components and rules. | [The collection, with live components](https://claude.ai/artifact/WGgF59i5WZ2tnuqsTUYsYt) |
 <!-- /en -->
 
 ## 공개 범위 · Publication
