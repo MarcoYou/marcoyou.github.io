@@ -6,6 +6,7 @@
 import {readFileSync as read,writeFileSync,existsSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {STAGE} from './stage.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const site=JSON.parse(read(root+'content/site.json','utf8'));
@@ -23,19 +24,19 @@ const dim=f=>{const b=read(root+'assets/'+f),k=b.toString('latin1',12,16);return
 const pages={};for(const p of site.projects)if(existsSync(root+`content/pages/${p.id}.mjs`))pages[p.id]=(await import(new URL(`../content/pages/${p.id}.mjs`,import.meta.url))).default;
 
 const W={
-  ko:{home:'/',about:'/about/',projects:'프로젝트',before:'이전 프로젝트',after:'다음 프로젝트',pdf:['국문 이력서','ko'],pdf2:['영문 이력서','en'],work:'경력',study:'학력과 자격',done:'활동',press:'언론 인용',research:'발간 연구',reports:'보고서',papers:'논문, 저서, 기고',
+  ko:{home:'/',about:'/about/',projects:'개인 프로젝트',own:'개인 프로젝트',before:'이전 프로젝트',after:'다음 프로젝트',pdf:['국문 이력서','ko'],pdf2:['영문 이력서','en'],work:'경력',study:'학력과 자격',done:'활동',press:'언론 인용',research:'발간 연구',reports:'보고서',papers:'논문, 저서, 기고',
     who:'유건호',firm:['미래에셋증권','투자전략팀'],sel:'선정 작업',back:'이전 여섯 개',on:'다음 여섯 개',skip:'본문으로 이동',nav:'메뉴',tab:'새 탭에서 열기',dark:'어두운 화면으로 전환',light:'밝은 화면으로 전환',other:['EN','English'],
-    title:'유건호 · Marco You · ESG·퀀트 리서치',atitle:'About · 유건호 · Marco You',kinds:{tool:'도구',research:'리서치',film:'영상',design:'디자인'}},
-  en:{home:'/en/',about:'/en/about/',projects:'Projects',before:'Previous project',after:'Next project',pdf:['English CV','en'],pdf2:['Korean CV','ko'],work:'Experience',study:'Education and credentials',done:'Talks and events',press:'Quoted in the press',research:'Publications',reports:'Research reports',papers:'Papers, chapter and column',
+    title:'유건호 · Marco You · 퀀트·ESG 리서치',atitle:'About · 유건호 · Marco You',kinds:{tool:'도구',research:'리서치',film:'영상',design:'디자인'}},
+  en:{home:'/en/',about:'/en/about/',projects:'Personal projects',own:'Personal project',before:'Previous project',after:'Next project',pdf:['English CV','en'],pdf2:['Korean CV','ko'],work:'Experience',study:'Education and credentials',done:'Talks and events',press:'Quoted in the press',research:'Publications',reports:'Research reports',papers:'Papers, chapter and column',
     who:'Geonho You',firm:['Mirae Asset Securities','Investment Strategy'],sel:'Selected work',back:'Previous six',on:'Next six',skip:'Skip to content',nav:'Menu',tab:'opens in a new tab',dark:'Switch to dark mode',light:'Switch to light mode',other:['KO','한국어'],
-    title:'Marco You · ESG & Quant Research',atitle:'About · Geonho You · Marco You',kinds:{tool:'Tool',research:'Research',film:'Film',design:'Design'}},
+    title:'Marco You · Quant & ESG Research',atitle:'About · Geonho You · Marco You',kinds:{tool:'Tool',research:'Research',film:'Film',design:'Design'}},
 };
 
 for(const lang of ['ko','en']){
   const w=W[lang],o=lang==='ko'?'en':'ko',base=lang==='ko'?'':'/en';
   const t=x=>x==null?'':typeof x==='object'?x[lang]:x;
   // 가운뎃점은 글꼴에서 양옆이 붙으므로 틈을 준다
-  const say=x=>esc(t(x)).replace(/·/g,'<span class="dot">·</span>');
+  const say=x=>esc(t(x)).replace(/·/g,'<span class="dot">·</span>').replace(/[\d.,]+%[가-힣]+|(?<![\w-])[A-Za-z]+(?:-[a-z]+)+(?![\w-])/g,'<span class="nw">$&</span>'); // 9%인 의 숫자와 조사, t-statistic 과 price-to-book 같은 말이 줄 끝에서 갈라지지 않게 묶는다
   const out=u=>/^https?:/.test(u)?' target="_blank" rel="noopener noreferrer"':'';
   const tab=u=>/^https?:/.test(u)?`<span class="sr"> ${w.tab}</span>`:'';
 
@@ -75,8 +76,9 @@ ${main}
   // 첫 화면: 여섯 칸씩, 일곱 번째 프로젝트부터는 좌우로 넘긴다
   const arrow=d=>`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d<0?'M19 12H5m5.5-5.5L5 12l5.5 5.5':'M5 12h14m-5.5-5.5L19 12l-5.5 5.5'}"/></svg>`;
   const own=f=>{const x=f.replace('/',`/${lang}/`);return existsSync(root+'assets/'+x)?x:f}; // 글자가 든 그림은 언어마다 따로 둔다
-  const tile=(p,i)=>`<a class="i" href="${base}/projects/${p.id}/"><div class="s ${p.tile}"><img src="${v(own(`gallery/${p.id}.webp`))}" width="${p.size[0]}" height="${p.size[1]}" alt=""${i<MAX?'':' loading="lazy"'}></div><h3 class="tg"><span>${no(i)}</span><span>${p.short?`${esc(p.short)}<i>${esc(p.name.slice(p.short.length))}</i>`:esc(p.name)}</span></h3><p>${say(p.line)}</p></a>`; // short: 좁은 휴대폰에서 줄이 바뀌지 않게 뒷말을 접는다
-  const cards=site.projects.map(tile),grids=[];if(cards.length>MAX)while(cards.length%MAX)cards.push('<div class="i no" aria-hidden="true"><div class="s"></div><h3 class="tg"><span>&nbsp;</span></h3><p>&nbsp;<br>&nbsp;</p></div>'); // 빈 칸도 자리를 차지해야 면마다 그림 크기가 같다
+  const art=(p,load)=>{const pic=(f,w,h)=>`<img src="${v(own(`gallery/${f}.webp`))}" width="${w}" height="${h}" alt=""${load}>`;return STAGE[p.id]?`<div class="s mo ${p.tile}"><div class="ly">${STAGE[p.id](pic,p)}</div></div>`:`<div class="s ${p.tile}">${pic(p.id,...p.size)}</div>`};
+  const tile=(p,i)=>`<a class="i" href="${base}/projects/${p.id}/">${art(p,i<MAX?'':' loading="lazy"')}<h3 class="tg"><span>${no(i)}</span><span>${p.short?`${esc(p.short)}<i>${esc(p.name.slice(p.short.length))}</i>`:esc(p.name)}</span></h3><div class="de"><p>${say(p.line)}</p><p class="ab">${say(p.note)}</p></div></a>`; // note: 그림 아래 두세 줄 설명. short: 좁은 휴대폰에서 줄이 바뀌지 않게 뒷말을 접는다
+  const cards=site.projects.map(tile),grids=[];if(cards.length>MAX)while(cards.length%MAX)cards.push('<div class="i no" aria-hidden="true"><div class="s"></div><h3 class="tg"><span>&nbsp;</span></h3><div class="de"><p>&nbsp;</p><p class="ab">&nbsp;<br>&nbsp;</p></div></div>'); // 빈 칸도 자리를 차지해야 면마다 그림 크기가 같다
   const first=cards.slice(0,MAX).join('\n');while(cards.length)grids.push(`<div class="g">\n${cards.splice(0,MAX).join('\n')}\n</div>`);
   const home=page('/','home',w.title,t(site.line),cover('/','Marco<br>You','',say(site.role),say(site.line)),grids.length<2?`<h2>${w.projects}</h2>\n${grids[0]}`:
 `<div class="hd"><h2>${w.projects}</h2><div class="pg"><button type="button" data-go="-1" aria-label="${w.back}">${arrow(-1)}</button><span role="status">1 / ${grids.length}</span><button type="button" data-go="1" aria-label="${w.on}">${arrow(1)}</button></div></div>
@@ -87,9 +89,9 @@ ${grids.join('\n')}
   if(lang==='ko')put('404.html',page('/404.html','lost','404 · Marco You','Page not found',cover('/404.html','404',' one t-lost','페이지를 찾을 수 없습니다','<span lang="en">Page not found</span>'),`<h2>${w.projects}</h2>\n<div class="g">\n${first}\n</div>`,'fit'));
   put(`${base.slice(1)}${base?'/':''}index.html`,home);
 
-  // About: 경력, 직접 참여한 활동, 발간 연구, 학력과 자격. 언론 인용은 접어 둔다. 날짜는 2026.11 로 적어 두고 영어에서는 Nov 2026 으로 바꾼다
+  // About: 경력, 개인 프로젝트, 직접 참여한 활동, 발간 연구, 학력과 자격. 언론 인용은 접어 둔다. 날짜는 2026.11 로 적어 두고 영어에서는 Nov 2026 으로 바꾼다
   const MON='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' '),when=d=>lang==='ko'?d.replace('now','현재'):d.replace(/(\d{4})\.(\d\d)/g,(_,y,m)=>`${MON[m-1]} ${y}`).replace('now','present');
-  const job=j=>`<li><p class="dt"><span>${when(j.date)}</span>${j.place?`<span>${t(j.place)}</span>`:''}</p><div><h3>${say(j.title)}</h3><p class="ro">${say(j.role)}</p>${j.text?`<p>${say(j.text)}</p>`:''}${j.links?`<p class="src">${j.links.map(([n,u])=>`<a href="${esc(t(u))}"${out(t(u))}>${t(n)}${tab(t(u))}</a>`).join('')}</p>`:''}${j.did?`<dl>${j.did.map(x=>`<dt>${say(x.key)}</dt><dd>${say(x.text)}</dd>`).join('')}</dl>`:''}</div></li>`;
+  const job=j=>`<li><p class="dt"><span>${when(j.date)}</span>${j.place?`<span>${t(j.place)}</span>`:''}</p><div><h3>${say(j.title)}</h3><p class="ro">${say(j.role)}</p>${j.text?`<p>${say(j.text)}</p>`:''}${j.links?`<p class="src">${j.links.map(([n,u])=>`<a href="${esc(t(u))}"${out(t(u))}>${t(n)}${tab(t(u))}</a>`).join('')}</p>`:''}${j.did?`<dl>${j.did.map(x=>`<dt>${say(x.key)}</dt><dd>${say(x.text)}${x.basis?`<small>${say(x.basis)}</small>`:''}</dd>`).join('')}</dl>`:''}</div></li>`;
   const row=r=>{const u=t(r.url),b=`<b><em>${say(r.title)}</em>${r.date?`<span>${when(r.date)}</span>`:''}</b><p>${say(r.note)}${u?tab(u):''}</p>`;return `<li>${u?`<a href="${esc(u)}"${out(u)}>${b}</a>`:`<div>${b}</div>`}</li>`};
   const tag=(name,n)=>`<h3 class="tg"><span>${name}</span><span>${n}</span></h3>`,list=(name,l)=>`<section class="gr">${tag(name,l.length)}<ul>${l.map(row).join('')}</ul></section>`;
   const topic=p=>`<li><b>${say(p.topic)}</b><p>${p.at.map(([o,d,u])=>`<a href="${esc(u)}"${out(u)}>${esc(lang==='ko'?o:site.outlets[o])} <small>${when(d)}</small>${tab(u)}</a>`).join('')}</p></li>`;
@@ -102,6 +104,8 @@ ${grids.join('\n')}
 <ul class="jb">
 ${site.work.map(job).join('\n')}
 </ul>
+<h2 id="own">${w.projects}</h2>
+<section class="gr"><ul>${[...site.projects.map(p=>({title:p.name,url:`${base}/projects/${p.id}/`,note:p.own})),...site.more].map(row).join('')}</ul></section>
 <h2 id="done">${w.done}</h2>
 <ul class="jb">
 ${site.acts.map(job).join('\n')}
@@ -130,7 +134,7 @@ ${site.skills.map(x=>`<li><p class="dt">${x.date?when(x.date):say(x.title)}</p><
       const step=(x,name,d)=>x?`<a href="${base}/projects/${x.id}/" title="${esc(x.name)}" aria-label="${name}, ${esc(x.name)}">${arrow(d)}</a>`:'';
       const end=(x,name,d)=>x?`<a class="${d<0?'l':'r'}" href="${base}/projects/${x.id}/">${d<0?arrow(d):''}<span><small>${name}</small>${esc(x.name)}</span>${d>0?arrow(d):''}</a>`:'';
       mkdirSync(root+path.replace(/index\.html$/,''),{recursive:true});
-      put(path,page(`/projects/${p.id}/`,'project',`${p.name} · ${lang==='ko'?'유건호 · ':''}Marco You`,g.about,cover(`/projects/${p.id}/`,g.h1,' '+g.word,say(p.line),g.text,`<div><b>${no(i)}</b> / ${all}</div><div>${w.kinds[p.kind]}<br><b>${p.since}</b></div><div class="nx">${step(a,w.before,-1)}${step(z,w.after,1)}</div>`),
+      put(path,page(`/projects/${p.id}/`,'project',`${p.name} · ${lang==='ko'?'유건호 · ':''}Marco You`,g.about,cover(`/projects/${p.id}/`,g.h1,' '+g.word,say(p.line),g.text,`<div><b>${no(i)}</b> / ${all}</div><div>${w.own}<br><b>${w.kinds[p.kind]}, ${p.since}</b></div><div class="nx">${step(a,w.before,-1)}${step(z,w.after,1)}</div>`),
 `${g.main}
 <nav class="pn" aria-label="${w.projects}">${end(a,w.before,-1)}${end(z,w.after,1)}</nav>`,'pj',g.share||p.id));
       return;

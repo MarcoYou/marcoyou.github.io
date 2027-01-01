@@ -1,58 +1,78 @@
 {
-  "role": {"ko": "ESG·퀀트 애널리스트", "en": "ESG & Quant Analyst"},
+  "role": {"ko": "퀀트·ESG 애널리스트", "en": "Quant & ESG Analyst"},
   "line": {
     "ko": "AI로 공시와 무역 데이터를 읽어 주식을 연구하고, 필요한 분석 도구는 직접 만듭니다.",
     "en": "I research equities by reading filings and trade data with AI, and build the tools that the analysis needs."
   },
   "intro": {
-    "ko": "AI로 공시와 무역 데이터를 읽어 기업 실적으로 연결하고, 그 결과를 펀더멘털 분석과 시스테마틱 전략에 씁니다. 공시를 AI에 잇는 Open Proxy MCP 개발을 이끌었고, 수출 모멘텀과 퀄리티 팩터를 설계했습니다.",
-    "en": "I read filings and trade data with AI, link them to company earnings, and use the results in fundamental analysis and systematic strategies. I led the development of Open Proxy MCP, which connects company filings to AI, and designed export momentum and quality factors."
+    "ko": "미래에셋증권에서 퀀트 전략을 연구합니다. AI로 공시와 무역통계를 읽어 데이터를 구축하고, 팩터와 실적 전망 모형으로 발전시킵니다. 거버넌스와 기후 정보도 투자 신호로 다룹니다. 개인 프로젝트로는 공시를 AI에 잇는 Open Proxy MCP를 비롯해 분석 도구를 만듭니다.",
+    "en": "I research quantitative equity strategies at Mirae Asset Securities, and use AI to turn filings and trade statistics into factors and earnings models. Governance and climate also serve as signals. My personal projects are research tools such as Open Proxy MCP."
   },
   "year": "2026",
   "projects": [
     {
       "id": "open-proxy", "name": "Open Proxy MCP", "kind": "tool", "since": "2026", "tile": "op", "size": [841, 588],
-      "line": {"ko": "AI에게 건네는 한국과 미국의 모든 기업 공시", "en": "Korean and US company filings, handed to AI"}
+      "line": {"ko": "AI에게 건네는 한국과 미국의 모든 기업 공시", "en": "Korean and US company filings, handed to AI"},
+      "note": {"ko": "기업에 대해 물으면 AI가 공시 원문을 찾아 읽고, 숫자마다 출처를 붙여 답합니다.", "en": "Ask about a company, and AI finds and reads the filing, then answers with a source for every number."},
+      "own": {"ko": "한국과 미국의 공시를 Claude와 ChatGPT에 잇는 도구입니다. 2026년 9월까지 인증 키 380개, 분석 요청 약 9.9만 건이 쓰였습니다.", "en": "Connects Korean and US company filings to Claude and ChatGPT. 380 user keys and about 99,000 requests by September 2026."}
     },
     {
-      "id": "world-export", "name": "World Export Data", "kind": "research", "since": "2026", "tile": "we", "size": [1100, 888],
-      "line": {"ko": "AI로 무역 데이터를 기업 실적으로 변환", "en": "Trade data turned into company earnings with AI"}
+      "id": "world-export", "name": "World Export Data", "kind": "research", "since": "2026", "tile": "we", "size": [1000, 674],
+      "line": {"ko": "AI로 무역 데이터를 기업 실적으로 변환", "en": "Trade data turned into company earnings with AI"},
+      "note": {"ko": "사업보고서의 제품을 수출 품목에 이어, 실적이 발표되기 전에 매출의 방향을 봅니다.", "en": "Links products in annual reports to export items, and shows where sales are heading before results are out."},
+      "own": {"ko": "무역통계를 기업 실적으로 바꾸는 데이터와 대시보드입니다. 기업 390곳을 수출 품목 199개에 이었습니다.", "en": "Data and a dashboard that turn trade statistics into company earnings. 390 companies linked to 199 export items."}
     },
     {
       "id": "industry-dive", "name": "Industry Dive", "kind": "research", "since": "2026", "tile": "id", "size": [1272, 916],
-      "line": {"ko": "제품을 분해해 부품과 상장사를 잇는 공급망 지도", "en": "A supply chain map from product to part to maker"}
+      "line": {"ko": "제품에서 상장사까지 잇는 공급망 지도", "en": "A supply chain map from product to part to maker"},
+      "note": {"ko": "전기차와 스마트폰 같은 제품을 실제 부품 단위로 나누고, 그 부품을 만드는 회사를 추적합니다.", "en": "Takes products such as electric cars and smartphones apart, and traces each part to the company that makes it."},
+      "own": {"ko": "제품을 부품으로 나눠 상장사까지 잇는 공급망 지도입니다. 전기차, 로켓, 스마트폰을 비롯한 여섯 제품군을 다룹니다.", "en": "A supply chain map from product to part to listed company. Six product families, from electric cars and rockets to smartphones."}
     },
     {
       "id": "industry-in-a-minute", "name": "Industry in a Minute", "kind": "film", "since": "2026", "tile": "im", "size": [1000, 902],
-      "line": {"ko": "1분 남짓한 반도체 공정 영상", "en": "Chipmaking steps, each explained in about a minute"}
+      "line": {"ko": "1분 남짓한 반도체 공정 영상", "en": "Chipmaking steps, each explained in about a minute"},
+      "note": {"ko": "장비가 왜 필요하고 어떻게 작동하는지 문장마다 한 장면으로 그립니다. 장면은 AI가 코드로 그립니다.", "en": "Shows why a machine is needed and how it works, one scene for each sentence. AI draws the scenes in code."},
+      "own": {"ko": "반도체 장비와 공정의 원리를 1분 남짓에 설명하는 영상입니다. 장면을 코드로 그려 한국어와 영어로 만듭니다.", "en": "Films of about a minute that explain how chipmaking machines and processes work. Drawn in code, in Korean and English."}
     },
     {
       "id": "market-calendar", "name": "Market Calendar Widgets", "short": "Market Calendar", "kind": "tool", "since": "2026", "tile": "mc", "size": [1308, 798],
-      "line": {"ko": "휴대폰 첫 화면에 뜨는 시장 일정", "en": "Market dates on your phone’s home screen"}
+      "line": {"ko": "휴대폰 첫 화면에 뜨는 시장 일정", "en": "Market dates on your phone’s home screen"},
+      "note": {"ko": "밤사이 나온 지표와 다가오는 일정을 지하철 노선도처럼 보여 줍니다. 아이폰과 안드로이드에서 됩니다.", "en": "Shows overnight data and coming events like stops on a metro map, on iPhone and Android."},
+      "own": {"ko": "밤사이 나온 지표와 다가오는 일정을 휴대폰 첫 화면에 띄우는 위젯입니다. 2027년 일정 약 200건을 담았습니다.", "en": "A phone widget that shows overnight data and the next market dates. Holds about 200 dates for 2027."}
     },
     {
       "id": "design-systems", "name": "Design Systems", "kind": "design", "since": "2026", "tile": "ds", "size": [1100, 685],
-      "line": {"ko": "AI가 바로 쓰는 금융 화면 디자인 시스템 여섯", "en": "Six design systems for finance, ready for AI to use"}
+      "line": {"ko": "AI가 바로 쓰는 금융 화면 디자인 시스템 여섯", "en": "Six design systems for finance, ready for AI to use"},
+      "note": {"ko": "말로 화면을 요청하면 AI가 정해 둔 부품과 규칙으로 차트와 대시보드를 그립니다.", "en": "Ask for a screen in words, and AI draws charts and dashboards from a fixed set of parts and rules."},
+      "own": {"ko": "금융 화면을 AI가 같은 모양으로 그리게 하는 디자인 시스템 여섯 가지입니다. 부품 101개, 차트 35종입니다.", "en": "Six design systems that let AI draw finance screens in one consistent style. 101 parts and 35 kinds of chart."}
     }
+  ],
+  "more": [
+    {"title": {"ko": "AI공시알리미", "en": "AI filing alerts"}, "url": "https://t.me/opendisco",
+     "note": {"ko": "AI가 어려운 공시를 요약해 실시간으로 보내는 텔레그램 채널입니다. 약 320명이 구독합니다.", "en": "A Telegram channel in Korean that sends AI summaries of company filings as they come out. About 320 subscribers."}}
   ],
   "work": [
     {
       "date": "2024.10 – now", "place": {"ko": "서울", "en": "Seoul"},
       "title": {"ko": "미래에셋증권", "en": "Mirae Asset Securities"},
-      "role": {"ko": "ESG·퀀트 애널리스트, 리서치센터 투자전략팀", "en": "ESG & Quant Analyst, Investment Strategy, Research Centre"},
+      "role": {"ko": "퀀트·ESG 애널리스트, 리서치센터 투자전략팀", "en": "Quant & ESG Analyst, Investment Strategy, Research Centre"},
       "did": [
-        {"key": {"ko": "수출 퀀트", "en": "Export quant"},
-         "text": {"ko": "AI로 기업 310곳의 사업보고서 11년 치를 읽어 제품을 수출 품목에 잇고, 수출 모멘텀 전략으로 검증해 발간했습니다.", "en": "Read 11 years of annual reports from 310 companies with AI, linked their products to export items, then tested and published the result as an export momentum strategy."}},
+        {"key": {"ko": "수출 모멘텀", "en": "Export momentum"},
+         "text": {"ko": "수출 증가율이 높은 품목의 기업을 매달 담는 팩터를 설계했습니다. 백테스트에서 연복리 19.9%로 코스피 10.7%를 앞섰고, 비교한 13개 스타일 가운데 수익률과 샤프비율이 가장 높았습니다. 시장 민감도를 조정한 초과수익은 연 7.9%, t값은 2.82입니다.", "en": "Designed a factor that buys companies linked to fast-growing export items each month. In backtests it returned 19.9% a year against 10.7% for the KOSPI, with the highest return and Sharpe ratio of the 13 styles compared. The market-adjusted excess return is 7.9% a year, with a t-statistic of 2.82."},
+         "basis": {"ko": "2017년 4월~2026년 10월, 배당 제외, 거래비용 차감 전", "en": "April 2017 to October 2026, excluding dividends, before trading costs"}},
+        {"key": {"ko": "데이터 구축", "en": "Data with AI"},
+         "text": {"ko": "AI로 상장사 310곳의 11년 치 사업보고서 3,022건에서 제품명 1만 5,716개를 뽑아 수출 품목에 이었습니다. AI 에이전트 15개에 역할을 나누고 규칙 284개와 자동 검사를 붙여, 표본 검증 정확도를 85%에서 95%로 높이고 토큰 사용량은 절반 이하로 줄였습니다.", "en": "Used AI to take 15,716 product names from 3,022 annual reports of 310 listed companies and link them to export items. With 15 specialised agents, 284 rules and automatic checks, accuracy on a sample rose from 85% to 95% while token use fell by more than half."}},
+        {"key": {"ko": "실적 전망", "en": "Earnings forecasts"},
+         "text": {"ko": "수출로 업종과 기업의 실적을 발표 전에 추정합니다. 2026년 3분기 잠정실적을 낸 33개사 가운데 28곳에서 수출과 매출이 같은 방향으로 움직였습니다.", "en": "Estimates industry and company results from exports before they are reported. In the third quarter of 2026, exports and sales moved the same way at 28 of the 33 companies that had reported."}},
+        {"key": {"ko": "스타일 팩터", "en": "Style factors"},
+         "text": {"ko": "밸류 스타일에 거버넌스 신호를 결합했습니다. 기존 위험요인 7개에 거버넌스를 더한 8요인 모형으로 이 신호가 시장의 자기자본비용에 반영된다는 점을 확인했습니다. PBR 구간마다 거버넌스 우수기업을 고른 전략은 10년 누적 160%로 저PBR 전략의 92%를 앞섰고, 롱숏 샤프비율도 0.8로 저PBR 전략의 0.5보다 높았습니다.", "en": "Combined the value style with governance signals. An eight-factor model, which adds governance to seven known risk factors, showed that the market’s cost of equity reflects this signal. Picking well-governed companies at every level of price-to-book returned 160% over ten years, against 92% for buying low price-to-book, with a long-short Sharpe ratio of 0.8 against 0.5."},
+         "basis": {"ko": "2016년 1월~2025년 9월 백테스트", "en": "Backtest, January 2016 to September 2025"}},
+        {"key": {"ko": "밸류에이션", "en": "Valuation"},
+         "text": {"ko": "자기자본비용과 자기자본이익률을 비교하는 자체 모형으로 코스피의 적정 PBR과 PER을 강세, 기본, 약세 시나리오로 산출했습니다.", "en": "Derived fair price-to-book and P/E ratios for the KOSPI in bull, base and bear cases, with an in-house model that compares return on equity with the cost of equity."}},
         {"key": {"ko": "거버넌스", "en": "Governance"},
-         "text": {"ko": "지배구조 위험과 자기자본비용의 관계를 분석하고, 지배구조 지표로 종목을 선정하는 방법론을 발간했습니다.", "en": "Analysed how governance risk relates to the cost of equity, and published a method for selecting stocks with governance data."}},
-        {"key": {"ko": "주주환원과 상법", "en": "Shareholder returns"},
-         "text": {"ko": "상법 개정, 자사주 소각, 중복상장, 우선주, 배당 과세가 기업가치에 미치는 영향을 분석했습니다.", "en": "Covered what company law reform, treasury share cancellation, duplicate listings, preferred shares and dividend tax mean for valuations."}},
+         "text": {"ko": "상법 개정, 자사주 소각, 중복상장, 우선주, 배당소득 분리과세가 기업가치에 미치는 영향을 2026년에 보고서 8편으로 분석했습니다. 비재무 지표 9개로 95개 기업을 평가하는 스코어링 체계도 구축했습니다.", "en": "Published eight reports in 2026 on what company law reform, treasury share cancellation, duplicate listings, preferred shares and dividend tax mean for valuations. Also built a scoring system that rates 95 companies on nine non-financial measures."}},
         {"key": {"ko": "기후", "en": "Climate"},
-         "text": {"ko": "기후재해 손실과 전력시장 충격을 기업가치 평가에 반영했습니다.", "en": "Built losses from climate disasters and shocks in the power market into company valuation."}},
-        {"key": {"ko": "ESG 평가", "en": "ESG ratings"},
-         "text": {"ko": "리서치센터의 자체 ESG 등급 체계를 구축해 95개 기업을 평가했습니다.", "en": "Built the research centre’s own ESG rating system, which covers 95 companies."}},
-        {"key": {"ko": "AI 도구", "en": "AI tools"},
-         "text": {"ko": "공시를 AI에 잇는 Open Proxy MCP 개발을 이끌고, AI로 공시를 요약하는 텔레그램 채널 AI공시알리미를 운영합니다.", "en": "Lead the development of Open Proxy MCP, which connects company filings to AI, and run a Telegram channel that summarises filings with AI."}}
+         "text": {"ko": "기후재해 손실을 순자산에서 차감하는 「기후조정 PBR」을 고안해 발표했습니다.", "en": "Devised and presented a price-to-book ratio adjusted for losses from climate disasters."}}
       ]
     },
     {

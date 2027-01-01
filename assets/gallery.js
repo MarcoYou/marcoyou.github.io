@@ -19,6 +19,13 @@
   bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.getAttribute("aria-disabled")==="true")return;const i=Math.max(0,Math.min(n-1,at()+ +b.dataset.go));box.scrollTo({left:(box.scrollWidth-box.clientWidth)*i/(n-1),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
   box.addEventListener("scroll",()=>requestAnimationFrame(show),{passive:true});addEventListener("resize",show);show();
 })();
+// 첫 화면의 그림: 마우스를 올리면 그림마다 제 움직임을 한 번 한다. 손가락으로 보는 화면에서는 칸이 눈앞에 들어올 때 한 번 움직인다
+(()=>{
+  const all=[...document.querySelectorAll(".mo")];if(!all.length||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  const go=async s=>{if(s.classList.contains("plays"))return;s.classList.add("plays");await Promise.allSettled(s.getAnimations({subtree:true}).filter(a=>a.animationName!=="focus").map(a=>a.finished));s.classList.remove("plays")};
+  if(matchMedia("(hover:hover)").matches)for(const s of all){const a=s.closest("a");a.addEventListener("pointerenter",()=>go(s));a.addEventListener("focus",()=>go(s))}
+  else{const see=new IntersectionObserver(list=>{for(const x of list)if(x.isIntersecting)go(x.target)},{threshold:.9,rootMargin:"-12% 0px -12% 0px"});for(const s of all)see.observe(s)}
+})();
 // 영상은 화면에 들어오면 돌고 나가면 멈춘다. 누르면 멈추거나 다시 돈다
 (()=>{
   const all=[...document.querySelectorAll(".mv")];if(!all.length)return;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
