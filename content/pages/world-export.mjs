@@ -28,11 +28,10 @@ export default ({L,tab})=>{
       src:[out(KITA+'prod/ProdWholeList.screen',L('무역협회 지자체 수출 HS 1902.30','KITA exports by city, HS 1902.30')),filed('20261116001082','삼양식품','Samyang Foods'),page(33)]},
     {id:'power',tab:L('제룡전기','Cheryong'),a:L('소형 변압기 수출','Small transformer exports'),au:L('백만 달러','USD mn'),b:L('제룡전기 매출','Cheryong Electric sales'),bu:L('억 원','KRW bn'),up:[transformers],down:cheryong,marks:{14:['84.1',L('698','69.8')],18:['46.7',L('380','38.0')]},
       say:L('1년 사이 수출 44.5%, 매출 45.5% 감소','Exports\u00a0−44.5%, sales\u00a0−45.5% in\u00a0a\u00a0year'),
-      cap:L('<b>덜 알려진 기업.</b> 대전 공장 한 곳에서 변압기를 만들고, 2026년 3분기까지 매출의 83.6%가 수출입니다. 늘 때뿐 아니라 줄 때도 수출에서 먼저 보입니다.','<b>A lesser-known company.</b> It makes transformers at one plant in Daejeon, and exports were 83.6% of its sales in the first nine months of 2026. They show the fall as well as the rise.'),
+      cap:L('<b>덜 알려진 기업.</b> 대전 공장 한 곳에서 변압기를 만들고, 2026년 3분기까지 매출의 83.6%가 수출입니다. 늘 때뿐 아니라 줄 때도 수출과 함께 움직입니다.','<b>A lesser-known company.</b> It makes transformers at one plant in Daejeon, and exports were 83.6% of its sales in the first nine months of 2026. The two move together on the way down as well as up.'),
       src:[item('8504.21'),filed('20261112000148','제룡전기','Cheryong Electric'),page(36)]}];
-  const face=c=>`<figure class="fc c-${c.id}"><p class="ft"><b>${c.a}</b>${c.parts?`<span class="lg">${c.parts.map((t,i)=>`<i class="p${i+1}"></i>${t}`).join('')}</span>`:''}<span>${c.au}</span></p>
-${facing({up:c.up,down:c.down,ticks,marks:c.marks,say:`${c.a} ${c.marks[14][0]}, ${c.marks[18][0]} ${c.au}. ${c.b} ${c.marks[14][1]}, ${c.marks[18][1]} ${c.bu}. ${L('2025년 3분기와 2026년 3분기','3Q25 and 3Q26')}`})}
-<p class="ft"><b>${c.b}</b><span>${c.bu}</span></p>
+  const face=c=>`<figure class="fc c-${c.id}"><p class="ft"><b>${c.parts?'':'<i></i>'}${c.a}</b>${c.parts?`<span class="lg">${c.parts.map((t,i)=>`<i class="p${i+1}"></i>${t}`).join('')}</span>`:''}<span>${c.au}</span></p>
+${facing({up:c.up,down:c.down,ticks,marks:c.marks,say:`${c.a} ${c.marks[14][0]}, ${c.marks[18][0]} ${c.au}. ${c.b} ${c.marks[14][1]}, ${c.marks[18][1]} ${c.bu}. ${L('2025년 3분기와 2026년 3분기','3Q25 and 3Q26')}`,under:`<b><i class="on"></i>${c.b}</b><span>${c.bu}</span>`,peak:L('고점 = 100','Peak = 100')})}
 <figcaption><p class="say">${c.say}</p><p class="cap">${c.cap}</p>${src(...c.src)}</figcaption></figure>`;
   const held=[[3,'19.9%','32.8%','−38.5%','0.65'],[6,'18.9%','33.1%','−38.1%','0.62'],[12,'17.2%','32.6%','−37.4%','0.58']],swap=i=>held.map(x=>`<i class="h${x[0]}">${x[i]}</i>`).join('');
   // 사업보고서 원문에서 찾은 제품과 이어진 수출 품목
@@ -46,7 +45,8 @@ ${facing({up:c.up,down:c.down,ticks,marks:c.marks,say:`${c.a} ${c.marks[14][0]},
   about:L('AI로 무역 데이터를 기업 실적 데이터로 바꾸고, 그 결과를 펀더멘털 분석과 시스테마틱 전략에 씁니다.','AI turns trade data into company results, which I use in fundamental analysis and systematic strategies.'),
   main:`<section id="convert">
 <div class="hd"><h2>${L('변환','Convert')}</h2><fieldset class="sw four"><legend class="sr">${L('기업 고르기','Choose a company')}</legend>${cases.map((c,i)=>`<label><input type="radio" name="case" id="case-${c.id}"${i?'':' checked'}><span>${c.tab}</span></label>`).join('')}</fieldset></div>
-<p class="ld">${L('수출통계는 한 달에 세 번, 기업 실적은 분기가 끝나고 한 달쯤 뒤에 나옵니다. 그래서 제품을 수출 품목에 이어 두면 매출의 방향을 먼저 봅니다. 품목 하나로 맞는 기업도 있고, 품목을 더하거나 공장이 있는 도시로 좁혀야 맞는 기업도 있습니다.','Export data comes out three times a month, company results about a month after the quarter ends. So once products are linked to export items, you see first where sales are heading. For some companies one item is enough. Others need several items added up, or only the cities where they have plants.')}</p>
+<div class="fh"><p class="ld">${L('수출통계는 한 달에 세 번, 기업 실적은 분기가 끝나고 한 달쯤 뒤에 나옵니다. 그래서 제품을 수출 품목에 이어 두면 매출의 방향을 먼저 봅니다. 품목 하나로 맞는 기업도 있고, 품목을 더하거나 공장이 있는 도시로 좁혀야 맞는 기업도 있습니다.','Export data comes out three times a month, company results about a month after the quarter ends. So once products are linked to export items, you see first where sales are heading. For some companies one item is enough. Others need several items added up, or only the cities where they have plants.')}</p>
+<fieldset class="sw"><legend class="sr">${L('차트 보기','Chart view')}</legend>${[['open',L('펼쳐 보기','Mirrored')],['shut',L('합쳐 보기','Overlaid')]].map(([k,t],i)=>`<label><input type="radio" name="fold" id="fold-${k}"${i?'':' checked'}><span>${t}</span></label>`).join('')}</fieldset></div>
 <div class="cs">
 ${cases.map(face).join('\n')}
 </div>

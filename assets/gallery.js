@@ -24,13 +24,14 @@
   bar.addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.getAttribute("aria-disabled")==="true")return;const i=Math.max(0,Math.min(n-1,at()+ +b.dataset.go));box.scrollTo({left:(box.scrollWidth-box.clientWidth)*i/(n-1),behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
   box.addEventListener("scroll",()=>requestAnimationFrame(show),{passive:true});addEventListener("resize",show);show();
 })();
-// 첫 화면의 그림: 마우스를 올리면 그림마다 제 움직임을 한 번 한다. 손가락으로 보는 화면에서는 칸이 눈앞에 들어올 때 한 번 움직인다
+// 첫 화면의 칸: 마우스를 올리거나 손가락을 대면 색이 뒤집히면서 그림이 제 움직임을 한 번 한다. 저절로 움직이지는 않는다
 (()=>{
-  const all=[...document.querySelectorAll(".mo")];if(!all.length||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  const go=async s=>{if(s.classList.contains("plays"))return;s.classList.add("plays");await Promise.allSettled(s.getAnimations({subtree:true}).filter(a=>a.animationName!=="focus").map(a=>a.finished));s.classList.remove("plays")};
-  if(matchMedia("(hover:hover)").matches)for(const s of all){const a=s.closest("a");a.addEventListener("pointerenter",()=>go(s));a.addEventListener("focus",()=>go(s))}
-  // 손가락 화면: 눈앞에 들어온 그림을 하나씩 차례로 움직인다. 화면 밖으로 나갔다 돌아오면 다시 움직인다
-  else{const ready=new Set(all);let at=performance.now()+900;const see=new IntersectionObserver(list=>{for(const x of list){const s=x.target;if(!x.isIntersecting)ready.add(s);else if(x.intersectionRatio>=.9&&ready.delete(s)){const now=performance.now(),t=Math.max(at,now);at=t+450;setTimeout(go,t-now,s)}}},{threshold:[0,.9],rootMargin:"-12% 0px -12% 0px"});for(const s of all)see.observe(s)}
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const go=async s=>{if(!s||still||s.classList.contains("plays"))return;s.classList.add("plays");await Promise.allSettled(s.getAnimations({subtree:true}).filter(a=>a.animationName!=="focus"&&!(a instanceof CSSTransition)).map(a=>a.finished));s.classList.remove("plays")};
+  for(const a of document.querySelectorAll(".i")){const s=a.querySelector(".mo"),on=()=>a.classList.add("on"),off=()=>a.classList.remove("on");
+    a.addEventListener("pointerenter",e=>{if(e.pointerType==="mouse"){on();go(s)}});a.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")off()});a.addEventListener("focus",()=>{if(a.matches(":focus-visible"))go(s)});
+    // 손가락: 떼어도 움직임이 끝날 때까지 뒤집힌 채로 있는다
+    a.addEventListener("pointerdown",async e=>{if(e.pointerType==="mouse")return;on();await Promise.all([go(s),new Promise(r=>setTimeout(r,900))]);if(!s?.classList.contains("plays"))off()})}
 })();
 // 영상은 화면에 들어오면 돌고 나가면 멈춘다. 누르면 멈추거나 다시 돈다
 (()=>{
@@ -46,6 +47,13 @@
   for(const x of all)x.addEventListener("change",()=>history.replaceState(history.state,"","?clip="+x.id.slice(5)));
   if(!pick)return;pick.checked=true;const f=document.querySelector(".f-"+id),box=f.parentElement;box.scrollLeft=f.offsetLeft-box.offsetLeft-20;
   if(matchMedia("(max-width:899px)").matches)box.scrollIntoView({block:"start"});
+})();
+// 수출과 매출 차트: 처음 눈앞에 들어오면 한 번 접었다 펴서, 위아래가 같은 모양임을 보여 준다. 무엇이든 고르면 그만둔다
+(()=>{
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  for(const c of document.querySelectorAll(".cs")){const box=c.closest("section");let t;
+    const see=new IntersectionObserver(l=>{if(!l.some(x=>x.isIntersecting))return;see.disconnect();if(box.querySelector("#fold-shut").checked)return;t=setTimeout(()=>{c.classList.add("peek");t=setTimeout(()=>c.classList.remove("peek"),1700)},600)},{threshold:.8});
+    see.observe(c.querySelector(".pl"));box.addEventListener("change",()=>{see.disconnect();clearTimeout(t);c.classList.remove("peek")})}
 })();
 // 언어를 바꿔도 고른 것과 보던 자리를 지킨다. 이 탭 안에만 잠시 적어 둔다
 (()=>{
