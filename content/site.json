@@ -119,6 +119,12 @@
     },
     {
       "date": "2026.09", "place": {"ko": "제주", "en": "Jeju"},
+      "title": {"ko": "2026 기후테크 스타트업 챌린지", "en": "Climate Tech Startup Challenge 2026"}, "role": {"ko": "청중평가단, 결선 발표 심사", "en": "Audience jury, final pitches"},
+      "text": {"ko": "중소벤처기업부와 KAIST가 연 결선에서 기후테크 창업팀 10곳의 발표를 평가했습니다.", "en": "Scored ten climate tech teams in the final pitches held by the Ministry of SMEs and Startups and KAIST."},
+      "links": [[{"ko": "결선 소식", "en": "Coverage"}, {"ko": "https://www.venturesquare.net/1112497/", "en": "https://www.venturesquare.net/en/1112500/"}]]
+    },
+    {
+      "date": "2026.09", "place": {"ko": "제주", "en": "Jeju"},
       "title": {"ko": "2026 기후테크 스타트업 서밋", "en": "Climate Tech Startup Summit 2026"}, "role": {"ko": "참가", "en": "Participant"},
       "text": {"ko": "기후를 움직이는 AI와 AI를 움직이는 에너지를 주제로 카카오임팩트와 소풍벤처스가 사흘간 연 행사입니다.", "en": "Three days on climate, AI and the power that AI needs, hosted by Kakao Impact and Sopoong Ventures."},
       "links": [[{"ko": "참가자", "en": "Participants"}, "https://impactclimate.net/ctss/2026/participants/"]]
@@ -140,6 +146,12 @@
       "title": {"ko": "NH-Amundi 알도니", "en": "NH-Amundi Aldoni"}, "role": {"ko": "ESG 전문가 3인 대담", "en": "Discussion among three ESG specialists"},
       "text": {"ko": "2026년의 핵심 과제로 밸류업과 스튜어드십 코드를 꼽고, 투자 전략을 설명했습니다.", "en": "Named the Value-up programme and the stewardship code as the themes of 2026, and explained how to invest in them."},
       "links": [[{"ko": "대담 영상", "en": "Video (Korean)"}, "https://www.youtube.com/watch?v=-yUo2J9z-EQ&t=548s"]]
+    },
+    {
+      "date": "2025.08", "place": {"ko": "온라인", "en": "Online"},
+      "title": {"ko": "AIGCC 한국 워킹그룹", "en": "AIGCC Korea Working Group"}, "role": {"ko": "특강, 기후변화를 보는 국내 투자자의 시각과 대응", "en": "Guest lecture, on how Korean investors view climate change"},
+      "text": {"ko": "아시아 기후변화 투자자 그룹(AIGCC)의 회원 기관에 정부의 기후정책과 국내 기관투자자의 대응을 영어로 설명했습니다.", "en": "Briefed members of the Asia Investor Group on Climate Change on Korea’s climate policy and the response of domestic institutions."},
+      "links": [[{"ko": "주최 기관", "en": "Organiser"}, "https://aigcc.net/"]]
     },
     {
       "date": "2025.06", "place": {"ko": "서울", "en": "Seoul"},
