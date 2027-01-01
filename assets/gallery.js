@@ -212,7 +212,7 @@ function processLine(line,chosen){
 // 영상은 화면에 들어오면 돌고 나가면 멈춘다. 누르면 멈추거나 다시 돈다
 (()=>{
   const all=[...document.querySelectorAll(".mv")];if(!all.length)return;const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  const see=new IntersectionObserver(list=>{for(const x of list){const v=x.target.firstElementChild;if(x.isIntersecting&&!still&&!v.dataset.held)v.play().catch(()=>{});else if(!x.isIntersecting)v.pause()}},{threshold:.35});
+  const see=new IntersectionObserver(list=>{for(const x of list){const v=x.target.firstElementChild;if(x.isIntersecting&&!still&&!v.dataset.held)v.play().catch(()=>{});else if(!x.isIntersecting){v.pause();if(!x.boundingClientRect.width&&v.currentTime)v.currentTime=0}}},{threshold:.35}); // 다른 것을 골라 사라진 영상은, 다시 고르면 처음부터 돈다
   // 멈춰 있으면 재생 표시를 띄우고, 읽어 주는 이름도 누르면 일어날 일로 바꾼다
   for(const b of all){const v=b.firstElementChild,name=()=>{b.classList.toggle("off",v.paused);b.setAttribute("aria-label",`${b.dataset.name}, ${v.paused?b.dataset.play:b.dataset.stop}`)};v.addEventListener("play",name);v.addEventListener("pause",name);if(!b.closest(".ln"))see.observe(b);b.addEventListener("click",()=>{const v=b.firstElementChild;if(b.closest(".f:not(.on)"))return;if(v.paused){delete v.dataset.held;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}})}
 })();
@@ -259,7 +259,7 @@ for(const box of document.querySelectorAll(".cw")){
     const other=new URL(link.href);
     other.search=url.search;other.searchParams.delete("lang");other.hash=url.hash;link.href=other.href;
   };
-  const fields={film:["clip","process"],fold:["fold","evidence"],screen:["screen",page==="industry-dive"?"explore":"screens"],sheet:["sheet","specimens"],case:["case","convert"],hold:["hold","study"],node:["node","mapping"]};
+  const fields={film:["clip","process"],fold:["fold","evidence"],screen:["screen",page==="industry-dive"?"explore":"screens"],sheet:["sheet","specimens"],case:["case","convert"],hold:["hold","study"],pair:["pair","versus"],node:["node","mapping"]};
   const radios=name=>[...document.getElementsByName(name)].filter(i=>i.type==="radio");
   const value=r=>r.id.slice(r.name.length+1);
   const selected=name=>radios(name).find(x=>x.checked);
