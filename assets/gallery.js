@@ -40,26 +40,141 @@
   // 멈춰 있으면 재생 표시를 띄우고, 읽어 주는 이름도 누르면 일어날 일로 바꾼다
   for(const b of all){const v=b.firstElementChild,name=()=>{b.classList.toggle("off",v.paused);b.setAttribute("aria-label",`${b.dataset.name}, ${v.paused?b.dataset.play:b.dataset.stop}`)};v.addEventListener("play",name);v.addEventListener("pause",name);see.observe(b);b.addEventListener("click",()=>{const v=b.firstElementChild;if(v.paused){delete v.dataset.held;v.play().catch(()=>{})}else{v.dataset.held=1;v.pause()}})}
 })();
-// 주소 끝에 ?clip=hbm 처럼 적으면 그 영상을 고른 채로 연다. 다른 영상을 고르면 주소도 따라 바뀌어 그대로 보낼 수 있다
-(()=>{
-  const all=[...document.querySelectorAll('[name=film]')];if(!all.length)return;
-  const id=new URLSearchParams(location.search).get("clip"),pick=all.find(x=>x.id==="film-"+id);
-  for(const x of all)x.addEventListener("change",()=>history.replaceState(history.state,"","?clip="+x.id.slice(5)));
-  if(!pick)return;pick.checked=true;const f=document.querySelector(".f-"+id),box=f.parentElement;box.scrollLeft=f.offsetLeft-box.offsetLeft-20;
-  if(matchMedia("(max-width:899px)").matches)box.scrollIntoView({block:"start"});
-})();
 // 수출과 매출 차트: 펼쳐진 채로 나타나 접혀 합쳐지는 움직임은 gallery.css 에 있다. 아직 눈앞에 없으면 처음 자리에서 기다렸다가, 들어올 때 움직인다
 for(const c of document.querySelectorAll(".cs")){
   let seen=false;const all=()=>c.getAnimations({subtree:true}),hold=()=>{if(!seen)for(const a of all()){a.pause();a.currentTime=0}};
   hold();c.addEventListener("animationstart",hold);
   new IntersectionObserver((l,o)=>{if(!l.some(x=>x.isIntersecting))return;seen=true;o.disconnect();for(const a of all())a.play()},{threshold:.6}).observe(c.querySelector(".pl"))}
-// 언어를 바꿔도 고른 것과 보던 자리를 지킨다. 이 탭 안에만 잠시 적어 둔다
+// 프로젝트 안에서 고른 항목을 주소와 언어 전환 링크에 함께 반영한다.
 (()=>{
-  const key="marco-portfolio-keep",here=location.pathname.replace(/^\/en(?=\/)/,""),link=document.querySelector(".end a[hreflang]"),max=()=>document.documentElement.scrollHeight-innerHeight;
-  link?.addEventListener("click",()=>{try{sessionStorage.setItem(key,JSON.stringify({here,on:[...document.querySelectorAll("input:checked")].map(x=>x.id),at:max()>0?scrollY/max():0}))}catch{}});
-  let k;try{k=JSON.parse(sessionStorage.getItem(key));sessionStorage.removeItem(key)}catch{}
-  if(!k||k.here!==here)return;for(const id of k.on||[]){const x=document.getElementById(id);if(x&&!x.checked){x.checked=true;x.dispatchEvent(new Event("change",{bubbles:true}))}}
-  if(k.at>.01&&!location.hash)scrollTo(0,k.at*max());
+  const one=s=>document.querySelector(s),link=one(".end a[hreflang]");
+  if(!link||document.documentElement.dataset.view==="lost")return;
+  const page=location.pathname.split("/projects/")[1]?.split("/")[0];
+  const url=new URL(location.href),q=url.searchParams;
+  const byId=id=>document.getElementById(id);
+  const update=(id="")=>{
+    if(id)url.hash=id;
+    if(url.href!==location.href)try{history.replaceState(history.state,"",url)}catch{}
+    const other=new URL(link.href);
+    other.search=url.search;other.searchParams.delete("lang");other.hash=url.hash;link.href=other.href;
+  };
+  const fields={film:["clip","process"],fold:["fold","evidence"],screen:["screen",page==="industry-dive"?"explore":"screens"],sheet:["sheet","specimens"],case:["case","convert"],hold:["hold","study"]};
+  const radios=name=>[...document.getElementsByName(name)].filter(i=>i.type==="radio");
+  const value=r=>r.id.slice(r.name.length+1);
+  const selected=name=>radios(name).find(x=>x.checked);
+  const active=(name,v)=>radios(name).find(x=>value(x)===v);
+  const pick=input=>{
+    const [key,section]=fields[input.name];
+    q.set(key,value(input));
+    if(input.name==="fold")q.delete("cut");
+    if(page==="industry-dive"&&input.name==="screen"){q.delete("product");q.delete("part")}
+    update(section);
+  };
+
+  // 지난 포트폴리오와 WhatsMadeOf의 북마크
+  const widget=one(".dn");
+  let theme;
+  function restoreRoute(reset=false){
+    url.href=location.href;
+    const frag=url.hash.slice(1);
+    let target=byId(frag)?frag:"";
+    if(page==="open-proxy"){
+      const demo=q.get("case");
+      if(!target||target==="analysis"){
+        if(demo==="zinc"||/^(?:tab|panel)-zinc$/.test(frag))target="review";
+        else if(demo==="samsung"||/^(?:tab|panel)-samsung$/.test(frag))target="financials";
+      }
+      if(!target&&(["growth","retention","requests"].includes(q.get("traction"))||frag.startsWith("tr-")))target="traction";
+    }
+    if(page==="world-export"){
+      if(frag==="factor")target="study";
+      const row=[...document.querySelectorAll("[data-product]")].find(x=>x.dataset.product===q.get("product"));
+      one(".mp [aria-current]")?.removeAttribute("aria-current");
+      if(row)row.setAttribute("aria-current","true");
+      const numbers=q.get("chart")==="numbers";
+      byId("micron").classList.toggle("numbers",numbers);
+      one("#micron table").hidden=!numbers;
+      if(!target)target=["plot","numbers"].includes(q.get("chart"))?"micron":row?"map":"";
+    }
+    if(page==="industry-dive"){
+      const aliases={
+        "automotive-hyundai-ioniq5":"car","automotive-tesla-model-s":"car","automotive-tesla-model-y":"car",ev:"car",
+        "space-starship":"starship","ai-dgx-spark":"spark","ai-mac-studio":"mac",studio:"mac",
+        "lng-carrier":"lng","lng-membrane":"lng","electronics-phone":"phone"
+      };
+      const slug=(frag.match(/^(?:sage\/|product\/)?([\w-]+)(?:\/|\?|$)/i)?.[1]||"").toLowerCase();
+      for(const key of [slug,q.get("product")]){
+        const model=Object.hasOwn(aliases,key)?aliases[key]:key;
+        if(active("screen",model)){
+          q.set("screen",model);
+          target||="explore";break;
+        }
+      }
+      const cut=q.get("cut");
+      if(!q.has("fold")&&/^\d{1,3}$/.test(cut)&&+cut<=100)q.set("fold",+cut<50?"out":"in");
+    }
+    if(page==="industry-in-a-minute"&&["film-guide","film-route-title"].includes(frag))target="process";
+
+    for(const [name,[key,id]] of Object.entries(fields)){
+      const input=active(name,q.get(key));
+      if(input){input.checked=true;target||=id}
+      else if(reset){const original=radios(name).find(el=>el.defaultChecked);if(original)original.checked=true}
+    }
+    theme=q.get("widget");
+    if(widget&&["dark","light"].includes(theme))target||="screen";
+    update(target);
+    return target&&target!==frag?byId(target):null;
+  }
+  const jump=restoreRoute();
+  for(const name of Object.keys(fields))for(const el of radios(name))el.addEventListener("change",()=>pick(el));
+  addEventListener("hashchange",()=>{
+    const anchor=restoreRoute(true);
+    strips.forEach(x=>x.restore());
+    anchor?.scrollIntoView({block:"start"});
+  });
+
+  // 작은 화면은 같은 순서로 카드를 가로로 넘긴다. 마지막 카드는 오른쪽 끝에 닿는다.
+  const strips=[],mobile=matchMedia("(max-width:639px)");
+  function bind(selector,name){
+    const strip=one(selector);
+    if(!strip)return;
+    const cards=[...strip.children],items=radios(name);
+    const index=()=>name==="widget"?Number(theme==="dark"):items.indexOf(selected(name));
+    const left=i=>Math.max(0,Math.min(strip.scrollWidth-strip.clientWidth,
+      cards[i].getBoundingClientRect().left-cards[0].getBoundingClientRect().left));
+    function restore(){const i=index();if(mobile.matches&&i>=0&&strip.scrollWidth>strip.clientWidth)strip.scrollLeft=left(i)}
+    function sync(){
+      if(!mobile.matches||strip.scrollWidth<=strip.clientWidth)return;
+      const dist=cards.map((c,i)=>Math.abs(strip.scrollLeft-left(i)));
+      const i=dist.indexOf(Math.min(...dist));
+      if(i===index())return;
+      if(name==="widget"){theme=i?"dark":"light";q.set("widget",theme);update("screen")}
+      else if(items[i]){items[i].checked=true;pick(items[i])}
+    }
+    let timer;
+    strip.addEventListener("scroll",()=>{clearTimeout(timer);timer=setTimeout(sync,90)},{passive:true});
+    strip.addEventListener("scrollend",sync);
+    strips.push({restore,sync});restore();
+  }
+  bind(".vw","screen");bind(".fs","film");bind(".dn","widget");
+  mobile.addEventListener("change",()=>strips.forEach(x=>x.restore()));
+
+  // 번역을 열 때에만 직전의 세로 위치와 선택지가 없는 가로 목록 위치를 복원한다.
+  const store="marco-portfolio-keep",others=[...document.querySelectorAll(".dc,.cl,.gs")];
+  const height=()=>Math.max(1,document.documentElement.scrollHeight-innerHeight);
+  link.addEventListener("click",e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+    strips.forEach(s=>s.sync());
+    const left=others.map(x=>x.scrollLeft/Math.max(1,x.scrollWidth-x.clientWidth));
+    try{sessionStorage.setItem(store,JSON.stringify({to:link.href,at:scrollY/height(),left}))}catch{}
+  });
+  let prev;
+  try{prev=JSON.parse(sessionStorage.getItem(store));sessionStorage.removeItem(store)}catch{}
+  const back=performance.getEntriesByType("navigation")[0]?.type==="back_forward";
+  if(!back&&prev?.to===location.href&&Number.isFinite(prev.at)){
+    others.forEach((x,i)=>x.scrollLeft=(prev.left?.[i]||0)*(x.scrollWidth-x.clientWidth));
+    if(!url.hash)scrollTo(0,prev.at*height());
+  }else if(!back)jump?.scrollIntoView({block:"start"});
 })();
 // 견본의 어두운 장은 페이지가 다 열린 뒤에 미리 받아 둔다
 addEventListener("load",()=>(window.requestIdleCallback||setTimeout)(()=>{for(const i of document.querySelectorAll(".p .dark img"))i.loading="eager"}));

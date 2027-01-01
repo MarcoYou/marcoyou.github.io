@@ -7,10 +7,10 @@
 <title>World Export · Geonho You</title><meta name="description" content="AI turns trade data into company results, which I use in fundamental analysis and systematic strategies.">
 <link rel="canonical" href="https://marcoyou.github.io/en/projects/world-export/"><link rel="alternate" hreflang="ko" href="https://marcoyou.github.io/projects/world-export/"><link rel="alternate" hreflang="en" href="https://marcoyou.github.io/en/projects/world-export/"><link rel="alternate" hreflang="x-default" href="https://marcoyou.github.io/en/projects/world-export/">
 <meta property="og:title" content="World Export · Geonho You"><meta property="og:site_name" content="Geonho You"><meta property="og:type" content="website"><meta property="og:description" content="AI turns trade data into company results, which I use in fundamental analysis and systematic strategies."><meta property="og:locale" content="en_US"><meta property="og:url" content="https://marcoyou.github.io/en/projects/world-export/"><meta property="og:image" content="https://marcoyou.github.io/assets/share-world-export.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="World Export · Geonho You"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/assets/gallery.css?v=1837389b58">
+<link rel="stylesheet" href="/assets/gallery.css?v=a49018e883">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="icon" href="/assets/icon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/assets/icon-180.png">
 <link rel="preload" as="font" href="/assets/instrument.woff2" type="font/woff2" crossorigin>
-<script src="/assets/theme.js?v=7824c03b61"></script><script src="/assets/turn.js?v=a75089a7c8"></script><script defer src="/assets/gallery.js?v=3b502f5ec4"></script>
+<script src="/assets/theme.js?v=ce4528e6e3"></script><script src="/assets/turn.js?v=a75089a7c8"></script><script defer src="/assets/gallery.js?v=06a4dd4df1"></script>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
 <div class="bk">
@@ -84,11 +84,11 @@
 <p class="src"><a href="https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156#page=47" target="_blank" rel="noopener noreferrer">Report, pp. 47, 51<span class="sr"> opens in a new tab</span></a></p></div>
 </div>
 <div class="ru"><h3>Rules of the systematic strategy</h3>
-<dl><div><dt>Signal</dt><dd>Three-month export growth of each item group</dd></div><div><dt>Selection</dt><dd>Top 35% by signal among 116 KOSPI stocks</dd></div><div><dt>Holding</dt><dd>Formed on the 16th of each month, held for three months</dd></div><div><dt>Weights</dt><dd>By market value, at most 20% per stock</dd></div></dl>
+<dl><div><dt>Signal</dt><dd>Three-month export growth of each item group</dd></div><div><dt>Selection</dt><dd>Top 35% by signal among 116 KOSPI stocks</dd></div><div><dt>Holding</dt><dd>Formed on the 16th of each month, held for <i class="h3">3</i><i class="h6">6</i><i class="h12">12</i> months</dd></div><div><dt>Weights</dt><dd>By market value, at most 20% per stock</dd></div></dl>
 <p class="cap">Assuming trading costs of 20 bp each way, the long-short version loses about 1.0 percentage point a year.</p>
 <p class="src"><a href="https://securities.miraeasset.com/bbs/maildownload/20261113152451753_156#page=43" target="_blank" rel="noopener noreferrer">Report, p. 43<span class="sr"> opens in a new tab</span></a></p></div>
 </section>
-<section>
+<section id="risk">
 <h2>Test</h2>
 <p class="ld">Was it only the chip boom? The strategy’s sectors changed from year to year, and it beat the market even before the rally.</p>
 <div class="two">
@@ -110,27 +110,28 @@
 <h2>Estimate</h2>
 <p class="ld">Next comes the amount, not only the direction. The bars show the mean error against actual revenue, so lower is better.</p>
 <div class="two">
-<div><h3>FANUC, robot sales in China</h3>
+<div id="fanuc"><h3>FANUC, robot sales in China</h3>
 <div class="rw"><span>Last quarter, unchanged</span><svg class="hb" aria-hidden="true"><rect width="88%" height="100%"/></svg><b>17.6%</b></div>
 <div class="rw"><span>All exports from Japan</span><svg class="hb" aria-hidden="true"><rect width="92.5%" height="100%"/></svg><b>18.5%</b></div>
 <div class="rw h"><span>Japan’s exports to China</span><svg class="hb" aria-hidden="true"><rect width="36.35%" height="100%"/></svg><b>7.3%</b></div>
 <p class="cap">Splitting exports by destination cut the error by more than half over the 15 quarters since 2023.</p>
 <p class="src"><a href="https://www.fanuc.co.jp/en/ir/announce/pdf/2026/reference202609_e.pdf#page=26" target="_blank" rel="noopener noreferrer">FANUC results, p. 26<span class="sr"> opens in a new tab</span></a><a href="https://www.e-stat.go.jp/en/stat-search/files?toukei=00350300&tstat=000001013144" target="_blank" rel="noopener noreferrer">Trade Statistics of Japan<span class="sr"> opens in a new tab</span></a></p></div>
-<div><h3>Micron, DRAM revenue</h3>
+<div id="micron"><h3>Micron, DRAM revenue</h3>
 <div class="rw"><span>Last quarter, unchanged</span><svg class="hb" aria-hidden="true"><rect width="81.85%" height="100%"/></svg><b>16.4%</b></div>
 <div class="rw h"><span>Japan’s memory exports</span><svg class="hb" aria-hidden="true"><rect width="70.45%" height="100%"/></svg><b>14.1%</b></div>
 <div class="rw"><span>Plus Taiwan’s imports</span><svg class="hb" aria-hidden="true"><rect width="82.25%" height="100%"/></svg><b>16.5%</b></div>
+<table hidden><caption class="sr">Micron DRAM revenue estimation error</caption><thead><tr><th scope="col">Estimate</th><th scope="col">Mean error</th></tr></thead><tbody><tr><th scope="row">Last quarter, unchanged</th><td>16.37%</td></tr><tr><th scope="row">Japan’s memory exports</th><td>14.09%</td></tr><tr><th scope="row">Plus Taiwan’s imports</th><td>16.45%</td></tr></tbody></table>
 <p class="cap">Adding Taiwan’s imports made the error larger, so that version is on hold. The gain from Japan’s exports rests on 28 quarters and needs more time.</p>
 <p class="src"><a href="https://www.sec.gov/Archives/edgar/data/723125/000072312526000023/mu-20260903.htm" target="_blank" rel="noopener noreferrer">Micron annual report<span class="sr"> opens in a new tab</span></a><a href="https://www.e-stat.go.jp/en/stat-search/files?toukei=00350300&tstat=000001013144" target="_blank" rel="noopener noreferrer">Trade Statistics of Japan<span class="sr"> opens in a new tab</span></a><a href="https://publicinfo.trade.gov.tw/cuswebo/FSC3000C?table=FSC3010F" target="_blank" rel="noopener noreferrer">Trade Statistics of Taiwan<span class="sr"> opens in a new tab</span></a></p></div>
 </div>
 </section>
-<section>
+<section id="map">
 <h2>Extend</h2>
 <p class="ld">In December 2026 the map grew to 390 companies and 199 items. Split by product, the same machinery exports point to different companies.</p>
 <ul class="mp">
-<li><a href="https://www.hyundai-rotem.co.kr/ko/business/rail/details.do?productNm=%EA%B3%A0%EC%86%8D%EC%A0%84%EC%B2%A0" target="_blank" rel="noopener noreferrer"><span>High-speed trains</span><i aria-hidden="true"></i><b>Hyundai Rotem</b><span class="sr"> opens in a new tab</span></a></li>
-<li><a href="https://www.kdnavien.co.kr/ko/business/environment/boiler" target="_blank" rel="noopener noreferrer"><span>Condensing boilers</span><i aria-hidden="true"></i><b>KyungDong Navien</b><span class="sr"> opens in a new tab</span></a></li>
-<li><a href="https://www.daedong-kioti.com/introduce/kioti" target="_blank" rel="noopener noreferrer"><span>Farm tractors</span><i aria-hidden="true"></i><b>Daedong</b><span class="sr"> opens in a new tab</span></a></li>
+<li data-product="rail"><a href="https://www.hyundai-rotem.co.kr/ko/business/rail/details.do?productNm=%EA%B3%A0%EC%86%8D%EC%A0%84%EC%B2%A0" target="_blank" rel="noopener noreferrer"><span>High-speed trains</span><i aria-hidden="true"></i><b>Hyundai Rotem</b><span class="sr"> opens in a new tab</span></a></li>
+<li data-product="heat"><a href="https://www.kdnavien.co.kr/ko/business/environment/boiler" target="_blank" rel="noopener noreferrer"><span>Condensing boilers</span><i aria-hidden="true"></i><b>KyungDong Navien</b><span class="sr"> opens in a new tab</span></a></li>
+<li data-product="farm"><a href="https://www.daedong-kioti.com/introduce/kioti" target="_blank" rel="noopener noreferrer"><span>Farm tractors</span><i aria-hidden="true"></i><b>Daedong</b><span class="sr"> opens in a new tab</span></a></li>
 </ul>
 <div class="hdd" id="share"><h3>Share of hard disk capacity shipped, by maker</h3><p class="cap">Trade data cannot tell the makers apart, so I added what each one reports. Figures for 3Q26.</p>
 <div class="rw"><span>Western Digital</span><svg class="hb" aria-hidden="true"><rect width="94%" height="100%"/></svg><b>47.0%</b></div>

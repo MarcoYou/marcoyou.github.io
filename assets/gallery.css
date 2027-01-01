@@ -19,8 +19,8 @@ body{background:var(--paper);color:var(--ink);font:500 13px/1.5 Marco,system-ui,
 
 .bk{display:grid;grid-template-columns:clamp(420px,35.6vw,620px) minmax(0,1fr)}
 .cv{position:sticky;top:0;height:100vh;height:100svh;background:var(--cover);padding:32px 40px 34px;display:flex;flex-direction:column}
-.cv nav{display:flex;align-items:center;gap:20px}.cv nav a,.cv nav button{padding:8px 0;margin:-8px 0;white-space:nowrap}.cv nav a:hover,.cv nav [aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-.home{font-weight:700}.end{margin-left:auto;display:flex;align-items:center;gap:16px}
+.cv nav{display:flex;align-items:center;gap:clamp(12px,1.2vw,20px)}.cv nav a,.cv nav button{padding:8px 0;margin:-8px 0;white-space:nowrap}.cv nav a:hover,.cv nav [aria-current]{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.home{font-weight:700}.end{margin-left:auto;display:flex;align-items:center;gap:0}.cv .end :is(button,a){display:grid;place-items:center;min-width:40px;min-height:44px;padding:0;margin:-10px 0}.cv .end a{margin-right:-10px}
 .cv button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;line-height:0}.cv button svg{width:17px;height:17px}.sun,[data-theme=dark] .moon{display:none}[data-theme=dark] .sun{display:block}
 
 /* 이름이 선 상자의 왼쪽 위 모서리를 끊고 들어간다 */
@@ -35,7 +35,7 @@ body{background:var(--paper);color:var(--ink);font:500 13px/1.5 Marco,system-ui,
 .nm.real{--m:1.25;isolation:isolate;margin-top:clamp(calc(.6*var(--m)*var(--n) + 20px),21vh,280px)}.sk{position:absolute;z-index:-1;left:calc(-.2*var(--m)*var(--n));top:calc((.305 - .82*var(--m))*var(--n));width:calc(3.285*var(--m)*var(--n));height:auto;max-width:none}
 .tx{margin:30px 26px 0 calc(.633*var(--n));padding-bottom:24px;min-height:104px}
 .tx b{display:block;font-weight:800;font-size:15.5px;letter-spacing:-.03em;text-wrap:balance}.tx p{font-size:14px;line-height:1.65;margin-top:6px;text-wrap:pretty}
-.foot{margin-top:auto;border-block:1px solid;display:grid;grid-template-columns:39% minmax(0,1fr) auto;padding:12px 0 13px;font-size:12.5px}.foot b{font-weight:700}.foot div:last-child{text-align:right}.foot a{display:inline-block}.foot a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.foot{margin-top:auto;border-block:1px solid;display:grid;grid-template-columns:var(--first,34%) minmax(0,1fr) auto;column-gap:12px;padding:12px 0 13px;font-size:12.5px}:lang(en) .foot{--first:28%}.foot b{font-weight:700}.foot div:last-child{text-align:right}.foot a{display:inline-block}.foot a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .nx{display:grid;grid-template-columns:repeat(2,32px);gap:6px;align-items:center;margin-right:-5px}.nx a{display:grid;place-items:center;height:32px;margin-block:-6px}.nx .r{grid-column:2}.nx a:hover svg{translate:0 -2px}
 
 .ct{padding:30px 44px 34px;display:flex;flex-direction:column;min-width:0}
@@ -50,7 +50,7 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 /* 누르거나 올리면 반대 색이 아래에서 차올라 바탕이 뒤집힌다 */
 .s::before{content:"";position:absolute;inset:0;background:var(--b);clip-path:inset(100% 0 0);transition:clip-path .55s cubic-bezier(.2,.7,.1,1)}
 .s img{position:relative;width:var(--w);height:auto;max-width:none;transform:translate(var(--x,0),var(--y,0));transition:transform .5s cubic-bezier(.2,.7,.1,1);filter:drop-shadow(2px 3px 3px var(--as)) drop-shadow(16px 14px 16px var(--as))}
-.op{--w:88%;--x:1%}.we{--w:91%}.id{--w:93%}.im{--w:77%;--y:2%}.mc{--w:94%}.ds{--w:96%}
+.op{--w:min(88%,123cqh);--x:1%}.we{--w:min(91%,132cqh)}.id{--w:min(93%,105cqh)}.im{--w:77%;--y:2%}.mc{--w:min(94%,148cqh)}.ds{--w:min(94%,130cqh)}
 .tg{display:inline-grid;grid-auto-flow:column;grid-auto-columns:auto;justify-self:start;align-self:start;border:1px solid;font-weight:700;font-size:12.5px;line-height:1;letter-spacing:-.02em;transition:background-color .25s,color .25s,border-color .25s}.tg span{padding:7px 8.5px}.tg span+span{border-left:1px solid}
 .i .tg{margin-top:13px}.ab{font-size:13px;line-height:1.62;margin-top:9px;letter-spacing:-.02em;text-wrap:pretty}
 .i:is(.on,:focus-visible) .s::before,html:not(.js) .i:hover .s::before{clip-path:inset(0)}
@@ -61,7 +61,7 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 .im .ly{--u:max(17.4cqw,18.9cqh)}.run,.run>div{position:absolute;left:50%;top:50%}.run>div{left:0;top:0;filter:drop-shadow(2px 3px 3px var(--as)) drop-shadow(12px 12px 14px var(--as))}.run img{position:absolute;width:calc(5.434*var(--u));filter:none;transform:none}
 .back img{left:calc(6.148*var(--u));top:calc(-8.4163*var(--u))}.back img:nth-child(2){left:calc(.774*var(--u));top:calc(-5.3136*var(--u))}.back img:nth-child(3){left:calc(-4.6*var(--u));top:calc(-2.2109*var(--u))}
 .front img{left:calc(.774*var(--u));top:calc(-3.2508*var(--u))}.front img:nth-child(2){left:calc(-4.6*var(--u));top:calc(-.1481*var(--u))}.front img:nth-child(3){left:calc(-9.974*var(--u));top:calc(2.9546*var(--u))}
-/* 공시 더미: 아래 더미, 빠져나온 장, 위 더미, 그 위에 떠 있는 AI(그림자, 빛, 구와 눈). AI의 자리는 tools/orb.mjs 가 셈한다 */
+/* 공시 더미: 아래 더미, 빠져나온 장, 위 더미, 그 위에 떠 있는 AI(그림자, 빛, 구와 눈).  */
 .pack{aspect-ratio:850/588}.slip,.ai,.ai svg{position:absolute;inset:0;width:100%;height:100%}.slip+img,.slip img+img,.ai img{filter:none}.orb{position:absolute;left:75.1%;top:20.8%;width:25.4%;aspect-ratio:1}.orb,.orb img+img{will-change:transform}
 /* 전기차: 배터리와 안쪽 바퀴, 골조와 실내, 바깥쪽 바퀴, 차체 */
 .auto{aspect-ratio:940/678}.auto img:not(:first-child){filter:none}
@@ -70,7 +70,7 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 /* 디자인 시스템: 먼 판부터 가까운 판 차례로 쌓는다 */
 .desk{aspect-ratio:991/618}.ly .desk img{width:36.02%}.ly .desk img:nth-child(1){left:39.76%;top:0;width:39.46%}.ly .desk img:nth-child(2){left:60.54%;top:17.15%;width:39.46%}.ly .desk img:nth-child(3){left:20.79%;top:22.01%}.ly .desk img:nth-child(4){top:38.35%}.ly .desk img:nth-child(5){left:39.86%;top:35.44%;width:39.35%}.ly .desk img:nth-child(6){left:20.69%;top:58.25%;width:36.13%}
 /* 배: 뱃머리 쪽으로 떠났다가 반대편에서 돌아온다 */
-.sail{position:relative;width:100%;height:100%;display:grid;place-items:center}.sea,.wake{position:absolute;max-width:none;color:var(--wv);opacity:0;transition:opacity .45s}.sea{inset:0;width:100%;height:100%;opacity:0}.wake{width:182cqw;height:auto;left:calc(50% - 127.4cqw);top:calc(50% - 35.2cqw)}.i:is(.on,:focus-visible) .wake{opacity:.92}.i:is(.on,:focus-visible) .sea{opacity:.42}.i:is(.on,:focus-visible) .we{--as:transparent}
+.sail{position:relative;width:100%;height:100%;display:grid;place-items:center}.sea,.wake{position:absolute;max-width:none;color:var(--wv);opacity:0;transition:opacity .45s}.sea{inset:0;width:100%;height:100%;opacity:0}.wake{width:calc(var(--w)*2);height:auto;left:calc(50% - var(--w)*1.4);top:calc(50% - var(--w)*.38681)}.i:is(.on,:focus-visible) .wake{opacity:.92}.i:is(.on,:focus-visible) .sea{opacity:.42}.i:is(.on,:focus-visible) .we{--as:transparent}
 .i:is(.on,:focus-visible) .tg,.tg.on,a.tg:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}.tg.on span+span{border-color:rgba(127,120,110,.6)}
 
 /* About 표지: 사진이 제목과 겹치고, 겹친 글자만 밝아진다. --x는 사진의 왼쪽 자리 */
@@ -96,7 +96,8 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 /* 프로젝트 페이지 */
 .pj section+section{margin-top:72px}.pj :is(.sh,.vw,.cl,.st){margin-top:20px}
 .sw{border:1px solid;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr;min-width:0;font-weight:700;font-size:12.5px;line-height:1;letter-spacing:-.02em}.sw.six{letter-spacing:0;font-weight:600}
-.sw label{position:relative;cursor:pointer;text-align:center}.sw label+label{border-left:1px solid}.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.sw label span{display:block;padding:7.5px 11px;transition:background-color .25s,color .25s}.sw input:checked+span{background:var(--ink);color:var(--paper)}.sw input:focus-visible+span{outline:2px solid;outline-offset:3px}
+.sw label{position:relative;cursor:pointer;text-align:center}.sw label+label{border-left:1px solid}.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.sw label span{display:block;padding:7.5px 11px;transition:background-color .25s,color .25s}.sw input:checked+span{background:var(--ink);color:var(--paper)}.sw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+#micron.numbers>.rw{display:none}.mp [aria-current]{box-shadow:inset 3px 0 var(--ink);padding-left:12px}
 /* 견본: 밝은 장 위에 어두운 장이 아래에서 차오른다 */
 .sh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .p{position:relative}.p a{display:block;box-shadow:0 0 0 1px var(--hair),0 16px 30px -14px var(--as);overflow:hidden}.p img,.v .w,.mv video{width:100%;height:auto}.v .m{height:auto}
@@ -268,7 +269,7 @@ a.tg{position:relative}@media(pointer:coarse){.sw input{top:-8px;height:calc(100
 html:not(.js) [data-theme-button]{display:none}main :is(section,h2,div)[id]{scroll-margin-top:26px}
 @media(min-width:900px) and (max-width:1179px) and (hover:hover){.dc{scrollbar-width:thin;scrollbar-color:var(--bar) transparent;padding-bottom:18px}}
 @media(max-width:374px){.fq text:last-child,.fv :is(s,svg){display:none}}
-@media(max-width:360px){.sw.four{font-size:12px}.cv nav{gap:8px;font-size:13px}.cv .end button,.cv .end a{min-width:36px}.cv .end a{margin-right:-9px}}
+@media(max-width:360px){.sw.four{font-size:12px}.cv nav{margin-inline:-4px;gap:6px;font-size:13px}.cv .end button,.cv .end a{min-width:36px}.cv .end a{margin-right:-6px}}
 /* 고대비 화면: 고른 것과 강조한 막대가 바탕에 묻히지 않게 한다 */
 @media(forced-colors:active){.sk{display:none}.sw input:checked+span,.fl input:checked+span{background:Highlight;color:HighlightText;forced-color-adjust:none}.ch rect,.hb rect,.wl{fill:GrayText}.fc rect{fill:GrayText;stroke:Canvas}.fc .on{fill:CanvasText}.fc text{fill:CanvasText;stroke:Canvas}.ch :is(.hot,.over,text),.h .hb rect,.cn .on{fill:CanvasText}.ch .vi{fill:Canvas}.ch line{stroke:CanvasText}:is(.dc,.cha) mark{background:Highlight;color:HighlightText;forced-color-adjust:none}}
 /* 종이에는 언제나 흰 바탕에 먹색으로 찍는다 */
