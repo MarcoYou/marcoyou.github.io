@@ -11,7 +11,7 @@
     viewTransition.skipTransition();
   });
   if(doc.dataset.view!=="home")return;
-  const paths={openproxy:"projects/open-proxy/",trade:"projects/world-export/",widgets:"projects/market-calendar/",films:"projects/industry-in-a-minute/",design:"projects/industry-dive/",about:"about/"};
+  const paths={openproxy:"projects/open-proxy/",trade:"projects/atlas/",widgets:"projects/market-calendar/",films:"projects/industry-in-a-minute/",design:"projects/industry-dive/",about:"about/"};
   function route(){
     const url=new URL(location.href),q=url.searchParams,hash=url.hash.slice(1);
     const lang=["ko","en"].includes(q.get("lang"))?q.get("lang"):doc.lang;

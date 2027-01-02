@@ -315,7 +315,7 @@ for(const box of document.querySelectorAll(".cw")){
       }
       if(!target&&(["growth","retention","requests"].includes(q.get("traction"))||frag.startsWith("tr-")))target="traction";
     }
-    if(page==="world-export"){
+    if(page==="atlas"){
       if(frag==="factor")target="study";
       const row=[...document.querySelectorAll("[data-product]")].find(x=>x.dataset.product===q.get("product"));
       one(".mp [aria-current]")?.removeAttribute("aria-current");
