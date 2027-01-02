@@ -31,9 +31,9 @@ const K={"w":1314,"h":368,"rule":[328,124,40],"out":[[[100,40,196,40],[196,40,27
     x.fillRect(0,y,K.w,TALL);x.beginPath();x.moveTo(0,y);x.lineTo(K.w,y);x.moveTo(0,y+TALL);x.lineTo(K.w,y+TALL);
     for(let i=0,g=12;i*g<K.w;i++){x.moveTo(i*g+6,y);x.lineTo(i*g+6,y+(i%10?i%5?7:12:18))}
     x.stroke();x.restore()};
-  let zero,was,pics;
+  let zero,was,pics; // 아래의 .85: 위에 적은 시간의 85%로 쓴다
   const step=at=>{
-    zero??=at;const now=at-zero,r=ruler(now),dirty=[];
+    zero??=at;const now=(at-zero)/.85,r=ruler(now),dirty=[];
     for(const j of jobs){if(j.at>=1||now<j.t)continue;const u=Math.min(1,(now-j.t)/j.d);j.at=u;pen(j,j.k?soft(u):u);dirty.push(j.in)}
     for(const q of[was,r])if(q)dirty.push([0,q.y-3,K.w,q.y+TALL+3]);
     was=r;
