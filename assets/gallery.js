@@ -287,7 +287,7 @@ for(const box of document.querySelectorAll(".cw")){
     const other=new URL(link.href);
     other.search=url.search;other.searchParams.delete("lang");other.hash=url.hash;link.href=other.href;
   };
-  const fields={film:["clip","process"],fold:["fold","evidence"],screen:["screen",page==="industry-dive"?"explore":"screens"],sheet:["sheet","specimens"],case:["case","convert"],hold:["hold","study"],pair:["pair","versus"],node:["node","mapping"]};
+  const fields={film:["clip","process"],fold:["fold","evidence"],screen:["screen",page==="industry-dive"?"explore":"screens"],sheet:["sheet","specimens"],case:["case","convert"],hold:["hold","study"],pair:["pair","versus"],field:["field","industries"],node:["node","mapping"]};
   const radios=name=>[...document.getElementsByName(name)].filter(i=>i.type==="radio");
   const value=r=>r.id.slice(r.name.length+1);
   const selected=name=>radios(name).find(x=>x.checked);
