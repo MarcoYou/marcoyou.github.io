@@ -98,7 +98,7 @@ for(const img of document.querySelectorAll(".v img")){
     a.addEventListener("pointerdown",e=>{
       if(e.pointerType==="mouse"||e.button!==0||!e.isPrimary)return;
       press={a,reset,id:e.pointerId,x:e.clientX,y:e.clientY,again:again===a};
-      if(!playing)waiting=setTimeout(start,HOLD);
+      if(!playing)waiting=setTimeout(start,document.querySelector("canvas.sk")?2*HOLD:HOLD); // 이름 뒤의 스케치를 쓰는 동안은 손가락 움직임이 늦게 전달되므로 더 기다린다
     });
     // 스크롤이 시작되면 처음 모습으로 돌아간다
     a.addEventListener("pointercancel",()=>{if(press?.a===a)stop();reset()});
