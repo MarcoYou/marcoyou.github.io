@@ -110,9 +110,9 @@ h2{font-weight:800;font-size:34px;line-height:1.12;letter-spacing:-.045em}
 .sh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
 .p{position:relative}.p a{display:block;box-shadow:0 0 0 1px var(--hair),0 16px 30px -14px var(--as);overflow:hidden}.p img,.v .w,.mv video{width:100%;height:auto}.v .m{height:auto}
 .p .dark{position:absolute;inset:0;display:none;clip-path:inset(100% 0 0);transition:clip-path .6s cubic-bezier(.2,.7,.1,1),display .6s allow-discrete}
-.pj:not(:has(#sheet-day:checked)) .p.n .dark,.pj:has(#sheet-night:checked) .dark{display:block;clip-path:inset(0)}
-@starting-style{.pj:not(:has(#sheet-day:checked)) .p.n .dark,.pj:has(#sheet-night:checked) .dark{clip-path:inset(100% 0 0)}}
-.pj:not(:has(#sheet-day:checked)) .p.n .light,.pj:has(#sheet-night:checked) .light{visibility:hidden;transition:visibility 0s .7s}
+.pj:has(#sheet-night:checked) .dark{display:block;clip-path:inset(0)}
+@starting-style{.pj:has(#sheet-night:checked) .dark{clip-path:inset(100% 0 0)}}
+.pj:has(#sheet-night:checked) .light{visibility:hidden;transition:visibility 0s .7s}
 .p:nth-child(3n+2) .dark{transition-delay:.05s}.p:nth-child(3n) .dark{transition-delay:.1s}
 .p a:hover{box-shadow:0 0 0 1px var(--ink),0 16px 30px -14px var(--as)}
 /* 실제 화면: 컴퓨터 화면 위에 휴대폰 화면을 겹친다. 고른 화면이 아래에서 차오르고, 앞 화면은 덮인 뒤에 물러난다 */
