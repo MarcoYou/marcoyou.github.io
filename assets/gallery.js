@@ -173,33 +173,29 @@ function processLine(line,chosen){
     };
     frame=requestAnimationFrame(slide);
   };
-  const sync=()=>{if(now<0||drag?.moved||frame)return;allow(goal=now);if(!items[now].checked){items[now].checked=true;chosen(items[now])}};
-  // 손가락: 영상이 손을 그대로 따라오고, 놓으면 민 쪽으로 딱 한 편 넘어간다. 위아래로 밀면 쪽이 움직인다
-  strip.addEventListener("pointerdown",e=>{
-    if(e.pointerType==="mouse"||!e.isPrimary)return;
-    halt();drag={id:e.pointerId,x:e.clientX,left:strip.scrollLeft,at:performance.now(),moved:false};
-  });
-  strip.addEventListener("pointermove",e=>{
-    if(e.pointerId!==drag?.id)return;
-    const x=e.clientX-drag.x;
-    if(!drag.moved){if(Math.abs(x)<6)return;drag.moved=true;strip.setPointerCapture(e.pointerId);strip.classList.add("held")}
-    strip.scrollLeft=Math.max((goal-1)*step(),Math.min((goal+1)*step(),drag.left-x));
-  });
+  const sync=()=>{if(now<0||drag||frame)return;allow(goal=now);if(!items[now].checked){items[now].checked=true;chosen(items[now])}};
+  // 손가락: 미는 일은 브라우저의 가로 스크롤에 맡기고(한 번에 한 편씩만 선다), 멈춘 뒤에도 제자리면 민 쪽으로 마저 보낸다.
+  // 손가락을 직접 따라가면, 사파리처럼 도중에 신호를 끊는 브라우저에서 넘어가지 않는다
+  let want=-1;
+  const land=()=>{const i=want;want=-1;if(i>=0&&i!==now)go(i);else if(strip.classList.contains("held")&&!frame)go(goal)};
+  strip.addEventListener("touchstart",e=>{
+    if(e.touches.length>1){drag=null;return}
+    const t=e.touches[0];if(frame){halt();strip.classList.remove("held")}
+    clearTimeout(timer);want=-1;if(goal!==now)allow(goal=now); // 멈추기 전에 이어서 밀어도 그 자리에서 한 편
+    drag={x:t.clientX,y:t.clientY,i:now,moved:false};
+  },{passive:true});
+  strip.addEventListener("touchmove",e=>{if(drag&&Math.abs(e.touches[0].clientX-drag.x)>6)drag.moved=true},{passive:true});
   const drop=e=>{
-    if(e.pointerId!==drag?.id)return;
-    const {moved,x,at}=drag,far=e.clientX-x,quick=Math.abs(far)/(performance.now()-at)>.35;drag=null;
-    if(!moved){
-      // 옆 편을 누르면 그 편으로 간다. 미끄러지던 것을 손가락으로 세웠으면 마저 보낸다
-      const side=e.type==="pointerup"&&performance.now()-at<500?cards.findIndex(c=>c.querySelector(".mv").contains(e.target)):-1;
-      if(side>=0&&side!==goal)go(side);else if(strip.classList.contains("held"))go(goal);
-      return;
-    }
-    const next=e.type==="pointerup"&&(Math.abs(far)>=24||quick)?goal-Math.sign(far):goal;
-    go(Math.max(0,Math.min(cards.length-1,next)));
+    if(!drag||e.touches.length)return;
+    const t=e.changedTouches[0],x=t.clientX-drag.x,y=t.clientY-drag.y,{i,moved}=drag;drag=null;
+    if(moved&&Math.abs(x)>=Math.abs(y))want=Math.abs(x)<24?i:Math.max(0,Math.min(cards.length-1,i-Math.sign(x)));
+    if(want===i&&moved)return go(i); // 제자리로 되돌려 놓았으면 옆 편에 들르지 않고 바로 선다
+    clearTimeout(timer);timer=setTimeout(settle,120);
   };
-  strip.addEventListener("pointerup",drop);strip.addEventListener("pointercancel",drop);
+  const settle=()=>{if(drag||frame)return;land();sync()};
+  strip.addEventListener("touchend",drop,{passive:true});strip.addEventListener("touchcancel",drop,{passive:true});
   const restore=()=>{width=strip.clientWidth;pace=step();go(Math.max(0,items.findIndex(x=>x.checked)),false);show()};
-  strip.addEventListener("scroll",()=>{requestAnimationFrame(show);clearTimeout(timer);timer=setTimeout(sync,120)},{passive:true});
+  strip.addEventListener("scroll",()=>{requestAnimationFrame(show);clearTimeout(timer);timer=setTimeout(settle,120)},{passive:true});
   items.forEach((x,i)=>x.addEventListener("change",()=>go(i)));
   cards.forEach((c,i)=>c.querySelector(".mv").addEventListener("click",()=>{if(i!==now)go(i)}));
   for(const b of [before,after])b.addEventListener("click",()=>{if(b.getAttribute("aria-disabled")!=="true")go(now+ +b.dataset.go)});
