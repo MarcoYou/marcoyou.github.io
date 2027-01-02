@@ -32,6 +32,7 @@ body{background:var(--paper);color:var(--ink);font:500 13px/1.5 Marco,system-ui,
 .nm.one{--k:1;--e:2.51}.nm.t-lost{--e:1.75}.nm.one::after{top:calc(.47*var(--n))}
 .t-at{--e:2.2}.t-op{--e:2.55}.t-id{--e:1.935}.t-im{--k:3;--l:.95;--e:3.077}.t-mc{--e:3.98;--n0:clamp(74px,6.3vw,112px)}
 /* 첫 화면: 본명 뒤에 연필로 그린 Marco 를 놓는다. 스케치의 바닥이 소문자의 키와 만난다. --m: 본명에 대한 스케치의 크기 */
+a.tg.me-in{position:static}a.tg.me-in::after{content:"";position:absolute;inset:0;z-index:1}
 .nm.real{--m:1.25;isolation:isolate;margin-top:clamp(calc(.6*var(--m)*var(--n) + 20px),21vh,280px)}.sk{position:absolute;z-index:-1;left:calc(-.2*var(--m)*var(--n));top:calc((.305 - .82*var(--m))*var(--n));width:calc(3.285*var(--m)*var(--n));height:auto;max-width:none}
 .tx{margin:30px 26px 0 calc(.633*var(--n));padding-bottom:24px;min-height:104px}
 .tx b{display:block;font-weight:800;font-size:15.5px;letter-spacing:-.03em;text-wrap:balance}.tx p{font-size:14px;line-height:1.65;margin-top:6px;text-wrap:pretty}
