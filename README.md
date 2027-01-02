@@ -13,10 +13,10 @@
 
 | 프로젝트 | 설명 | 예시 |
 | --- | --- | --- |
-| [Open Proxy](https://marcoyou.github.io/projects/open-proxy/) | 한국과 미국의 기업 공시를 AI에 연결하는 도구입니다. 회사에 대해 물으면 원문을 찾아 읽고, 공시 링크를 붙여 답합니다. | [엔비디아 분기 실적을 물었을 때 열리는 답](https://marcoyou.github.io/projects/open-proxy/#analysis) |
-| [Project Atlas](https://marcoyou.github.io/projects/atlas/) | 무역통계로 기업의 실적과 교역의 흐름을 읽습니다. AI가 제품을 수출 품목에 연결해, 실적이 나오기 전에 매출의 방향을 보여 줍니다. | [네 기업의 수출과 매출을 맞댄 차트](https://marcoyou.github.io/projects/atlas/#convert) |
-| [Industry Dive](https://marcoyou.github.io/projects/industry-dive/) | 제품을 분해해 공급망을 보여 주는 지도입니다. 전기차와 스마트폰을 실제 부품 단위로 나누고, 각 부품을 만드는 상장사를 추적합니다. | [둥관 NVT에서 모회사 TDK까지 추적한 과정](https://marcoyou.github.io/projects/industry-dive/#evidence) |
-| [Industry in a Minute](https://marcoyou.github.io/projects/industry-in-a-minute/) | 공급망이 긴 딥테크와 제조업을 1분 영상으로 배웁니다. 반도체부터 로봇까지, 장비와 부품이 왜 필요하고 어떻게 작동하는지 AI가 코드로 그립니다. | [반도체 공정을 따라 이어지는 영상](https://marcoyou.github.io/projects/industry-in-a-minute/#process) |
+| [Open Proxy](https://marcoyou.github.io/projects/open-proxy/) | 한국과 미국의 기업 공시를 AI에 연결하는 도구입니다. 회사에 대해 물으면 원문을 찾아 읽고, 출처 링크를 붙여 답합니다. | [엔비디아 분기 실적을 물었을 때 열리는 답](https://marcoyou.github.io/projects/open-proxy/#analysis) |
+| [Project Atlas](https://marcoyou.github.io/projects/atlas/) | 무역통계로 기업의 실적을 발표 전에 읽습니다. HS 코드별 수출로 삼성전자, SK하이닉스, 마이크론의 HBM 점유율도 추정합니다. 다음은 머신러닝으로 만드는 새로운 투자 신호 분류 체계입니다. | [네 기업의 수출과 매출을 맞댄 차트](https://marcoyou.github.io/projects/atlas/#convert) |
+| [Industry Dive](https://marcoyou.github.io/projects/industry-dive/) | 제품에도 주가가 있다면 어떨까요? 한 제품에 부품을 공급하는 상장사들의 평균 주가로, 어떤 제품이 왜 더 올랐는지 묻습니다. 그 첫걸음인 공급망 지도입니다. | [둥관 NVT에서 모회사 TDK까지 추적한 과정](https://marcoyou.github.io/projects/industry-dive/#evidence) |
+| [Industry in a Minute](https://marcoyou.github.io/projects/industry-in-a-minute/) | 첨단 제조업의 어려운 개념을 1분 내외의 영상으로 공정에 따라 설명합니다. 산업을 이해하는 것이 목적이며, 반도체부터 로봇까지 AI가 코드로 그립니다. | [반도체 공정을 따라 이어지는 영상](https://marcoyou.github.io/projects/industry-in-a-minute/#process) |
 | [Market Calendar](https://marcoyou.github.io/projects/market-calendar/) | 시장 일정을 지하철 노선도로 보여 주는 휴대폰 위젯입니다. 밤사이 나온 지표와 다음 일정까지 남은 일수를 홈 화면에서 바로 봅니다. | [자정이 지나도 발표 결과가 남는 위젯](https://marcoyou.github.io/projects/market-calendar/#overnight) |
 <!-- /ko -->
 
@@ -30,9 +30,9 @@ I research quantitative equity strategies at Mirae Asset Securities, and use AI 
 | Project | What it is | Example |
 | --- | --- | --- |
 | [Open Proxy](https://marcoyou.github.io/en/projects/open-proxy/) | Connects AI to company filings in Korea and the US. Ask about a company, and AI finds the filing, reads it and answers with a link to the source. | [A question about NVIDIA’s quarterly results, and the answer](https://marcoyou.github.io/en/projects/open-proxy/#analysis) |
-| [Project Atlas](https://marcoyou.github.io/en/projects/atlas/) | Reads company revenue and industry flows from trade data. AI matches products to export categories, so you see where revenue is heading before companies report. | [Exports and revenue of four companies, face to face](https://marcoyou.github.io/en/projects/atlas/#convert) |
-| [Industry Dive](https://marcoyou.github.io/en/projects/industry-dive/) | A supply chain map of electric cars and smartphones, taken apart on screen. It traces parts to the listed companies that make them. | [The trail from Dongguan NVT to its parent, TDK](https://marcoyou.github.io/en/projects/industry-dive/#evidence) |
-| [Industry in a Minute](https://marcoyou.github.io/en/projects/industry-in-a-minute/) | How I learn deep tech and hardware with long supply chains: one-minute films, drawn in code by AI, from chips to robots, on why a machine or part is needed and how it works. | [The films along the chip process line](https://marcoyou.github.io/en/projects/industry-in-a-minute/#process) |
+| [Project Atlas](https://marcoyou.github.io/en/projects/atlas/) | Reads company revenue from trade data before results come out, and estimates HBM share from HS codes. Next: a new classification of investment signals, built with machine learning. | [Exports and revenue of four companies, face to face](https://marcoyou.github.io/en/projects/atlas/#convert) |
+| [Industry Dive](https://marcoyou.github.io/en/projects/industry-dive/) | What if a product had a share price? Taking the average of its listed suppliers, I ask which products rose more, and why. This supply chain map is the first step. | [The trail from Dongguan NVT to its parent, TDK](https://marcoyou.github.io/en/projects/industry-dive/#evidence) |
+| [Industry in a Minute](https://marcoyou.github.io/en/projects/industry-in-a-minute/) | Difficult ideas in advanced manufacturing, explained in about a minute along the process. The aim is to understand an industry. AI draws each scene in code. | [The films along the chip process line](https://marcoyou.github.io/en/projects/industry-in-a-minute/#process) |
 | [Market Calendar](https://marcoyou.github.io/en/projects/market-calendar/) | A phone widget that shows market events as a metro map. Data released overnight in Korea and the days left until the next event, on your home screen. | [An overnight release, still on top the next morning](https://marcoyou.github.io/en/projects/market-calendar/#overnight) |
 <!-- /en -->
 
